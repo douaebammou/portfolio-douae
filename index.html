@@ -1,288 +1,1371 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio Douae BAMMOU</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Pacifico&display=swap" rel="stylesheet">
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-  <style>
-    body {
-      font-family: 'Segoe UI', sans-serif;
-      background: linear-gradient(to bottom right, #fff0f5, #ffe4e1);
-      color: #212529;
-      overflow-x: hidden;
-      transition: all 0.5s ease;
-    }
-    .hero {
-      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?fit=crop&w=1600&q=80') no-repeat center center;
-      background-size: cover;
-      color: white;
-      padding: 120px 0;
-      text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
-    }
-    .hero h1 {
-      font-family: 'Pacifico', cursive;
-      font-size: 4rem;
-    }
-    .hero p {
-      font-size: 1.3rem;
-    }
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 40px;
-      margin-bottom: 40px;
-      color: #d63384;
-      text-align: center;
-    }
-    .card {
-      border: none;
-      border-radius: 15px;
-      background-color: #fff;
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-    .card:hover {
-      transform: scale(1.02);
-      box-shadow: 0 10px 25px rgba(214, 51, 132, 0.2);
-    }
-    .pink-section {
-      background-color: #fff0f8;
-      border-radius: 20px;
-      padding: 60px 40px;
-      box-shadow: 0 0 10px rgba(214, 51, 132, 0.1);
-    }
-    .gallery img {
-      border-radius: 15px;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    }
-    footer {
-      background-color: #ffdeeb;
-      color: #6f42c1;
-    }
-    .emoji-badge {
-      font-size: 1.5rem;
-    }
-    @media (max-width: 576px) {
-  .hero h1 {
-    font-size: 2.5rem;
-  }
-  .hero p {
-    font-size: 1rem;
-  }
-  .section-title {
-    font-size: 28px;
-  }
-  .emoji-badge {
-    font-size: 1.2rem;
-  }
-}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Douae BAMMOU — Développeuse Web Full-Stack & Créatrice Digitale</title>
+  <meta name="description" content="Portfolio de Douae BAMMOU, Développeuse Web Full-Stack basée à Oujda, Maroc. Spécialisée en HTML5, CSS3, JavaScript, PHP, Laravel, React et création digitale." />
 
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Syne, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#06070d',
+            surface: '#0e101b',
+            cyanNeon: '#00f5d4',
+            violetNeon: '#9b5de5',
+            roseNeon: '#f15bb5',
+            amberNeon: '#fee440',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-dark: #06070d;
+      --cyan: #00f5d4;
+      --violet: #9b5de5;
+      --rose: #f15bb5;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: #f1f5f9;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Interactive Constellation Canvas */
+    #constellation-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: rgba(14, 16, 27, 0.74);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(0, 245, 212, 0.38);
+      box-shadow: 0 22px 50px -15px rgba(0, 245, 212, 0.16);
+    }
+
+    /* Aurora Gradient Text */
+    .text-gradient-aurora {
+      background: linear-gradient(135deg, #00f5d4 0%, #9b5de5 50%, #f15bb5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* 3D Holo Profile Card */
+    .holo-wrapper {
+      perspective: 1200px;
+    }
+    .holo-card {
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
+      background: linear-gradient(145deg, rgba(18, 20, 35, 0.92), rgba(8, 9, 17, 0.96));
+      border: 1px solid rgba(0, 245, 212, 0.3);
+      box-shadow: 0 28px 65px -15px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .holo-glare {
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    /* Typing Cursor */
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blinkCursor 0.85s infinite;
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #06070d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e2238;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00f5d4;
+    }
   </style>
 </head>
-<body>
-  <header class="hero text-center">
-    <h1>Douae BAMMOU</h1>
-    <p id="typing" class="lead"></p>
+<body class="antialiased selection:bg-cyanNeon selection:text-obsidian relative">
+
+  <!-- Animated Constellation Background -->
+  <canvas id="constellation-canvas"></canvas>
+
+  <!-- Ambient Aurora Orbs -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <div class="absolute -top-32 -left-24 w-[26rem] h-[26rem] rounded-full bg-cyanNeon/10 blur-[130px]"></div>
+    <div class="absolute top-1/3 -right-28 w-[30rem] h-[30rem] rounded-full bg-violetNeon/15 blur-[140px]"></div>
+    <div class="absolute bottom-0 left-1/4 w-[24rem] h-[24rem] rounded-full bg-roseNeon/10 blur-[130px]"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-obsidian/80 backdrop-blur-xl">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyanNeon via-violetNeon to-roseNeon p-[1.5px] shadow-lg shadow-cyanNeon/20 group-hover:scale-105 transition-transform">
+          <div class="w-full h-full bg-obsidian rounded-[10px] flex items-center justify-center font-display font-extrabold text-cyanNeon text-sm">
+            DB
+          </div>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-lg tracking-tight text-white">DOUAE<span class="text-cyanNeon">.</span>DEV</span>
+          <span class="hidden sm:inline-block ml-2 text-[11px] font-mono px-2 py-0.5 rounded-full bg-cyanNeon/10 text-cyanNeon border border-cyanNeon/25">Oujda</span>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <div class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#experience" class="hover:text-cyanNeon transition-colors">Expériences</a>
+        <a href="#projects" class="hover:text-cyanNeon transition-colors">Projets</a>
+        <a href="#education" class="hover:text-cyanNeon transition-colors">Formations</a>
+        <a href="#skills" class="hover:text-cyanNeon transition-colors">Compétences & IA</a>
+        <a href="#terminal" class="hover:text-cyanNeon transition-colors font-mono text-xs px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">
+          <span class="text-cyanNeon">&gt;_</span> Terminal
+        </a>
+      </div>
+
+      <!-- Right CTA -->
+      <div class="flex items-center gap-2.5">
+        <a href="https://www.linkedin.com/in/douae-bammou-034306325/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hidden sm:flex w-10 h-10 rounded-xl bg-white/5 hover:bg-cyanNeon/15 border border-white/10 items-center justify-center text-slate-300 hover:text-cyanNeon transition-all">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+
+        <a href="#contact" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyanNeon to-violetNeon text-obsidian font-bold text-xs sm:text-sm hover:brightness-110 transition-all shadow-lg shadow-cyanNeon/20 flex items-center gap-2">
+          <span>Me Contacter</span>
+          <i class="fa-solid fa-paper-plane text-xs"></i>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Menu" class="lg:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-obsidian/95 backdrop-blur-xl px-4 py-4 space-y-2">
+      <a href="#experience" class="mobile-link block px-3 py-2.5 rounded-xl hover:bg-white/5 text-slate-200 font-medium">Expériences Professionnelles</a>
+      <a href="#projects" class="mobile-link block px-3 py-2.5 rounded-xl hover:bg-white/5 text-slate-200 font-medium">Projets Réalisés</a>
+      <a href="#education" class="mobile-link block px-3 py-2.5 rounded-xl hover:bg-white/5 text-slate-200 font-medium">Parcours Académique</a>
+      <a href="#skills" class="mobile-link block px-3 py-2.5 rounded-xl hover:bg-white/5 text-slate-200 font-medium">Compétences, Langues & Vidéo IA</a>
+      <a href="#terminal" class="mobile-link block px-3 py-2.5 rounded-xl hover:bg-white/5 text-cyanNeon font-mono">&gt;_ Terminal Interactif</a>
+      <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-xl bg-cyanNeon/15 text-cyanNeon font-semibold">Contact Direct</a>
+    </div>
   </header>
 
-  <section class="container py-5 pink-section" data-aos="fade-up">
-    <h2 class="section-title">À propos de moi</h2>
-    <p class="text-center px-3">Hello ! Je suis <strong>Douae BAMMOU</strong>, passionnée de web et diplômée en développement digital. J’adore transformer des idées simples en sites élégants et vivants. Mon univers est doux, organisé, et rempli de créativité 🎀. J’ai travaillé dans une entreprise où j’ai conçu des sites, géré les réseaux sociaux et interagi avec les clients. Mon objectif ? Éblouir et inspirer à chaque ligne de code ✨.</p>
-  </section>
+  <main class="relative z-10">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 lg:pt-16 lg:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
-  <section class="container py-5" data-aos="fade-up">
-    <h2 class="section-title">Mes Projets</h2>
-    <div class="row">
-      
-      <div class="col-md-6 mb-4">
-        <div class="card shadow-sm h-100">
-          <div class="card-body">
-            <h5 class="card-title text-danger">📱 Communication Digitale & Réseaux Sociaux</h5>
-            <p class="card-text">Stratégie de contenu, planification éditoriale, optimisation de la présence en ligne, création de visuels professionnels et analyse des performances pour améliorer l’engagement sur les plateformes sociales.</p>
-            <p><strong>Outils:</strong> Canva, Outils Meta pour réseaux sociaux, Google Analytics</p>
-            <p>
-              <a href="https://www.instagram.com/kabmarket/" target="_blank" style="color:#d63384; margin-right: 15px; font-size: 1.3rem; text-decoration: none;">
-                <i class="fab fa-instagram"></i> Instagram
+        <!-- Left Column -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Availability Pill -->
+          <div class="inline-flex flex-wrap items-center gap-2.5 px-4 py-2 rounded-2xl bg-emerald-500/10 border border-emerald-400/35 text-emerald-300 text-xs sm:text-sm font-mono">
+            <span class="relative flex h-2.5 w-2.5 shrink-0">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+            </span>
+            <span>Disponible pour Stage Mi-Temps (1/2 journée) • Oujda</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.08] text-white">
+            Douae <span class="text-gradient-aurora">BAMMOU</span>
+            <span class="block text-2xl sm:text-3xl lg:text-4xl text-slate-200 mt-2 font-bold">
+              Développeuse Web Full-Stack & Créatrice Digitale
+            </span>
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+            Étudiante en <strong class="text-white">Parcours d'Excellence CTN</strong> (Communication et Transformation Numérique) à l'UMP Oujda et diplômée en <strong class="text-cyanNeon">Développement Digital</strong>. Je conçois des sites web modernes et performants (<span class="text-white">ecomaison.ma, kabprom.com, fitnessprom.net</span>) et j'explore la <span class="text-roseNeon font-medium">création vidéo par IA appliquée à l'architecture</span>.
+          </p>
+
+          <!-- Dynamic Typing Terminal Bar -->
+          <div class="rounded-2xl bg-[#0a0c15] border border-white/10 p-4 font-mono text-xs sm:text-sm shadow-2xl max-w-xl">
+            <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-white/5 text-slate-500 text-xs">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                <span class="ml-2 text-slate-400">douae.profile.js</span>
+              </div>
+              <span class="text-cyanNeon/80">Oujda, MA</span>
+            </div>
+            <div class="text-slate-300">
+              <span class="text-violetNeon">const</span> <span class="text-cyanNeon">specialite</span> = <span class="text-amberNeon">"</span><span id="typing-text" class="text-amberNeon font-semibold"></span><span class="cursor-blink text-cyanNeon">|</span><span class="text-amberNeon">"</span>;
+            </div>
+          </div>
+
+          <!-- Primary Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#projects" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-cyanNeon to-emerald-400 text-obsidian font-bold text-sm sm:text-base hover:scale-[1.02] active:scale-[0.99] transition-all shadow-xl shadow-cyanNeon/20 flex items-center gap-2">
+              <i class="fa-solid fa-layer-group"></i>
+              <span>Découvrir mes Projets</span>
+            </a>
+
+            <a href="#terminal" class="px-6 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-mono text-sm sm:text-base transition-all flex items-center gap-2">
+              <span class="text-cyanNeon">&gt;_</span>
+              <span>Console Interactive</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: 3D Interactive Holo-Profile Card -->
+        <div class="lg:col-span-5 holo-wrapper flex justify-center">
+          <div id="holo-card" class="holo-card relative w-full max-w-md rounded-3xl p-6 sm:p-7 overflow-hidden select-none">
+            <div id="holo-glare" class="holo-glare absolute inset-0 opacity-0 transition-opacity duration-300"></div>
+
+            <!-- Card Header -->
+            <div class="flex items-start justify-between mb-5 relative z-10">
+              <div class="flex items-center gap-3.5">
+                <!-- Custom Architectural & Digital Monogram SVG -->
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-cyanNeon via-violetNeon to-roseNeon p-[2px] shadow-lg">
+                  <div class="w-full h-full rounded-[14px] bg-obsidian flex items-center justify-center relative overflow-hidden">
+                    <svg viewBox="0 0 80 80" class="w-full h-full">
+                      <defs>
+                        <linearGradient id="avatarGrad" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#00f5d4" stop-opacity="0.22"/>
+                          <stop offset="100%" stop-color="#f15bb5" stop-opacity="0.32"/>
+                        </linearGradient>
+                      </defs>
+                      <rect width="80" height="80" fill="url(#avatarGrad)"/>
+                      <polygon points="40,12 66,28 66,54 40,68 14,54 14,28" fill="none" stroke="#00f5d4" stroke-width="2" opacity="0.7"/>
+                      <text x="40" y="46" text-anchor="middle" fill="#ffffff" font-family="Syne, sans-serif" font-weight="800" font-size="22">DB</text>
+                    </svg>
+                  </div>
+                </div>
+                <div>
+                  <span class="text-[11px] font-mono uppercase tracking-widest text-cyanNeon">DEV // CTN EXCELLENCE</span>
+                  <h2 class="font-display font-bold text-xl text-white">Douae BAMMOU</h2>
+                  <p class="text-xs text-slate-400 font-mono">Oujda, Maroc • Stage 1/2 Journée</p>
+                </div>
+              </div>
+              <a href="https://www.linkedin.com/in/douae-bammou-034306325/" target="_blank" rel="noopener noreferrer" title="Profil LinkedIn" class="text-slate-400 hover:text-cyanNeon transition-colors">
+                <i class="fa-brands fa-linkedin text-2xl"></i>
               </a>
-              <a href="https://www.facebook.com/profile.php?id=61574324115880&rdid=Cts8a93CPHXCLaHW&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1ECsYcCSK3#" target="_blank" style="color:#3b5998; font-size: 1.3rem; text-decoration: none;">
-                <i class="fab fa-facebook"></i> Facebook
+            </div>
+
+            <!-- Live Websites Pill List -->
+            <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 mb-5 relative z-10 space-y-2">
+              <div class="text-[11px] font-mono text-slate-400 flex items-center justify-between">
+                <span>SITES EN PRODUCTION</span>
+                <span class="text-emerald-400">● LIVE</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 font-mono text-xs">
+                <a href="https://ecomaison.ma" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-cyanNeon/15 text-cyanNeon border border-cyanNeon/30 hover:bg-cyanNeon hover:text-obsidian transition-colors">
+                  ecomaison.ma ↗
+                </a>
+                <a href="https://kabprom.com" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-violetNeon/15 text-violetNeon border border-violetNeon/30 hover:bg-violetNeon hover:text-white transition-colors">
+                  kabprom.com ↗
+                </a>
+                <a href="https://fitnessprom.net" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-roseNeon/15 text-roseNeon border border-roseNeon/30 hover:bg-roseNeon hover:text-white transition-colors">
+                  fitnessprom.net ↗
+                </a>
+              </div>
+            </div>
+
+            <!-- Tech Stack Badges -->
+            <div class="space-y-2.5 mb-5 relative z-10">
+              <div class="grid grid-cols-4 gap-2 text-center font-mono text-[11px]">
+                <div class="p-2 rounded-xl bg-orange-500/10 border border-orange-500/30 text-orange-300">
+                  <i class="fa-brands fa-html5 text-sm block mb-0.5"></i>HTML5
+                </div>
+                <div class="p-2 rounded-xl bg-sky-500/10 border border-sky-500/30 text-sky-300">
+                  <i class="fa-brands fa-css3-alt text-sm block mb-0.5"></i>CSS3
+                </div>
+                <div class="p-2 rounded-xl bg-yellow-400/10 border border-yellow-400/30 text-yellow-300">
+                  <i class="fa-brands fa-js text-sm block mb-0.5"></i>JS
+                </div>
+                <div class="p-2 rounded-xl bg-indigo-400/10 border border-indigo-400/30 text-indigo-300">
+                  <i class="fa-brands fa-php text-sm block mb-0.5"></i>PHP
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center font-mono text-[11px]">
+                <div class="p-2 rounded-xl bg-cyanNeon/10 border border-cyanNeon/30 text-cyanNeon">
+                  <i class="fa-brands fa-react text-sm block mb-0.5"></i>React
+                </div>
+                <div class="p-2 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300">
+                  <i class="fa-brands fa-laravel text-sm block mb-0.5"></i>Laravel
+                </div>
+                <div class="p-2 rounded-xl bg-white/5 border border-white/15 text-slate-200">
+                  <i class="fa-brands fa-git-alt text-sm block mb-0.5"></i>Git/Hub
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Direct Contact Row -->
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono relative z-10">
+              <a href="tel:+212611184691" class="text-slate-300 hover:text-cyanNeon transition-colors flex items-center gap-1.5">
+                <i class="fa-solid fa-phone text-cyanNeon"></i>
+                <span>06 11 18 46 91</span>
               </a>
+              <a href="mailto:bammoudouae@gmail.com" class="text-slate-300 hover:text-roseNeon transition-colors flex items-center gap-1.5">
+                <i class="fa-solid fa-envelope text-roseNeon"></i>
+                <span>Email</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== EXPÉRIENCES PROFESSIONNELLES ==================== -->
+    <section id="experience" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/5">
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-cyanNeon">// 01. PARCOURS PROFESSIONNEL</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Expériences & Stages</h2>
+        </div>
+        <div class="px-4 py-2 rounded-xl bg-cyanNeon/10 border border-cyanNeon/25 font-mono text-xs text-cyanNeon">
+          <i class="fa-solid fa-clock mr-1.5"></i>Recherche Stage : 1/2 Journée (Mi-Temps)
+        </div>
+      </div>
+
+      <div class="relative border-l-2 border-white/10 ml-3 sm:ml-6 space-y-8">
+        <!-- Exp 1: Freelance RKAIN Samir -->
+        <div class="reveal relative pl-8 sm:pl-10">
+          <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-cyanNeon shadow-[0_0_16px_#00f5d4]"></span>
+          <div class="glass-card rounded-3xl p-6 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-xs text-cyanNeon font-semibold">Actuel • Freelance</span>
+              <span class="px-3 py-1 rounded-full text-[11px] font-mono bg-cyanNeon/15 text-cyanNeon border border-cyanNeon/30">Oujda • Architecture & Web</span>
+            </div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-white">Développeuse Web Freelance — Cabinet d'Architecture RKAIN Samir</h3>
+            <p class="text-slate-300 text-sm sm:text-base mt-2.5 leading-relaxed">
+              Conception intégrale, web design et développement du site officiel <strong class="text-white">ecomaison.ma</strong> dédié à l'architecture contemporaine et à l'éco-construction. Mise en valeur visuelle des projets architecturaux et optimisation de l'expérience utilisateur.
             </p>
+            <div class="mt-4 flex flex-wrap items-center gap-3">
+              <a href="https://ecomaison.ma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyanNeon text-obsidian font-bold text-xs hover:brightness-110 transition-all">
+                <span>Visiter ecomaison.ma</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+              <span class="font-mono text-xs text-slate-400">HTML5 • CSS3 • JavaScript • PHP • Web Design</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exp 2: KABPROM Manufacture -->
+        <div class="reveal relative pl-8 sm:pl-10">
+          <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-violetNeon shadow-[0_0_16px_#9b5de5]"></span>
+          <div class="glass-card rounded-3xl p-6 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-xs text-violetNeon font-semibold">01/11/2024 — 01/04/2025 (5 mois)</span>
+              <span class="px-3 py-1 rounded-full text-[11px] font-mono bg-violetNeon/15 text-violetNeon border border-violetNeon/30">Guenfouda (Oujda)</span>
+            </div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-white">Responsable Création, Suivi & Marketing des Sites Web — KABPROM Manufacture</h3>
+            <p class="text-slate-300 text-sm sm:text-base mt-2.5 leading-relaxed">
+              Pilotage complet de la présence digitale de l'entreprise : création, mise à jour technique, maintenance continue et stratégie marketing des plateformes <strong class="text-white">kabprom.com</strong> et <strong class="text-white">fitnessprom.net</strong>.
+            </p>
+            <div class="mt-4 flex flex-wrap items-center gap-3">
+              <a href="https://kabprom.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-violetNeon/20 hover:bg-violetNeon text-violetNeon hover:text-white border border-violetNeon/40 font-mono text-xs font-semibold transition-all">
+                <span>kabprom.com</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+              <a href="https://fitnessprom.net" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-roseNeon/20 hover:bg-roseNeon text-roseNeon hover:text-white border border-roseNeon/40 font-mono text-xs font-semibold transition-all">
+                <span>fitnessprom.net</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exp 3 & 4: Stages Mars 2024 -->
+        <div class="reveal relative pl-8 sm:pl-10">
+          <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-roseNeon shadow-[0_0_16px_#f15bb5]"></span>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- SupMTI -->
+            <div class="glass-card rounded-3xl p-6">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-mono text-xs text-roseNeon">01/03/2024 — 31/03/2024</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-white/5 text-slate-300">Stage Dev</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white">Stagiaire Développeuse Web — SupMTI Oujda</h3>
+              <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+                Conception et développement d'une application web sous le thème <strong class="text-slate-200">« Gestion des concours »</strong> (inscription des candidats, gestion des épreuves et suivi administratif).
+              </p>
+            </div>
+
+            <!-- CHU Mohammed VI -->
+            <div class="glass-card rounded-3xl p-6">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-mono text-xs text-amberNeon">01/03/2024 — 29/03/2024</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-white/5 text-slate-300">Stage IT & SI</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white">Stagiaire Service Informatique & SI — CHU Mohammed VI Oujda</h3>
+              <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+                Immersion au sein du Service Informatique et Système d'Information hospitalier : découverte de l'infrastructure réseau, maintenance et support applicatif.
+              </p>
+            </div>
           </div>
         </div>
       </div>
-      
+    </section>
 
-      <!-- <div class="col-md-6 mb-4">
-        <div class="card shadow-sm h-100">
-          <div class="card-body">
-            <h5 class="card-title text-danger"> Site e-commerce - kabmarket.com</h5>
-            <p class="card-text">Site complet de vente en ligne avec fonctionnalité d’achat direct. Interface intuitive et adaptée pour tous types d’appareils.</p>
-            <p><strong>Technos:</strong> HTML, CSS, JS, PHP</p>
-            <p><a href="https://kabmarket.com/" target="_blank" style="color: #d63384;">Voir le site</a></p>
+    <!-- ==================== PROJETS PHARES ==================== -->
+    <section id="projects" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/5">
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-cyanNeon">// 02. PORTFOLIO & RÉALISATIONS</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Projets Web Réalisés</h2>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2">
+          <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-mono bg-cyanNeon text-obsidian font-bold transition-all">
+            Tous (5)
+          </button>
+          <button data-filter="live" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-mono bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition-all">
+            Sites En Ligne
+          </button>
+          <button data-filter="app" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-mono bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition-all">
+            Applications & En Cours
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid rendered by JS -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </section>
+
+    <!-- ==================== PARCOURS ACADÉMIQUE & FORMATIONS ==================== -->
+    <section id="education" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/5">
+      <div class="reveal mb-12">
+        <span class="font-mono text-xs uppercase tracking-widest text-cyanNeon">// 03. ÉTUDES & CERTIFICATIONS</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Parcours Académique & Formations</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Formation 1: CTN -->
+        <div class="reveal glass-card rounded-3xl p-6 sm:p-7 border-l-4 border-l-cyanNeon">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="px-3 py-1 rounded-full bg-cyanNeon/15 text-cyanNeon font-mono text-xs font-semibold">En cours • Excellence</span>
+            <i class="fa-solid fa-graduation-cap text-cyanNeon text-xl"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white">Parcours d'Excellence CTN — Communication et Transformation Numérique</h3>
+          <p class="text-sm text-cyanNeon font-medium mt-1">Université Mohammed Premier (UMP) — Faculté des Lettres et des Sciences Humaines, Oujda</p>
+          <p class="text-slate-400 text-xs sm:text-sm mt-3 leading-relaxed">
+            Formation universitaire d'excellence alliant stratégie digitale, transformation numérique des organisations et communication moderne.
+          </p>
+        </div>
+
+        <!-- Formation 2: Développement Digital -->
+        <div class="reveal glass-card rounded-3xl p-6 sm:p-7 border-l-4 border-l-violetNeon">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="px-3 py-1 rounded-full bg-violetNeon/15 text-violetNeon font-mono text-xs font-semibold">Diplômée • 2024</span>
+            <i class="fa-solid fa-code text-violetNeon text-xl"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white">Diplôme en Développement Digital</h3>
+          <p class="text-sm text-violetNeon font-medium mt-1">Centre Mixte de Formation Professionnelle, Oujda</p>
+          <p class="text-slate-400 text-xs sm:text-sm mt-3 leading-relaxed">
+            Maîtrise complète du développement web front-end et back-end : HTML5, CSS3, JavaScript, PHP, bases de données MySQL, React, Laravel et Git.
+          </p>
+        </div>
+
+        <!-- Formation 3: MESHKAT Education -->
+        <div class="reveal glass-card rounded-3xl p-6 sm:p-7 border-l-4 border-l-roseNeon">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="px-3 py-1 rounded-full bg-roseNeon/15 text-roseNeon font-mono text-xs font-semibold">Certification en ligne</span>
+            <i class="fa-solid fa-pen-nib text-roseNeon text-xl"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white">Formation Spécialisée en Web Design</h3>
+          <p class="text-sm text-roseNeon font-medium mt-1">MESHKAT Education</p>
+          <p class="text-slate-400 text-xs sm:text-sm mt-3 leading-relaxed">
+            Conception d'interfaces esthétiques et ergonomiques (UI/UX), harmonie des couleurs, typographie web et design responsive centré utilisateur.
+          </p>
+        </div>
+
+        <!-- Formation 4: Bac Pro -->
+        <div class="reveal glass-card rounded-3xl p-6 sm:p-7 border-l-4 border-l-amberNeon">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="px-3 py-1 rounded-full bg-amberNeon/15 text-amberNeon font-mono text-xs font-semibold">Obtenu • 2022</span>
+            <i class="fa-solid fa-gears text-amberNeon text-xl"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white">Baccalauréat Professionnel en Maintenance Industrielle</h3>
+          <p class="text-sm text-amberNeon font-medium mt-1">Établissement EZZARKTOUNI, Jerada</p>
+          <p class="text-slate-400 text-xs sm:text-sm mt-3 leading-relaxed">
+            Rigueur technique, diagnostic méthodique des systèmes et esprit d'analyse appliqués aujourd'hui à la résolution de problèmes informatiques.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== COMPÉTENCES, LANGUES & CRÉATIVITÉ IA ==================== -->
+    <section id="skills" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/5">
+      <div class="reveal mb-12">
+        <span class="font-mono text-xs uppercase tracking-widest text-cyanNeon">// 04. SAVOIR-FAIRE & CRÉATIVITÉ</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Compétences, Langues & Univers Créatif</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Technical Skills (7 cols) -->
+        <div class="reveal lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+          <div>
+            <h3 class="font-display font-bold text-xl text-white flex items-center gap-2.5">
+              <i class="fa-solid fa-laptop-code text-cyanNeon"></i>
+              <span>Technologies Web (Usage Quotidien)</span>
+            </h3>
+            <p class="text-xs text-slate-400 mt-1">Technologies utilisées activement sur mes projets clients et académiques</p>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-4">
+              <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-orange-500/25 flex items-center gap-3">
+                <i class="fa-brands fa-html5 text-orange-400 text-2xl"></i>
+                <div>
+                  <div class="font-bold text-sm text-white">HTML5</div>
+                  <div class="text-[11px] text-slate-400">Sémantique & SEO</div>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-sky-500/25 flex items-center gap-3">
+                <i class="fa-brands fa-css3-alt text-sky-400 text-2xl"></i>
+                <div>
+                  <div class="font-bold text-sm text-white">CSS3</div>
+                  <div class="text-[11px] text-slate-400">Responsive & UI</div>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-yellow-400/25 flex items-center gap-3">
+                <i class="fa-brands fa-js text-yellow-400 text-2xl"></i>
+                <div>
+                  <div class="font-bold text-sm text-white">JavaScript</div>
+                  <div class="text-[11px] text-slate-400">ES6+ & DOM</div>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-indigo-400/25 flex items-center gap-3">
+                <i class="fa-brands fa-php text-indigo-400 text-2xl"></i>
+                <div>
+                  <div class="font-bold text-sm text-white">PHP</div>
+                  <div class="text-[11px] text-slate-400">Back-end & POO</div>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-emerald-400/25 flex items-center gap-3">
+                <i class="fa-solid fa-database text-emerald-400 text-xl"></i>
+                <div>
+                  <div class="font-bold text-sm text-white">MySQL</div>
+                  <div class="text-[11px] text-slate-400">Bases de données</div>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-roseNeon/25 flex items-center gap-3">
+                <i class="fa-solid fa-wand-magic-sparkles text-roseNeon text-xl"></i>
+                <div>
+                  <div class="font-bold text-sm text-white">Web Design</div>
+                  <div class="text-[11px] text-slate-400">UI/UX & Marketing</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Frameworks & Versioning -->
+          <div class="pt-5 border-t border-white/10">
+            <h4 class="font-display font-bold text-base text-white flex items-center gap-2">
+              <i class="fa-solid fa-cubes text-violetNeon"></i>
+              <span>Frameworks & Outils (Acquis & En Consolidation Continue)</span>
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3">
+              <div class="p-3.5 rounded-2xl bg-cyanNeon/5 border border-cyanNeon/25">
+                <div class="flex items-center gap-2 font-bold text-sm text-cyanNeon">
+                  <i class="fa-brands fa-react"></i> React.js
+                </div>
+                <p class="text-xs text-slate-400 mt-1">Composants, Props, Hooks & interfaces modernes.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-rose-500/5 border border-rose-500/25">
+                <div class="flex items-center gap-2 font-bold text-sm text-rose-300">
+                  <i class="fa-brands fa-laravel"></i> Laravel
+                </div>
+                <p class="text-xs text-slate-400 mt-1">Architecture MVC, Routing, Eloquent & Blade.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-amberNeon/5 border border-amberNeon/25">
+                <div class="flex items-center gap-2 font-bold text-sm text-amberNeon">
+                  <i class="fa-brands fa-git-alt"></i> Git & GitHub
+                </div>
+                <p class="text-xs text-slate-400 mt-1">Versioning, branches & hébergement GitHub Pages.</p>
+              </div>
+            </div>
           </div>
         </div>
-      </div> -->
 
-      <div class="col-md-6 mb-4">
-        <div class="card shadow-sm h-100">
-          <div class="card-body">
-            <h5 class="card-title text-danger">🏋️‍♀️ Site produits sportifs - fitnessprom.net</h5>
-            <p class="card-text">Site web pour la présentation et la vente d’équipements de sport. Structure dynamique et responsive.</p>
-            <p><strong>Technos:</strong> HTML, CSS, JS</p>
-            <p><a href="https://fitnessprom.net/" target="_blank" style="color: #d63384;">Voir le site</a></p>
+        <!-- Languages & AI Creative Passions (5 cols) -->
+        <div class="reveal lg:col-span-5 flex flex-col gap-6">
+          <!-- Passions & AI Architecture Video -->
+          <div class="glass-card rounded-3xl p-6 sm:p-7 bg-gradient-to-br from-violetNeon/10 via-surface to-roseNeon/10 border-violetNeon/30">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-roseNeon/20 border border-roseNeon/40 flex items-center justify-center text-roseNeon">
+                <i class="fa-solid fa-film"></i>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-lg text-white">Créativité & Vidéo IA Architecture</h3>
+                <span class="text-[11px] font-mono text-roseNeon">Passion & Innovation Digitale</span>
+              </div>
+            </div>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-building text-cyanNeon mt-1"></i>
+                <span><strong class="text-white">Vidéos IA & Architecture :</strong> Création de rendus vidéo générés par Intelligence Artificielle mettant en scène des concepts architecturaux et espaces modernes.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-globe text-violetNeon mt-1"></i>
+                <span><strong class="text-white">Création Web & Identité Visuelle :</strong> Conception de sites vitrines et e-commerce à forte valeur esthétique.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-bullhorn text-amberNeon mt-1"></i>
+                <span><strong class="text-white">Marketing Digital & Stratégie :</strong> Visibilité en ligne, gestion de contenu et transformation numérique.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Languages Card -->
+          <div class="glass-card rounded-3xl p-6 sm:p-7">
+            <h3 class="font-display font-bold text-lg text-white mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-language text-cyanNeon"></i>
+              <span>Langues</span>
+            </h3>
+            <div class="space-y-3.5 text-sm">
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="font-semibold text-white">Arabe</span>
+                  <span class="font-mono text-xs text-cyanNeon">Langue maternelle</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-white/10">
+                  <div class="h-full rounded-full bg-cyanNeon" style="width: 100%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="font-semibold text-white">Français</span>
+                  <span class="font-mono text-xs text-violetNeon">Intermédiaire (Compréhension solide)</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-white/10">
+                  <div class="h-full rounded-full bg-violetNeon" style="width: 68%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="font-semibold text-white">Anglais</span>
+                  <span class="font-mono text-xs text-roseNeon">Intermédiaire (Technique & lecture)</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-white/10">
+                  <div class="h-full rounded-full bg-roseNeon" style="width: 65%"></div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="col-md-6 mb-4">
-        <div class="card shadow-sm h-100">
-          <div class="card-body">
-            <h5 class="card-title text-danger">🎯 Multi-produits - kabprom.com</h5>
-            <p class="card-text">Site web présentant une large gamme de produits pour enfants (jeux, mobilier...). Navigation fluide et visuelle adaptée aux parents et institutions.</p>
-            <p><strong>Technos:</strong> HTML, CSS, PHP</p>
-            <p><a href="https://kabprom.com/" target="_blank" style="color: #d63384;">Voir le site</a></p>
+    <!-- ==================== INTERACTIVE TERMINAL ==================== -->
+    <section id="terminal" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/5">
+      <div class="reveal text-center mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-cyanNeon">// 05. CONSOLE GEEK</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Terminal Interactif de Douae</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-2">
+          Cliquez sur une commande ou tapez <code class="text-cyanNeon">help</code> pour explorer mon CV en ligne de commande.
+        </p>
+      </div>
+
+      <div class="reveal rounded-3xl overflow-hidden border border-cyanNeon/30 bg-[#080a12] shadow-2xl shadow-cyanNeon/10">
+        <!-- Top Bar -->
+        <div class="px-4 py-3 bg-[#101322] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+            <span class="ml-2 font-mono text-xs text-slate-400">douae@oujda:~ — bash</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 font-mono text-xs">
+            <button data-cmd="help" class="cmd-chip px-2.5 py-1 rounded-lg bg-white/5 hover:bg-cyanNeon/20 text-cyanNeon border border-white/10 transition-colors">help</button>
+            <button data-cmd="stage" class="cmd-chip px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 transition-colors">stage</button>
+            <button data-cmd="projects" class="cmd-chip px-2.5 py-1 rounded-lg bg-white/5 hover:bg-cyanNeon/20 text-slate-300 border border-white/10 transition-colors">projects</button>
+            <button data-cmd="education" class="cmd-chip px-2.5 py-1 rounded-lg bg-white/5 hover:bg-cyanNeon/20 text-slate-300 border border-white/10 transition-colors">education</button>
+            <button data-cmd="contact" class="cmd-chip px-2.5 py-1 rounded-lg bg-white/5 hover:bg-cyanNeon/20 text-slate-300 border border-white/10 transition-colors">contact</button>
+            <button data-cmd="clear" class="cmd-chip px-2.5 py-1 rounded-lg bg-white/5 hover:bg-rose-500/20 text-rose-300 border border-white/10 transition-colors">clear</button>
           </div>
         </div>
+
+        <!-- Output Area -->
+        <div id="terminal-output" class="p-5 sm:p-6 h-64 overflow-y-auto font-mono text-xs sm:text-sm space-y-2.5 text-slate-300">
+          <div class="text-cyanNeon">Bienvenue sur le terminal de Douae BAMMOU (Oujda, Maroc) !</div>
+          <div class="text-slate-400">Tapez <span class="text-amberNeon font-semibold">help</span> ou cliquez sur un bouton ci-dessus.</div>
+        </div>
+
+        <!-- Input Bar -->
+        <form id="terminal-form" class="px-5 py-3.5 bg-[#0c0f1b] border-t border-white/10 flex items-center gap-2 font-mono text-xs sm:text-sm">
+          <span class="text-emerald-400 font-bold">douae@oujda:~$</span>
+          <input
+            id="terminal-input"
+            type="text"
+            autocomplete="off"
+            placeholder="Entrez une commande (ex: stage, projects, contact)..."
+            class="flex-1 bg-transparent text-white focus:outline-none placeholder-slate-600"
+          />
+          <button type="submit" class="px-3 py-1 rounded-lg bg-cyanNeon/15 text-cyanNeon hover:bg-cyanNeon hover:text-obsidian font-semibold transition-colors">
+            Exécuter
+          </button>
+        </form>
       </div>
-      <div class="col-md-6 mb-4">
-        <div class="card shadow-sm h-100">
-          <div class="card-body">
-            <h5 class="card-title text-danger">🛠️ Conception de Produits CNC</h5>
-            <p class="card-text">Création de produits sur mesure en bois et en métal à l'aide de logiciels spécialisés pour la découpe et la gravure CNC. Réalisation de pièces précises et optimisées selon les besoins de l'entreprise.</p>
-            <p><strong>Outils :</strong> Vectric Aspire, SheetCam</p>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/5">
+      <div class="reveal glass-card rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+        <div class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-cyanNeon/10 blur-3xl pointer-events-none"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start relative z-10">
+          <!-- Left Contact Details -->
+          <div class="lg:col-span-5 space-y-5">
+            <span class="font-mono text-xs uppercase tracking-widest text-cyanNeon">// 06. CONTACT & STAGE</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+              Travaillons Ensemble !
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Je suis actuellement à la recherche d'un <strong class="text-cyanNeon">stage à mi-temps (1/2 journée)</strong> à Oujda en parallèle de mes études en Parcours d'Excellence CTN, ainsi que disponible pour vos projets de création web.
+            </p>
+
+            <!-- Email Copy Box -->
+            <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-between gap-3">
+              <div class="overflow-hidden">
+                <div class="text-[11px] font-mono text-slate-400">EMAIL</div>
+                <div id="email-text" class="font-mono text-sm text-white truncate">bammoudouae@gmail.com</div>
+              </div>
+              <button type="button" data-copy-target="bammoudouae@gmail.com" class="copy-btn px-3.5 py-2 rounded-xl bg-cyanNeon/15 hover:bg-cyanNeon text-cyanNeon hover:text-obsidian font-mono text-xs font-bold transition-all shrink-0 flex items-center gap-1.5">
+                <i class="fa-regular fa-copy"></i>
+                <span>Copier</span>
+              </button>
+            </div>
+
+            <!-- Phone Copy Box -->
+            <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-mono text-slate-400">TÉLÉPHONE / WHATSAPP</div>
+                <div class="font-mono text-sm text-white">+212 611 184 691</div>
+              </div>
+              <button type="button" data-copy-target="+212 611 184 691" class="copy-btn px-3.5 py-2 rounded-xl bg-violetNeon/15 hover:bg-violetNeon text-violetNeon hover:text-white font-mono text-xs font-bold transition-all shrink-0 flex items-center gap-1.5">
+                <i class="fa-regular fa-copy"></i>
+                <span>Copier</span>
+              </button>
+            </div>
+
+            <!-- Social Links -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="https://www.linkedin.com/in/douae-bammou-034306325/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-cyanNeon/20 border border-white/10 text-slate-200 hover:text-cyanNeon font-mono text-xs flex items-center gap-2 transition-all">
+                <i class="fa-brands fa-linkedin text-base"></i>
+                <span>LinkedIn</span>
+              </a>
+            </div>
           </div>
+
+          <!-- Right Form (Web3Forms via fetch) -->
+          <form id="contact-form" class="lg:col-span-7 space-y-4 bg-obsidian/65 p-6 rounded-2xl border border-white/10">
+            <input type="hidden" name="access_key" value="68067a50-37a6-4db3-b045-f9fa69d8526f" />
+            <input type="hidden" name="from_name" value="Portfolio Douae BAMMOU" />
+            <input type="checkbox" name="botcheck" class="hidden" style="display:none" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sender-name" class="block text-xs font-mono text-slate-400 mb-1.5">VOTRE NOM / ENTREPRISE</label>
+                <input id="sender-name" name="name" type="text" required placeholder="Ex: Cabinet / Agence Web" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-cyanNeon transition-colors" />
+              </div>
+              <div>
+                <label for="sender-email" class="block text-xs font-mono text-slate-400 mb-1.5">VOTRE EMAIL</label>
+                <input id="sender-email" name="email" type="email" required placeholder="contact@entreprise.ma" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-cyanNeon transition-colors" />
+              </div>
+            </div>
+
+            <div>
+              <label for="sender-subject" class="block text-xs font-mono text-slate-400 mb-1.5">OBJET DU MESSAGE</label>
+              <select id="sender-subject" name="subject" class="w-full px-4 py-3 rounded-xl bg-[#0e101b] border border-white/10 text-white text-sm focus:outline-none focus:border-cyanNeon transition-colors">
+                <option value="Proposition de Stage (1/2 journée)">Proposition de Stage Mi-Temps (1/2 journée)</option>
+                <option value="Création de Site Web">Projet de Création de Site Web</option>
+                <option value="Collaboration Vidéo IA / Digital">Collaboration Digitale & Vidéo IA</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="sender-message" class="block text-xs font-mono text-slate-400 mb-1.5">MESSAGE</label>
+              <textarea id="sender-message" name="message" rows="4" required placeholder="Bonjour Douae, nous aimerions échanger avec vous concernant..." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-cyanNeon transition-colors"></textarea>
+            </div>
+
+            <button id="contact-submit-btn" type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyanNeon via-violetNeon to-roseNeon text-obsidian font-bold text-sm sm:text-base hover:brightness-110 transition-all shadow-lg shadow-cyanNeon/20 flex items-center justify-center gap-2 disabled:opacity-60">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Envoyer le Message à Douae</span>
+            </button>
+
+            <p id="form-status" class="hidden text-xs font-mono pt-1"></p>
+          </form>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <section class="container py-5 gallery" data-aos="zoom-in">
-    <h2 class="section-title">Galerie Visuelle</h2>
-    <div class="row">
-      <div class="col-md-4 mb-4">
-        <img src="img/bac Douae_page-0001.jpg" class="img-fluid" alt="Projet 1">
-      </div>
-      <div class="col-md-4 mb-4">
-        <img src="img/diplôme douae_page-0001.jpg" class="img-fluid" alt="Projet 2">
-      </div>
-      <div class="col-md-4 mb-4">
-        <img src="img/meshkat2.png" class="img-fluid" alt="Projet 3">
-      </div>
-      <div class="col-md-4 mb-4">
-        <img src="img/attestation chu douae_page-0001.jpg" class="img-fluid" alt="Projet 4">
-      </div>
-      <div class="col-md-4 mb-4">
-        <img src="img/attestation supmti douae_page-0001.jpg" class="img-fluid" alt="Projet 5">
-      </div>
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-white/5 py-8 text-center text-xs font-mono text-slate-500 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>© <span id="year-now"></span> Douae BAMMOU — Tous droits réservés.</p>
+      <p class="text-slate-400">Oujda, Maroc • Développeuse Web Full-Stack & Créatrice Digitale</p>
     </div>
-  </section>
-  <div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content bg-transparent border-0">
-        <div class="modal-body text-center position-relative">
-          <img id="modalImage" src="" class="img-fluid rounded" style="max-height: 80vh; transition: transform 0.3s; cursor: zoom-in;">
-          <button type="button" class="btn btn-light position-absolute top-0 end-0 m-3" data-bs-dismiss="modal">&times;</button>
-          <button id="rotateBtn" class="btn btn-secondary position-absolute bottom-0 start-50 translate-middle-x mb-3">🔄 Tourner</button>
-        </div>
-      </div>
-    </div>
-  </div>
-  
-  <script>
-    // Image modal, rotation & zoom
-    document.addEventListener('DOMContentLoaded', function () {
-      const images = document.querySelectorAll('.gallery img');
-      const modalImage = document.getElementById('modalImage');
-      let currentRotation = 0;
-      let currentZoom = 1;
-  
-      images.forEach(img => {
-        img.style.cursor = 'pointer';
-        img.addEventListener('click', () => {
-          modalImage.src = img.src;
-          currentRotation = 0;
-          currentZoom = 1;
-          modalImage.style.transform = 'rotate(0deg) scale(1)';
-          new bootstrap.Modal(document.getElementById('imageModal')).show();
-        });
-      });
-  
-      document.getElementById('rotateBtn').addEventListener('click', () => {
-        currentRotation = (currentRotation + 90) % 360;
-        modalImage.style.transform = `rotate(${currentRotation}deg) scale(${currentZoom})`;
-      });
-  
-      // Zoom on click
-      modalImage.addEventListener('click', () => {
-        currentZoom = currentZoom === 1 ? 2 : 1;
-        modalImage.style.transform = `rotate(${currentRotation}deg) scale(${currentZoom})`;
-      });
-    });
-  </script>
-  
-
-  <section class="container py-5 pink-section" data-aos="fade-up">
-    <h2 class="section-title">Compétences</h2>
-    <div class="row text-center">
-      <div class="col-md-3 mb-3 emoji-badge">💻 HTML, CSS, Bootstrap</div>
-      <div class="col-md-3 mb-3 emoji-badge">🧠 JavaScript, PHP, Réact, Laravel, Mongodb, Mysql</div>
-      <div class="col-md-3 mb-3 emoji-badge">🎨 Design créatif </div>
-      <div class="col-md-3 mb-3 emoji-badge">💬 Communication & équipe</div>
-      <div class="col-md-4 mb-3 emoji-badge">🛠️ Vectric Aspire & SheetCam (usinage bois & métal)</div>
-    </div>
-  </section>
-
-  <section class="container py-5" data-aos="fade-up">
-    <h2 class="section-title">Me Contacter</h2>
-    <div class="text-center">
-      <p><strong>Email :</strong> bammoudouae@gmail.com</p>
-      <p><strong>Ville :</strong> Oujda, Maroc</p>
-      <p><strong>Télephone :</strong> +212 611 184 691</p>
-
-      <p>💌 N'hésitez pas à me contacter pour collaborer, discuter ou créer ensemble !</p>
-    </div>
-  </section>
-
-  <footer class="text-center py-4">
-    <p class="mb-0">🌷 Merci de visiter mon univers - Portfolio © 2026 Douae BAMMOU</p>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script>
-    AOS.init();
+  <!-- ==================== PROJECT DETAILS MODAL ==================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-card w-full max-w-2xl rounded-3xl p-6 sm:p-8 border border-cyanNeon/35 relative max-h-[90vh] overflow-y-auto">
+      <button id="close-project-modal" aria-label="Fermer" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-white/10 hover:bg-rose-500/20 text-slate-300 hover:text-rose-400 flex items-center justify-center transition-colors">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modal-body" class="space-y-5"></div>
+    </div>
+  </div>
 
-    const text = "✨ Développeuse Web  | Créatrice d'expériences numériques ✨";
-    let i = 0;
-    function typingEffect() {
-      if (i < text.length) {
-        document.getElementById("typing").innerHTML += text.charAt(i);
-        i++;
-        setTimeout(typingEffect, 60);
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year-now').textContent = new Date().getFullYear();
+
+      // 1. Toast Helper
+      function showToast(message, isError = false) {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = `pointer-events-auto px-4 py-3 rounded-2xl bg-[#0e101b]/95 backdrop-blur-xl border ${isError ? 'border-rose-500/50 text-rose-300' : 'border-cyanNeon/50 text-cyanNeon'} shadow-2xl font-mono text-xs flex items-center gap-2.5 transform translate-y-2 opacity-0 transition-all duration-300`;
+        toast.innerHTML = `<i class="fa-solid ${isError ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i><span>${message}</span>`;
+        container.appendChild(toast);
+        requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => toast.remove(), 300);
+        }, 3500);
       }
-    }
-    typingEffect();
+
+      // 2. Interactive Constellation Canvas Background
+      const canvas = document.getElementById('constellation-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      const particleCount = Math.min(55, Math.floor(window.innerWidth / 25));
+      for (let i = 0; i < particleCount; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          r: Math.random() * 1.8 + 0.8
+        });
+      }
+
+      function animateConstellation() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(0, 245, 212, 0.38)';
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(155, 93, 229, ${(1 - dist / 130) * 0.16})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(animateConstellation);
+      }
+      animateConstellation();
+
+      // 3. Mobile Navigation
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // 4. Typing Animation
+      const roles = [
+        'Développeuse Web Full-Stack (HTML5, CSS3, JS, PHP)',
+        'Créatrice de ecomaison.ma, kabprom.com & fitnessprom.net',
+        'Étudiante Excellence CTN — UMP Oujda',
+        'Création Vidéo IA & Design Architectural'
+      ];
+      const typingEl = document.getElementById('typing-text');
+      let roleIdx = 0;
+      let charIdx = 0;
+      let deleting = false;
+
+      function typeEffect() {
+        const current = roles[roleIdx];
+        if (!deleting) {
+          typingEl.textContent = current.substring(0, charIdx + 1);
+          charIdx++;
+          if (charIdx === current.length) {
+            deleting = true;
+            setTimeout(typeEffect, 1900);
+            return;
+          }
+        } else {
+          typingEl.textContent = current.substring(0, charIdx - 1);
+          charIdx--;
+          if (charIdx === 0) {
+            deleting = false;
+            roleIdx = (roleIdx + 1) % roles.length;
+          }
+        }
+        setTimeout(typeEffect, deleting ? 28 : 52);
+      }
+      typeEffect();
+
+      // 5. 3D Holo Profile Card Tilt
+      const holoCard = document.getElementById('holo-card');
+      const holoGlare = document.getElementById('holo-glare');
+      if (holoCard) {
+        holoCard.addEventListener('mousemove', (e) => {
+          const rect = holoCard.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -8;
+          const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 8;
+          holoCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+          holoGlare.style.opacity = '1';
+          holoGlare.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(0, 245, 212, 0.22), transparent 65%)`;
+        });
+        holoCard.addEventListener('mouseleave', () => {
+          holoCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+          holoGlare.style.opacity = '0';
+        });
+      }
+
+      // 6. Douae's Real Projects Showcase
+      const projects = [
+        {
+          id: 1,
+          title: 'ecomaison.ma — Cabinet d’Architecture RKAIN Samir',
+          category: 'live',
+          url: 'https://ecomaison.ma',
+          badge: 'En Ligne • Architecture',
+          gradient: 'from-cyanNeon/30 via-emerald-500/20 to-teal-600/20',
+          icon: 'fa-compass-drafting',
+          summary: 'Site web professionnel conçu pour le cabinet d’architecture RKAIN Samir à Oujda, mettant en valeur des réalisations architecturales et l’éco-construction.',
+          stack: ['HTML5', 'CSS3', 'JavaScript', 'PHP', 'Web Design'],
+          details: 'Création sur-mesure en freelance : structuration visuelle épurée adaptée au domaine de l’architecture, galeries de projets responsives, optimisation du chargement des médias et formulaire de prise de rendez-vous client.',
+          highlights: [
+            'Identité visuelle moderne alignée avec l’univers architectural',
+            'Navigation fluide sur mobile, tablette et ordinateur',
+            'Mise en production et suivi technique complet'
+          ]
+        },
+        {
+          id: 2,
+          title: 'kabprom.com — KABPROM Manufacture',
+          category: 'live',
+          url: 'https://kabprom.com',
+          badge: 'En Ligne • Corporate & Industrie',
+          gradient: 'from-violetNeon/30 via-indigo-500/20 to-purple-600/20',
+          icon: 'fa-industry',
+          summary: 'Plateforme officielle de KABPROM Manufacture : conception, gestion de contenu, optimisation SEO et stratégie de marketing digital.',
+          stack: ['Web Design', 'HTML5/CSS3', 'JavaScript', 'PHP', 'Marketing Digital'],
+          details: 'Réalisé dans le cadre de mon poste de responsable création, suivi et marketing des sites web chez KABPROM Manufacture (Guenfouda). Présentation des gammes de produits et acquisition de clients B2B/B2C.',
+          highlights: [
+            'Présentation claire du catalogue et du savoir-faire industriel',
+            'Suivi des performances et amélioration continue du référencement',
+            'Intégration de campagnes marketing digitales'
+          ]
+        },
+        {
+          id: 3,
+          title: 'fitnessprom.net — Équipements & Univers Fitness',
+          category: 'live',
+          url: 'https://fitnessprom.net',
+          badge: 'En Ligne • Catalogue & Sport',
+          gradient: 'from-roseNeon/30 via-pink-500/20 to-orange-500/20',
+          icon: 'fa-dumbbell',
+          summary: 'Site web dédié aux équipements de sport et fitness développé et administré pour KABPROM Manufacture.',
+          stack: ['HTML5', 'CSS3', 'JavaScript', 'PHP', 'UI/UX'],
+          details: 'Développement et maintenance de la plateforme fitnessprom.net avec mise en avant dynamique des équipements sportifs, fiches détaillées et parcours client optimisé.',
+          highlights: [
+            'Catalogue structuré par catégories d’équipements fitness',
+            'Design dynamique et énergique adapté au secteur sportif',
+            'Maintenance technique régulière et mise à jour des offres'
+          ]
+        },
+        {
+          id: 4,
+          title: 'Smart Campus — Gestion de Présence & Disponibilité des Salles',
+          category: 'app',
+          url: null,
+          badge: 'En cours de développement',
+          gradient: 'from-emerald-400/30 via-cyanNeon/20 to-violetNeon/20',
+          icon: 'fa-clipboard-check',
+          summary: 'Application web conçue pour digitaliser les listes de présence/absence et afficher en temps réel la disponibilité des salles de cours.',
+          stack: ['HTML5', 'CSS3', 'JavaScript', 'PHP', 'MySQL'],
+          details: 'Projet né d’un besoin réel sur le campus : remplacer les feuilles d’émargement papier (sujettes aux oublis ou pertes) par un suivi numérique fiable, et permettre aux étudiants et enseignants de vérifier instantanément quelles salles sont libres afin d’éviter les recherches inutiles et les interruptions pendant les séances.',
+          highlights: [
+            'Digitalisation complète des feuilles de présence et suivi automatique des absences',
+            'Consultation en temps réel de l’état des salles (libre / occupée / créneau horaire)',
+            'Zéro interruption des cours en séance et gain de temps pour professeurs et étudiants'
+          ]
+        },
+        {
+          id: 5,
+          title: 'Gestion des Concours — SupMTI Oujda',
+          category: 'app',
+          url: null,
+          badge: 'Application Web • Stage',
+          gradient: 'from-amberNeon/30 via-orange-500/20 to-yellow-500/20',
+          icon: 'fa-user-graduate',
+          summary: 'Application web de gestion des concours d’admission réalisée durant mon stage à SupMTI Oujda.',
+          stack: ['PHP', 'MySQL', 'HTML5', 'CSS3', 'JavaScript'],
+          details: 'Conception d’une solution complète permettant d’automatiser l’inscription des candidats aux concours, la gestion des sessions d’examen et la consultation des résultats par les administrateurs.',
+          highlights: [
+            'Base de données relationnelle MySQL structurée',
+            'Espace d’administration sécurisé pour le suivi des candidatures',
+            'Validation des formulaires côté client et serveur'
+          ]
+        }
+      ];
+
+      const projectsGrid = document.getElementById('projects-grid');
+
+      function renderProjects(filter = 'all') {
+        const list = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+        projectsGrid.innerHTML = list.map(project => `
+          <article class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between group">
+            <div>
+              <div class="h-40 bg-gradient-to-br ${project.gradient} p-5 relative border-b border-white/10 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-white/10 font-mono text-[11px] ${project.badge.includes('En cours') ? 'text-amberNeon border-amberNeon/40' : 'text-cyanNeon'}">
+                    ${project.badge}
+                  </span>
+                  <div class="w-10 h-10 rounded-xl bg-obsidian/70 border border-white/10 flex items-center justify-center text-white group-hover:scale-110 transition-transform">
+                    <i class="fa-solid ${project.icon}"></i>
+                  </div>
+                </div>
+                ${project.url ? `<div class="font-mono text-xs text-white/80 truncate">${project.url.replace('https://', '')}</div>` : `<div class="font-mono text-xs text-white/70">${project.badge.includes('En cours') ? 'Projet en cours de réalisation' : 'Application Académique / Stage'}</div>`}
+              </div>
+
+              <div class="p-6">
+                <h3 class="font-display font-bold text-lg sm:text-xl text-white group-hover:text-cyanNeon transition-colors">
+                  ${project.title}
+                </h3>
+                <p class="text-slate-400 text-sm mt-2.5 leading-relaxed">
+                  ${project.summary}
+                </p>
+                <div class="flex flex-wrap gap-1.5 mt-4">
+                  ${project.stack.map(tech => `<span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-slate-300">${tech}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-2 border-t border-white/5">
+              <button data-project-id="${project.id}" class="open-project-btn inline-flex items-center gap-1.5 text-xs font-bold text-cyanNeon hover:underline">
+                <span>Détails du projet</span>
+                <i class="fa-solid fa-circle-info"></i>
+              </button>
+              ${project.url ? `
+                <a href="${project.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-cyanNeon hover:text-obsidian font-mono text-xs text-white transition-all">
+                  <span>Voir le site</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+              ` : ''}
+            </div>
+          </article>
+        `).join('');
+
+        document.querySelectorAll('.open-project-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openProjectModal(Number(btn.getAttribute('data-project-id')));
+          });
+        });
+      }
+      renderProjects('all');
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            b.classList.remove('bg-cyanNeon', 'text-obsidian', 'font-bold');
+            b.classList.add('bg-white/5', 'text-slate-300');
+          });
+          btn.classList.remove('bg-white/5', 'text-slate-300');
+          btn.classList.add('bg-cyanNeon', 'text-obsidian', 'font-bold');
+          renderProjects(btn.getAttribute('data-filter'));
+        });
+      });
+
+      // Modal Logic
+      const projectModal = document.getElementById('project-modal');
+      const modalBody = document.getElementById('modal-body');
+
+      function openProjectModal(id) {
+        const p = projects.find(item => item.id === id);
+        if (!p) return;
+        modalBody.innerHTML = `
+          <span class="px-3 py-1 rounded-full bg-cyanNeon/15 text-cyanNeon font-mono text-xs border border-cyanNeon/30">${p.badge}</span>
+          <h3 class="font-display font-extrabold text-2xl text-white pr-8">${p.title}</h3>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">${p.summary}</p>
+          <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+            <h4 class="font-mono text-xs uppercase text-violetNeon mb-1.5">// Réalisation & Approche</h4>
+            <p class="text-sm text-slate-300 leading-relaxed">${p.details}</p>
+          </div>
+          <div>
+            <h4 class="font-mono text-xs uppercase text-roseNeon mb-2">// Points Clés</h4>
+            <ul class="space-y-2 text-sm text-slate-300">
+              ${p.highlights.map(h => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-cyanNeon mt-1 text-xs"></i><span>${h}</span></li>`).join('')}
+            </ul>
+          </div>
+          ${p.url ? `
+            <div class="pt-2">
+              <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-cyanNeon text-obsidian font-bold text-sm hover:brightness-110 transition-all">
+                <span>Ouvrir ${p.url.replace('https://', '')}</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+          ` : ''}
+        `;
+        projectModal.classList.remove('hidden');
+        projectModal.classList.add('flex');
+      }
+
+      document.getElementById('close-project-modal').addEventListener('click', () => {
+        projectModal.classList.add('hidden');
+        projectModal.classList.remove('flex');
+      });
+      projectModal.addEventListener('click', (e) => {
+        if (e.target === projectModal) {
+          projectModal.classList.add('hidden');
+          projectModal.classList.remove('flex');
+        }
+      });
+
+      // 7. Interactive Terminal
+      const terminalForm = document.getElementById('terminal-form');
+      const terminalInput = document.getElementById('terminal-input');
+      const terminalOutput = document.getElementById('terminal-output');
+
+      function executeCommand(rawCmd) {
+        const cmd = rawCmd.trim().toLowerCase();
+        if (!cmd) return;
+
+        const cmdLine = document.createElement('div');
+        cmdLine.innerHTML = `<span class="text-emerald-400">douae@oujda:~$</span> <span class="text-white">${cmd}</span>`;
+        terminalOutput.appendChild(cmdLine);
+
+        if (cmd === 'clear') {
+          terminalOutput.innerHTML = '';
+          return;
+        }
+
+        const response = document.createElement('div');
+        response.className = 'pl-3 border-l-2 border-cyanNeon/40 text-slate-300 leading-relaxed';
+
+        switch (cmd) {
+          case 'help':
+            response.innerHTML = `
+              Commandes disponibles :<br/>
+              • <span class="text-cyanNeon">about</span>     — Profil complet de Douae BAMMOU<br/>
+              • <span class="text-emerald-400">stage</span>     — Disponibilité de stage (1/2 journée)<br/>
+              • <span class="text-cyanNeon">projects</span>  — Sites réalisés & projets en cours<br/>
+              • <span class="text-cyanNeon">education</span> — Diplômes & Parcours d'Excellence CTN<br/>
+              • <span class="text-cyanNeon">skills</span>    — Technologies, langues & vidéo IA architecture<br/>
+              • <span class="text-cyanNeon">contact</span>   — Téléphone, Email & LinkedIn<br/>
+              • <span class="text-rose-400">clear</span>     — Effacer l'écran
+            `;
+            break;
+          case 'about':
+            response.innerHTML = `<strong>Douae BAMMOU</strong> — Développeuse Web Full-Stack & Créatrice Digitale basée à Oujda. Passionnée par la création de sites web modernes et la génération de vidéos par IA dans le domaine de l'architecture.`;
+            break;
+          case 'stage':
+            response.innerHTML = `<span class="text-emerald-400 font-semibold">[DISPONIBLE]</span> Recherche un <strong>stage à mi-temps (1/2 journée)</strong> à Oujda en parallèle de mes études universitaires en Parcours d'Excellence CTN.`;
+            break;
+          case 'projects':
+            response.innerHTML = `
+              • <span class="text-cyanNeon">ecomaison.ma</span> — Cabinet d'Architecture RKAIN Samir (Oujda)<br/>
+              • <span class="text-violetNeon">kabprom.com</span> & <span class="text-roseNeon">fitnessprom.net</span> — KABPROM Manufacture<br/>
+              • <span class="text-emerald-400">Smart Campus (En cours)</span> — Gestion de présence/absence & disponibilité des salles<br/>
+              • <span class="text-amberNeon">Gestion des Concours</span> — Application Web (Stage SupMTI Oujda)
+            `;
+            break;
+          case 'education':
+            response.innerHTML = `
+              • <strong>En cours :</strong> Parcours d'Excellence CTN (Communication et Transformation Numérique) — UMP FLSH Oujda<br/>
+              • <strong>2024 :</strong> Diplôme en Développement Digital — Centre Mixte Oujda<br/>
+              • <strong>En ligne :</strong> Formation Web Design — MESHKAT Education<br/>
+              • <strong>2022 :</strong> Bac Pro Maintenance Industrielle — Ezzarktouni Jerada
+            `;
+            break;
+          case 'skills':
+            response.innerHTML = `
+              <strong>Web :</strong> HTML5, CSS3, JavaScript, PHP, MySQL, React, Laravel, Git/GitHub<br/>
+              <strong>Créativité :</strong> Web Design, Marketing Digital, Vidéos IA (Architecture)<br/>
+              <strong>Langues :</strong> Arabe (maternelle), Français & Anglais (intermédiaire)
+            `;
+            break;
+          case 'contact':
+            response.innerHTML = `
+              • <strong>Tél :</strong> +212 611 184 691<br/>
+              • <strong>Email :</strong> bammoudouae@gmail.com<br/>
+              • <strong>LinkedIn :</strong> linkedin.com/in/douae-bammou-034306325/
+            `;
+            break;
+          default:
+            response.innerHTML = `<span class="text-rose-400">Commande non reconnue : "${cmd}".</span> Tapez <span class="text-cyanNeon">help</span>.`;
+        }
+
+        terminalOutput.appendChild(response);
+        terminalOutput.scrollTop = terminalOutput.scrollHeight;
+      }
+
+      terminalForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        executeCommand(terminalInput.value);
+        terminalInput.value = '';
+      });
+
+      document.querySelectorAll('.cmd-chip').forEach(chip => {
+        chip.addEventListener('click', () => executeCommand(chip.getAttribute('data-cmd')));
+      });
+
+      // 8. Copy to Clipboard
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const text = btn.getAttribute('data-copy-target');
+          const temp = document.createElement('input');
+          temp.value = text;
+          document.body.appendChild(temp);
+          temp.select();
+          try {
+            document.execCommand('copy');
+            showToast(`Copié : ${text}`);
+          } catch (err) {
+            showToast('Copie manuelle requise', true);
+          }
+          document.body.removeChild(temp);
+        });
+      });
+
+      // 9. Contact Form Submission via Web3Forms (fetch)
+      const contactForm = document.getElementById('contact-form');
+      const submitBtn = document.getElementById('contact-submit-btn');
+      const formStatus = document.getElementById('form-status');
+
+      contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const originalBtnHTML = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Envoi en cours...</span>`;
+        formStatus.classList.add('hidden');
+
+        const formData = new FormData(contactForm);
+        const payload = Object.fromEntries(formData.entries());
+
+        try {
+          const response = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+
+          const result = await response.json();
+
+          if (result.success) {
+            showToast('Message envoyé avec succès à bammoudouae@gmail.com !');
+            formStatus.textContent = '✓ Message envoyé avec succès ! Douae vous répondra rapidement.';
+            formStatus.className = 'text-xs font-mono pt-1 text-emerald-400';
+            contactForm.reset();
+          } else {
+            throw new Error(result.message || 'Erreur lors de l’envoi');
+          }
+        } catch (error) {
+          showToast('Erreur lors de l’envoi. Veuillez réessayer.', true);
+          formStatus.textContent = '✕ Une erreur est survenue lors de l’envoi. Vous pouvez aussi écrire directement à bammoudouae@gmail.com.';
+          formStatus.className = 'text-xs font-mono pt-1 text-rose-400';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHTML;
+        }
+      });
+
+      // 10. Scroll Reveal
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    });
   </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- "https://images.unsplash.com/photo-1519389950473-47ba0277781c?fit=crop&w=1600&q=80" , 
-      "https://images.unsplash.com/photo-1506765515384-028b60a970df?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1600&q=80" -->
-   
