@@ -2,7 +2,7 @@
 <html lang="fr" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Douae BAMMOU — Développeuse Web Full-Stack & Créatrice Digitale</title>
   <meta name="description" content="Portfolio de Douae BAMMOU, Développeuse Web Full-Stack basée à Oujda, Maroc. Spécialisée en HTML5, CSS3, JavaScript, PHP, Laravel, React et création digitale." />
 
@@ -47,19 +47,33 @@
       --rose: #f15bb5;
     }
 
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
       background-color: var(--bg-dark);
       color: #f1f5f9;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      overflow-x: hidden;
     }
 
     /* Interactive Constellation Canvas */
     #constellation-canvas {
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
+      width: 100vw;
+      max-width: 100%;
+      height: 100vh;
       pointer-events: none;
       z-index: 0;
     }
@@ -144,121 +158,127 @@
 
   <!-- Ambient Aurora Orbs -->
   <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
-    <div class="absolute -top-32 -left-24 w-[26rem] h-[26rem] rounded-full bg-cyanNeon/10 blur-[130px]"></div>
-    <div class="absolute top-1/3 -right-28 w-[30rem] h-[30rem] rounded-full bg-violetNeon/15 blur-[140px]"></div>
-    <div class="absolute bottom-0 left-1/4 w-[24rem] h-[24rem] rounded-full bg-roseNeon/10 blur-[130px]"></div>
+    <div class="absolute -top-24 -left-20 w-56 sm:w-[26rem] h-56 sm:h-[26rem] rounded-full bg-cyanNeon/10 blur-[110px] sm:blur-[130px]"></div>
+    <div class="absolute top-1/3 -right-24 w-64 sm:w-[30rem] h-64 sm:h-[30rem] rounded-full bg-violetNeon/15 blur-[110px] sm:blur-[140px]"></div>
+    <div class="absolute bottom-0 left-1/4 w-56 sm:w-[24rem] h-56 sm:h-[24rem] rounded-full bg-roseNeon/10 blur-[110px] sm:blur-[130px]"></div>
   </div>
 
   <!-- Toast Container -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toast-container" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- ==================== NAVIGATION ==================== -->
-  <header class="sticky top-0 z-40 border-b border-white/10 bg-obsidian/80 backdrop-blur-xl">
-    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+  <header class="sticky top-0 z-40 w-full border-b border-white/10 bg-obsidian/85 backdrop-blur-xl">
+    <nav class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
       <!-- Brand Logo -->
-      <a href="#home" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyanNeon via-violetNeon to-roseNeon p-[1.5px] shadow-lg shadow-cyanNeon/20 group-hover:scale-105 transition-transform">
-          <div class="w-full h-full bg-obsidian rounded-[10px] flex items-center justify-center font-display font-extrabold text-cyanNeon text-sm">
+      <a href="#home" class="flex items-center gap-2 sm:gap-3 group min-w-0 shrink">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-gradient-to-br from-cyanNeon via-violetNeon to-roseNeon p-[1.5px] shadow-lg shadow-cyanNeon/20 group-hover:scale-105 transition-transform">
+          <div class="w-full h-full bg-obsidian rounded-[10px] flex items-center justify-center font-display font-extrabold text-cyanNeon text-xs sm:text-sm">
             DB
           </div>
         </div>
-        <div>
-          <span class="font-display font-extrabold text-lg tracking-tight text-white">DOUAE<span class="text-cyanNeon">.</span>DEV</span>
-          <span class="hidden sm:inline-block ml-2 text-[11px] font-mono px-2 py-0.5 rounded-full bg-cyanNeon/10 text-cyanNeon border border-cyanNeon/25">Oujda</span>
+        <div class="flex items-center min-w-0">
+          <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-white truncate">DOUAE<span class="text-cyanNeon">.</span>DEV</span>
+          <span class="hidden md:inline-block ml-2 text-[11px] font-mono px-2 py-0.5 rounded-full bg-cyanNeon/10 text-cyanNeon border border-cyanNeon/25 shrink-0">Oujda</span>
         </div>
       </a>
 
-      <!-- Desktop Menu -->
-      <div class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
-        <a href="#experience" class="hover:text-cyanNeon transition-colors">Expériences</a>
-        <a href="#projects" class="hover:text-cyanNeon transition-colors">Projets</a>
-        <a href="#education" class="hover:text-cyanNeon transition-colors">Formations</a>
-        <a href="#skills" class="hover:text-cyanNeon transition-colors">Compétences & IA</a>
-        <a href="#terminal" class="hover:text-cyanNeon transition-colors font-mono text-xs px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">
+      <!-- Desktop Menu (xl+ pour éviter tout écrasement sur tablettes/petits écrans) -->
+      <div class="hidden xl:flex items-center gap-6 text-sm font-medium text-slate-300 shrink-0">
+        <a href="#experience" class="hover:text-cyanNeon transition-colors whitespace-nowrap">Expériences</a>
+        <a href="#projects" class="hover:text-cyanNeon transition-colors whitespace-nowrap">Projets</a>
+        <a href="#education" class="hover:text-cyanNeon transition-colors whitespace-nowrap">Formations</a>
+        <a href="#skills" class="hover:text-cyanNeon transition-colors whitespace-nowrap">Compétences & IA</a>
+        <a href="#terminal" class="hover:text-cyanNeon transition-colors font-mono text-xs px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 whitespace-nowrap">
           <span class="text-cyanNeon">&gt;_</span> Terminal
         </a>
       </div>
 
       <!-- Right CTA -->
-      <div class="flex items-center gap-2.5">
-        <a href="https://www.linkedin.com/in/douae-bammou-034306325/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hidden sm:flex w-10 h-10 rounded-xl bg-white/5 hover:bg-cyanNeon/15 border border-white/10 items-center justify-center text-slate-300 hover:text-cyanNeon transition-all">
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <a href="https://www.linkedin.com/in/douae-bammou-034306325/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hidden sm:flex w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/5 hover:bg-cyanNeon/15 border border-white/10 items-center justify-center text-slate-300 hover:text-cyanNeon transition-all shrink-0">
           <i class="fa-brands fa-linkedin-in"></i>
         </a>
 
-        <a href="#contact" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyanNeon to-violetNeon text-obsidian font-bold text-xs sm:text-sm hover:brightness-110 transition-all shadow-lg shadow-cyanNeon/20 flex items-center gap-2">
-          <span>Me Contacter</span>
-          <i class="fa-solid fa-paper-plane text-xs"></i>
+        <a href="#contact" class="px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-cyanNeon to-violetNeon text-obsidian font-bold text-xs sm:text-sm hover:brightness-110 transition-all shadow-lg shadow-cyanNeon/20 flex items-center gap-1.5 sm:gap-2 whitespace-nowrap shrink-0">
+          <span class="hidden xs:inline sm:inline">Me Contacter</span>
+          <span class="inline xs:hidden sm:hidden">Contact</span>
+          <i class="fa-solid fa-paper-plane text-[11px] sm:text-xs"></i>
         </a>
 
-        <!-- Mobile Menu Button -->
-        <button id="mobile-menu-btn" aria-label="Menu" class="lg:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200">
-          <i class="fa-solid fa-bars text-lg"></i>
+        <!-- Mobile / Tablet Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Menu" aria-expanded="false" class="xl:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-bars text-base sm:text-lg"></i>
         </button>
       </div>
     </nav>
 
-    <!-- Mobile Dropdown -->
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-obsidian/95 backdrop-blur-xl px-4 py-4 space-y-2">
-      <a href="#experience" class="mobile-link block px-3 py-2.5 rounded-xl hover:bg-white/5 text-slate-200 font-medium">Expériences Professionnelles</a>
-      <a href="#projects" class="mobile-link block px-3 py-2.5 rounded-xl hover:bg-white/5 text-slate-200 font-medium">Projets Réalisés</a>
-      <a href="#education" class="mobile-link block px-3 py-2.5 rounded-xl hover:bg-white/5 text-slate-200 font-medium">Parcours Académique</a>
-      <a href="#skills" class="mobile-link block px-3 py-2.5 rounded-xl hover:bg-white/5 text-slate-200 font-medium">Compétences, Langues & Vidéo IA</a>
-      <a href="#terminal" class="mobile-link block px-3 py-2.5 rounded-xl hover:bg-white/5 text-cyanNeon font-mono">&gt;_ Terminal Interactif</a>
-      <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-xl bg-cyanNeon/15 text-cyanNeon font-semibold">Contact Direct</a>
+    <!-- Mobile & Tablet Dropdown -->
+    <div id="mobile-menu" class="hidden xl:hidden border-t border-white/10 bg-obsidian/95 backdrop-blur-xl px-4 py-4 space-y-1.5 max-h-[calc(100vh-4rem)] overflow-y-auto">
+      <a href="#experience" class="mobile-link block px-3 py-2.5 rounded-xl hover:bg-white/5 text-slate-200 text-sm font-medium">Expériences Professionnelles</a>
+      <a href="#projects" class="mobile-link block px-3 py-2.5 rounded-xl hover:bg-white/5 text-slate-200 text-sm font-medium">Projets Réalisés</a>
+      <a href="#education" class="mobile-link block px-3 py-2.5 rounded-xl hover:bg-white/5 text-slate-200 text-sm font-medium">Parcours Académique</a>
+      <a href="#skills" class="mobile-link block px-3 py-2.5 rounded-xl hover:bg-white/5 text-slate-200 text-sm font-medium">Compétences, Langues & Vidéo IA</a>
+      <a href="#terminal" class="mobile-link block px-3 py-2.5 rounded-xl hover:bg-white/5 text-cyanNeon text-sm font-mono">&gt;_ Terminal Interactif</a>
+      <div class="pt-2 border-t border-white/10 flex items-center gap-2">
+        <a href="#contact" class="mobile-link flex-1 text-center px-3 py-2.5 rounded-xl bg-cyanNeon/15 text-cyanNeon text-sm font-semibold">Contact Direct</a>
+        <a href="https://www.linkedin.com/in/douae-bammou-034306325/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="sm:hidden w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-200">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+      </div>
     </div>
   </header>
 
-  <main class="relative z-10">
+  <main class="relative z-10 w-full">
     <!-- ==================== HERO SECTION ==================== -->
-    <section id="home" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 lg:pt-16 lg:pb-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <section id="home" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
         <!-- Left Column -->
-        <div class="lg:col-span-7 space-y-6">
+        <div class="lg:col-span-7 space-y-5 sm:space-y-6 min-w-0">
           <!-- Availability Pill -->
-          <div class="inline-flex flex-wrap items-center gap-2.5 px-4 py-2 rounded-2xl bg-emerald-500/10 border border-emerald-400/35 text-emerald-300 text-xs sm:text-sm font-mono">
-            <span class="relative flex h-2.5 w-2.5 shrink-0">
+          <div class="inline-flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl bg-emerald-500/10 border border-emerald-400/35 text-emerald-300 text-[11px] sm:text-sm font-mono max-w-full">
+            <span class="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5 shrink-0">
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 sm:h-2.5 sm:w-2.5 bg-emerald-400"></span>
             </span>
-            <span>Disponible pour Stage Mi-Temps (1/2 journée) • Oujda</span>
+            <span class="leading-snug">Disponible pour Stage Mi-Temps (1/2 journée) • Oujda</span>
           </div>
 
-          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.08] text-white">
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.1] text-white break-words">
             Douae <span class="text-gradient-aurora">BAMMOU</span>
-            <span class="block text-2xl sm:text-3xl lg:text-4xl text-slate-200 mt-2 font-bold">
+            <span class="block text-xl sm:text-3xl lg:text-4xl text-slate-200 mt-2 font-bold leading-snug">
               Développeuse Web Full-Stack & Créatrice Digitale
             </span>
           </h1>
 
-          <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+          <p class="text-slate-300 text-sm sm:text-base lg:text-lg max-w-2xl leading-relaxed">
             Étudiante en <strong class="text-white">Parcours d'Excellence CTN</strong> (Communication et Transformation Numérique) à l'UMP Oujda et diplômée en <strong class="text-cyanNeon">Développement Digital</strong>. Je conçois des sites web modernes et performants (<span class="text-white">ecomaison.ma, kabprom.com, fitnessprom.net</span>) et j'explore la <span class="text-roseNeon font-medium">création vidéo par IA appliquée à l'architecture</span>.
           </p>
 
           <!-- Dynamic Typing Terminal Bar -->
-          <div class="rounded-2xl bg-[#0a0c15] border border-white/10 p-4 font-mono text-xs sm:text-sm shadow-2xl max-w-xl">
-            <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-white/5 text-slate-500 text-xs">
+          <div class="rounded-2xl bg-[#0a0c15] border border-white/10 p-3.5 sm:p-4 font-mono text-xs sm:text-sm shadow-2xl max-w-xl w-full overflow-hidden">
+            <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-white/5 text-slate-500 text-[11px] sm:text-xs">
               <div class="flex items-center gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
-                <span class="ml-2 text-slate-400">douae.profile.js</span>
+                <span class="ml-1.5 text-slate-400">douae.profile.js</span>
               </div>
               <span class="text-cyanNeon/80">Oujda, MA</span>
             </div>
-            <div class="text-slate-300">
+            <div class="text-slate-300 min-h-[2.5rem] sm:min-h-[1.5rem] break-words">
               <span class="text-violetNeon">const</span> <span class="text-cyanNeon">specialite</span> = <span class="text-amberNeon">"</span><span id="typing-text" class="text-amberNeon font-semibold"></span><span class="cursor-blink text-cyanNeon">|</span><span class="text-amberNeon">"</span>;
             </div>
           </div>
 
           <!-- Primary Action Buttons -->
-          <div class="flex flex-wrap items-center gap-3.5 pt-2">
-            <a href="#projects" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-cyanNeon to-emerald-400 text-obsidian font-bold text-sm sm:text-base hover:scale-[1.02] active:scale-[0.99] transition-all shadow-xl shadow-cyanNeon/20 flex items-center gap-2">
+          <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-1">
+            <a href="#projects" class="px-5 sm:px-6 py-3.5 rounded-2xl bg-gradient-to-r from-cyanNeon to-emerald-400 text-obsidian font-bold text-sm sm:text-base hover:scale-[1.02] active:scale-[0.99] transition-all shadow-xl shadow-cyanNeon/20 flex items-center justify-center gap-2">
               <i class="fa-solid fa-layer-group"></i>
               <span>Découvrir mes Projets</span>
             </a>
 
-            <a href="#terminal" class="px-6 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-mono text-sm sm:text-base transition-all flex items-center gap-2">
+            <a href="#terminal" class="px-5 sm:px-6 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-mono text-sm sm:text-base transition-all flex items-center justify-center gap-2">
               <span class="text-cyanNeon">&gt;_</span>
               <span>Console Interactive</span>
             </a>
@@ -266,15 +286,15 @@
         </div>
 
         <!-- Right Column: 3D Interactive Holo-Profile Card -->
-        <div class="lg:col-span-5 holo-wrapper flex justify-center">
-          <div id="holo-card" class="holo-card relative w-full max-w-md rounded-3xl p-6 sm:p-7 overflow-hidden select-none">
+        <div class="lg:col-span-5 holo-wrapper flex justify-center w-full min-w-0">
+          <div id="holo-card" class="holo-card relative w-full max-w-md rounded-3xl p-4 sm:p-6 lg:p-7 overflow-hidden select-none">
             <div id="holo-glare" class="holo-glare absolute inset-0 opacity-0 transition-opacity duration-300"></div>
 
             <!-- Card Header -->
-            <div class="flex items-start justify-between mb-5 relative z-10">
-              <div class="flex items-center gap-3.5">
+            <div class="flex items-start justify-between gap-2 mb-5 relative z-10">
+              <div class="flex items-center gap-3 min-w-0">
                 <!-- Custom Architectural & Digital Monogram SVG -->
-                <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-cyanNeon via-violetNeon to-roseNeon p-[2px] shadow-lg">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-2xl bg-gradient-to-tr from-cyanNeon via-violetNeon to-roseNeon p-[2px] shadow-lg">
                   <div class="w-full h-full rounded-[14px] bg-obsidian flex items-center justify-center relative overflow-hidden">
                     <svg viewBox="0 0 80 80" class="w-full h-full">
                       <defs>
@@ -289,39 +309,39 @@
                     </svg>
                   </div>
                 </div>
-                <div>
-                  <span class="text-[11px] font-mono uppercase tracking-widest text-cyanNeon">DEV // CTN EXCELLENCE</span>
-                  <h2 class="font-display font-bold text-xl text-white">Douae BAMMOU</h2>
-                  <p class="text-xs text-slate-400 font-mono">Oujda, Maroc • Stage 1/2 Journée</p>
+                <div class="min-w-0">
+                  <span class="text-[10px] sm:text-[11px] font-mono uppercase tracking-widest text-cyanNeon block truncate">DEV // CTN EXCELLENCE</span>
+                  <h2 class="font-display font-bold text-lg sm:text-xl text-white truncate">Douae BAMMOU</h2>
+                  <p class="text-[11px] sm:text-xs text-slate-400 font-mono truncate">Oujda, Maroc • Stage 1/2 Journée</p>
                 </div>
               </div>
-              <a href="https://www.linkedin.com/in/douae-bammou-034306325/" target="_blank" rel="noopener noreferrer" title="Profil LinkedIn" class="text-slate-400 hover:text-cyanNeon transition-colors">
-                <i class="fa-brands fa-linkedin text-2xl"></i>
+              <a href="https://www.linkedin.com/in/douae-bammou-034306325/" target="_blank" rel="noopener noreferrer" title="Profil LinkedIn" class="text-slate-400 hover:text-cyanNeon transition-colors shrink-0">
+                <i class="fa-brands fa-linkedin text-xl sm:text-2xl"></i>
               </a>
             </div>
 
             <!-- Live Websites Pill List -->
-            <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 mb-5 relative z-10 space-y-2">
-              <div class="text-[11px] font-mono text-slate-400 flex items-center justify-between">
+            <div class="p-3 sm:p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 mb-4 sm:mb-5 relative z-10 space-y-2">
+              <div class="text-[10px] sm:text-[11px] font-mono text-slate-400 flex items-center justify-between">
                 <span>SITES EN PRODUCTION</span>
                 <span class="text-emerald-400">● LIVE</span>
               </div>
-              <div class="flex flex-wrap gap-1.5 font-mono text-xs">
-                <a href="https://ecomaison.ma" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-cyanNeon/15 text-cyanNeon border border-cyanNeon/30 hover:bg-cyanNeon hover:text-obsidian transition-colors">
+              <div class="flex flex-wrap gap-1.5 font-mono text-[11px] sm:text-xs">
+                <a href="https://ecomaison.ma" target="_blank" rel="noopener noreferrer" class="px-2 sm:px-2.5 py-1 rounded-lg bg-cyanNeon/15 text-cyanNeon border border-cyanNeon/30 hover:bg-cyanNeon hover:text-obsidian transition-colors">
                   ecomaison.ma ↗
                 </a>
-                <a href="https://kabprom.com" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-violetNeon/15 text-violetNeon border border-violetNeon/30 hover:bg-violetNeon hover:text-white transition-colors">
+                <a href="https://kabprom.com" target="_blank" rel="noopener noreferrer" class="px-2 sm:px-2.5 py-1 rounded-lg bg-violetNeon/15 text-violetNeon border border-violetNeon/30 hover:bg-violetNeon hover:text-white transition-colors">
                   kabprom.com ↗
                 </a>
-                <a href="https://fitnessprom.net" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-roseNeon/15 text-roseNeon border border-roseNeon/30 hover:bg-roseNeon hover:text-white transition-colors">
+                <a href="https://fitnessprom.net" target="_blank" rel="noopener noreferrer" class="px-2 sm:px-2.5 py-1 rounded-lg bg-roseNeon/15 text-roseNeon border border-roseNeon/30 hover:bg-roseNeon hover:text-white transition-colors">
                   fitnessprom.net ↗
                 </a>
               </div>
             </div>
 
             <!-- Tech Stack Badges -->
-            <div class="space-y-2.5 mb-5 relative z-10">
-              <div class="grid grid-cols-4 gap-2 text-center font-mono text-[11px]">
+            <div class="space-y-2 mb-4 sm:mb-5 relative z-10">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center font-mono text-[11px]">
                 <div class="p-2 rounded-xl bg-orange-500/10 border border-orange-500/30 text-orange-300">
                   <i class="fa-brands fa-html5 text-sm block mb-0.5"></i>HTML5
                 </div>
@@ -349,7 +369,7 @@
             </div>
 
             <!-- Quick Direct Contact Row -->
-            <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono relative z-10">
+            <div class="pt-3.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs font-mono relative z-10">
               <a href="tel:+212611184691" class="text-slate-300 hover:text-cyanNeon transition-colors flex items-center gap-1.5">
                 <i class="fa-solid fa-phone text-cyanNeon"></i>
                 <span>06 11 18 46 91</span>
@@ -366,28 +386,28 @@
     </section>
 
     <!-- ==================== EXPÉRIENCES PROFESSIONNELLES ==================== -->
-    <section id="experience" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/5">
-      <div class="reveal flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+    <section id="experience" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 border-t border-white/5">
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-12 gap-4">
         <div>
           <span class="font-mono text-xs uppercase tracking-widest text-cyanNeon">// 01. PARCOURS PROFESSIONNEL</span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Expériences & Stages</h2>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-2">Expériences & Stages</h2>
         </div>
-        <div class="px-4 py-2 rounded-xl bg-cyanNeon/10 border border-cyanNeon/25 font-mono text-xs text-cyanNeon">
+        <div class="self-start md:self-auto px-3.5 sm:px-4 py-2 rounded-xl bg-cyanNeon/10 border border-cyanNeon/25 font-mono text-[11px] sm:text-xs text-cyanNeon">
           <i class="fa-solid fa-clock mr-1.5"></i>Recherche Stage : 1/2 Journée (Mi-Temps)
         </div>
       </div>
 
-      <div class="relative border-l-2 border-white/10 ml-3 sm:ml-6 space-y-8">
+      <div class="relative border-l-2 border-white/10 ml-2 sm:ml-6 space-y-6 sm:space-y-8">
         <!-- Exp 1: Freelance RKAIN Samir -->
-        <div class="reveal relative pl-8 sm:pl-10">
+        <div class="reveal relative pl-5 sm:pl-10">
           <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-cyanNeon shadow-[0_0_16px_#00f5d4]"></span>
-          <div class="glass-card rounded-3xl p-6 sm:p-7">
+          <div class="glass-card rounded-3xl p-5 sm:p-7">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span class="font-mono text-xs text-cyanNeon font-semibold">Actuel • Freelance</span>
-              <span class="px-3 py-1 rounded-full text-[11px] font-mono bg-cyanNeon/15 text-cyanNeon border border-cyanNeon/30">Oujda • Architecture & Web</span>
+              <span class="px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-mono bg-cyanNeon/15 text-cyanNeon border border-cyanNeon/30">Oujda • Architecture & Web</span>
             </div>
-            <h3 class="font-display font-bold text-xl sm:text-2xl text-white">Développeuse Web Freelance — Cabinet d'Architecture RKAIN Samir</h3>
-            <p class="text-slate-300 text-sm sm:text-base mt-2.5 leading-relaxed">
+            <h3 class="font-display font-bold text-lg sm:text-2xl text-white leading-snug">Développeuse Web Freelance — Cabinet d'Architecture RKAIN Samir</h3>
+            <p class="text-slate-300 text-xs sm:text-base mt-2.5 leading-relaxed">
               Conception intégrale, web design et développement du site officiel <strong class="text-white">ecomaison.ma</strong> dédié à l'architecture contemporaine et à l'éco-construction. Mise en valeur visuelle des projets architecturaux et optimisation de l'expérience utilisateur.
             </p>
             <div class="mt-4 flex flex-wrap items-center gap-3">
@@ -395,24 +415,24 @@
                 <span>Visiter ecomaison.ma</span>
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
               </a>
-              <span class="font-mono text-xs text-slate-400">HTML5 • CSS3 • JavaScript • PHP • Web Design</span>
+              <span class="font-mono text-[11px] sm:text-xs text-slate-400">HTML5 • CSS3 • JavaScript • PHP • Web Design</span>
             </div>
           </div>
         </div>
 
         <!-- Exp 2: KABPROM Manufacture -->
-        <div class="reveal relative pl-8 sm:pl-10">
+        <div class="reveal relative pl-5 sm:pl-10">
           <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-violetNeon shadow-[0_0_16px_#9b5de5]"></span>
-          <div class="glass-card rounded-3xl p-6 sm:p-7">
+          <div class="glass-card rounded-3xl p-5 sm:p-7">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span class="font-mono text-xs text-violetNeon font-semibold">01/11/2024 — 01/04/2025 (5 mois)</span>
-              <span class="px-3 py-1 rounded-full text-[11px] font-mono bg-violetNeon/15 text-violetNeon border border-violetNeon/30">Guenfouda (Oujda)</span>
+              <span class="px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-mono bg-violetNeon/15 text-violetNeon border border-violetNeon/30">Guenfouda (Oujda)</span>
             </div>
-            <h3 class="font-display font-bold text-xl sm:text-2xl text-white">Responsable Création, Suivi & Marketing des Sites Web — KABPROM Manufacture</h3>
-            <p class="text-slate-300 text-sm sm:text-base mt-2.5 leading-relaxed">
+            <h3 class="font-display font-bold text-lg sm:text-2xl text-white leading-snug">Responsable Création, Suivi & Marketing des Sites Web — KABPROM Manufacture</h3>
+            <p class="text-slate-300 text-xs sm:text-base mt-2.5 leading-relaxed">
               Pilotage complet de la présence digitale de l'entreprise : création, mise à jour technique, maintenance continue et stratégie marketing des plateformes <strong class="text-white">kabprom.com</strong> et <strong class="text-white">fitnessprom.net</strong>.
             </p>
-            <div class="mt-4 flex flex-wrap items-center gap-3">
+            <div class="mt-4 flex flex-wrap items-center gap-2.5 sm:gap-3">
               <a href="https://kabprom.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-violetNeon/20 hover:bg-violetNeon text-violetNeon hover:text-white border border-violetNeon/40 font-mono text-xs font-semibold transition-all">
                 <span>kabprom.com</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
@@ -426,29 +446,29 @@
         </div>
 
         <!-- Exp 3 & 4: Stages Mars 2024 -->
-        <div class="reveal relative pl-8 sm:pl-10">
+        <div class="reveal relative pl-5 sm:pl-10">
           <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-roseNeon shadow-[0_0_16px_#f15bb5]"></span>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
             <!-- SupMTI -->
-            <div class="glass-card rounded-3xl p-6">
-              <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="glass-card rounded-3xl p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <span class="font-mono text-xs text-roseNeon">01/03/2024 — 31/03/2024</span>
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-white/5 text-slate-300">Stage Dev</span>
               </div>
-              <h3 class="font-display font-bold text-lg text-white">Stagiaire Développeuse Web — SupMTI Oujda</h3>
-              <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+              <h3 class="font-display font-bold text-base sm:text-lg text-white">Stagiaire Développeuse Web — SupMTI Oujda</h3>
+              <p class="text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed">
                 Conception et développement d'une application web sous le thème <strong class="text-slate-200">« Gestion des concours »</strong> (inscription des candidats, gestion des épreuves et suivi administratif).
               </p>
             </div>
 
             <!-- CHU Mohammed VI -->
-            <div class="glass-card rounded-3xl p-6">
-              <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="glass-card rounded-3xl p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <span class="font-mono text-xs text-amberNeon">01/03/2024 — 29/03/2024</span>
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-white/5 text-slate-300">Stage IT & SI</span>
               </div>
-              <h3 class="font-display font-bold text-lg text-white">Stagiaire Service Informatique & SI — CHU Mohammed VI Oujda</h3>
-              <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+              <h3 class="font-display font-bold text-base sm:text-lg text-white">Stagiaire Service Informatique & SI — CHU Mohammed VI Oujda</h3>
+              <p class="text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed">
                 Immersion au sein du Service Informatique et Système d'Information hospitalier : découverte de l'infrastructure réseau, maintenance et support applicatif.
               </p>
             </div>
@@ -458,86 +478,86 @@
     </section>
 
     <!-- ==================== PROJETS PHARES ==================== -->
-    <section id="projects" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/5">
-      <div class="reveal flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+    <section id="projects" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 border-t border-white/5">
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-5">
         <div>
           <span class="font-mono text-xs uppercase tracking-widest text-cyanNeon">// 02. PORTFOLIO & RÉALISATIONS</span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Projets Web Réalisés</h2>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-2">Projets Web Réalisés</h2>
         </div>
 
         <!-- Category Filters -->
         <div class="flex flex-wrap gap-2">
-          <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-mono bg-cyanNeon text-obsidian font-bold transition-all">
+          <button data-filter="all" class="filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-mono bg-cyanNeon text-obsidian font-bold transition-all">
             Tous (5)
           </button>
-          <button data-filter="live" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-mono bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition-all">
+          <button data-filter="live" class="filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-mono bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition-all">
             Sites En Ligne
           </button>
-          <button data-filter="app" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-mono bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition-all">
+          <button data-filter="app" class="filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-mono bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition-all">
             Applications & En Cours
           </button>
         </div>
       </div>
 
       <!-- Grid rendered by JS -->
-      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"></div>
     </section>
 
     <!-- ==================== PARCOURS ACADÉMIQUE & FORMATIONS ==================== -->
-    <section id="education" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/5">
-      <div class="reveal mb-12">
+    <section id="education" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 border-t border-white/5">
+      <div class="reveal mb-10 sm:mb-12">
         <span class="font-mono text-xs uppercase tracking-widest text-cyanNeon">// 03. ÉTUDES & CERTIFICATIONS</span>
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Parcours Académique & Formations</h2>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-2">Parcours Académique & Formations</h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
         <!-- Formation 1: CTN -->
-        <div class="reveal glass-card rounded-3xl p-6 sm:p-7 border-l-4 border-l-cyanNeon">
+        <div class="reveal glass-card rounded-3xl p-5 sm:p-7 border-l-4 border-l-cyanNeon">
           <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="px-3 py-1 rounded-full bg-cyanNeon/15 text-cyanNeon font-mono text-xs font-semibold">En cours • Excellence</span>
-            <i class="fa-solid fa-graduation-cap text-cyanNeon text-xl"></i>
+            <span class="px-3 py-1 rounded-full bg-cyanNeon/15 text-cyanNeon font-mono text-[11px] sm:text-xs font-semibold">En cours • Excellence</span>
+            <i class="fa-solid fa-graduation-cap text-cyanNeon text-lg sm:text-xl"></i>
           </div>
-          <h3 class="font-display font-bold text-xl text-white">Parcours d'Excellence CTN — Communication et Transformation Numérique</h3>
-          <p class="text-sm text-cyanNeon font-medium mt-1">Université Mohammed Premier (UMP) — Faculté des Lettres et des Sciences Humaines, Oujda</p>
+          <h3 class="font-display font-bold text-lg sm:text-xl text-white">Parcours d'Excellence CTN — Communication et Transformation Numérique</h3>
+          <p class="text-xs sm:text-sm text-cyanNeon font-medium mt-1">Université Mohammed Premier (UMP) — Faculté des Lettres et des Sciences Humaines, Oujda</p>
           <p class="text-slate-400 text-xs sm:text-sm mt-3 leading-relaxed">
             Formation universitaire d'excellence alliant stratégie digitale, transformation numérique des organisations et communication moderne.
           </p>
         </div>
 
         <!-- Formation 2: Développement Digital -->
-        <div class="reveal glass-card rounded-3xl p-6 sm:p-7 border-l-4 border-l-violetNeon">
+        <div class="reveal glass-card rounded-3xl p-5 sm:p-7 border-l-4 border-l-violetNeon">
           <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="px-3 py-1 rounded-full bg-violetNeon/15 text-violetNeon font-mono text-xs font-semibold">Diplômée • 2024</span>
-            <i class="fa-solid fa-code text-violetNeon text-xl"></i>
+            <span class="px-3 py-1 rounded-full bg-violetNeon/15 text-violetNeon font-mono text-[11px] sm:text-xs font-semibold">Diplômée • 2024</span>
+            <i class="fa-solid fa-code text-violetNeon text-lg sm:text-xl"></i>
           </div>
-          <h3 class="font-display font-bold text-xl text-white">Diplôme en Développement Digital</h3>
-          <p class="text-sm text-violetNeon font-medium mt-1">Centre Mixte de Formation Professionnelle, Oujda</p>
+          <h3 class="font-display font-bold text-lg sm:text-xl text-white">Diplôme en Développement Digital</h3>
+          <p class="text-xs sm:text-sm text-violetNeon font-medium mt-1">Centre Mixte de Formation Professionnelle, Oujda</p>
           <p class="text-slate-400 text-xs sm:text-sm mt-3 leading-relaxed">
             Maîtrise complète du développement web front-end et back-end : HTML5, CSS3, JavaScript, PHP, bases de données MySQL, React, Laravel et Git.
           </p>
         </div>
 
         <!-- Formation 3: MESHKAT Education -->
-        <div class="reveal glass-card rounded-3xl p-6 sm:p-7 border-l-4 border-l-roseNeon">
+        <div class="reveal glass-card rounded-3xl p-5 sm:p-7 border-l-4 border-l-roseNeon">
           <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="px-3 py-1 rounded-full bg-roseNeon/15 text-roseNeon font-mono text-xs font-semibold">Certification en ligne</span>
-            <i class="fa-solid fa-pen-nib text-roseNeon text-xl"></i>
+            <span class="px-3 py-1 rounded-full bg-roseNeon/15 text-roseNeon font-mono text-[11px] sm:text-xs font-semibold">Certification en ligne</span>
+            <i class="fa-solid fa-pen-nib text-roseNeon text-lg sm:text-xl"></i>
           </div>
-          <h3 class="font-display font-bold text-xl text-white">Formation Spécialisée en Web Design</h3>
-          <p class="text-sm text-roseNeon font-medium mt-1">MESHKAT Education</p>
+          <h3 class="font-display font-bold text-lg sm:text-xl text-white">Formation Spécialisée en Web Design</h3>
+          <p class="text-xs sm:text-sm text-roseNeon font-medium mt-1">MESHKAT Education</p>
           <p class="text-slate-400 text-xs sm:text-sm mt-3 leading-relaxed">
             Conception d'interfaces esthétiques et ergonomiques (UI/UX), harmonie des couleurs, typographie web et design responsive centré utilisateur.
           </p>
         </div>
 
         <!-- Formation 4: Bac Pro -->
-        <div class="reveal glass-card rounded-3xl p-6 sm:p-7 border-l-4 border-l-amberNeon">
+        <div class="reveal glass-card rounded-3xl p-5 sm:p-7 border-l-4 border-l-amberNeon">
           <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="px-3 py-1 rounded-full bg-amberNeon/15 text-amberNeon font-mono text-xs font-semibold">Obtenu • 2022</span>
-            <i class="fa-solid fa-gears text-amberNeon text-xl"></i>
+            <span class="px-3 py-1 rounded-full bg-amberNeon/15 text-amberNeon font-mono text-[11px] sm:text-xs font-semibold">Obtenu • 2022</span>
+            <i class="fa-solid fa-gears text-amberNeon text-lg sm:text-xl"></i>
           </div>
-          <h3 class="font-display font-bold text-xl text-white">Baccalauréat Professionnel en Maintenance Industrielle</h3>
-          <p class="text-sm text-amberNeon font-medium mt-1">Établissement EZZARKTOUNI, Jerada</p>
+          <h3 class="font-display font-bold text-lg sm:text-xl text-white">Baccalauréat Professionnel en Maintenance Industrielle</h3>
+          <p class="text-xs sm:text-sm text-amberNeon font-medium mt-1">Établissement EZZARKTOUNI, Jerada</p>
           <p class="text-slate-400 text-xs sm:text-sm mt-3 leading-relaxed">
             Rigueur technique, diagnostic méthodique des systèmes et esprit d'analyse appliqués aujourd'hui à la résolution de problèmes informatiques.
           </p>
@@ -546,60 +566,60 @@
     </section>
 
     <!-- ==================== COMPÉTENCES, LANGUES & CRÉATIVITÉ IA ==================== -->
-    <section id="skills" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/5">
-      <div class="reveal mb-12">
+    <section id="skills" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 border-t border-white/5">
+      <div class="reveal mb-10 sm:mb-12">
         <span class="font-mono text-xs uppercase tracking-widest text-cyanNeon">// 04. SAVOIR-FAIRE & CRÉATIVITÉ</span>
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Compétences, Langues & Univers Créatif</h2>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-2">Compétences, Langues & Univers Créatif</h2>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
         <!-- Technical Skills (7 cols) -->
-        <div class="reveal lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="reveal lg:col-span-7 glass-card rounded-3xl p-5 sm:p-8 space-y-6">
           <div>
-            <h3 class="font-display font-bold text-xl text-white flex items-center gap-2.5">
+            <h3 class="font-display font-bold text-lg sm:text-xl text-white flex items-center gap-2.5">
               <i class="fa-solid fa-laptop-code text-cyanNeon"></i>
               <span>Technologies Web (Usage Quotidien)</span>
             </h3>
             <p class="text-xs text-slate-400 mt-1">Technologies utilisées activement sur mes projets clients et académiques</p>
 
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
               <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-orange-500/25 flex items-center gap-3">
-                <i class="fa-brands fa-html5 text-orange-400 text-2xl"></i>
+                <i class="fa-brands fa-html5 text-orange-400 text-2xl shrink-0"></i>
                 <div>
                   <div class="font-bold text-sm text-white">HTML5</div>
                   <div class="text-[11px] text-slate-400">Sémantique & SEO</div>
                 </div>
               </div>
               <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-sky-500/25 flex items-center gap-3">
-                <i class="fa-brands fa-css3-alt text-sky-400 text-2xl"></i>
+                <i class="fa-brands fa-css3-alt text-sky-400 text-2xl shrink-0"></i>
                 <div>
                   <div class="font-bold text-sm text-white">CSS3</div>
                   <div class="text-[11px] text-slate-400">Responsive & UI</div>
                 </div>
               </div>
               <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-yellow-400/25 flex items-center gap-3">
-                <i class="fa-brands fa-js text-yellow-400 text-2xl"></i>
+                <i class="fa-brands fa-js text-yellow-400 text-2xl shrink-0"></i>
                 <div>
                   <div class="font-bold text-sm text-white">JavaScript</div>
                   <div class="text-[11px] text-slate-400">ES6+ & DOM</div>
                 </div>
               </div>
               <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-indigo-400/25 flex items-center gap-3">
-                <i class="fa-brands fa-php text-indigo-400 text-2xl"></i>
+                <i class="fa-brands fa-php text-indigo-400 text-2xl shrink-0"></i>
                 <div>
                   <div class="font-bold text-sm text-white">PHP</div>
                   <div class="text-[11px] text-slate-400">Back-end & POO</div>
                 </div>
               </div>
               <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-emerald-400/25 flex items-center gap-3">
-                <i class="fa-solid fa-database text-emerald-400 text-xl"></i>
+                <i class="fa-solid fa-database text-emerald-400 text-xl shrink-0"></i>
                 <div>
                   <div class="font-bold text-sm text-white">MySQL</div>
                   <div class="text-[11px] text-slate-400">Bases de données</div>
                 </div>
               </div>
               <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-roseNeon/25 flex items-center gap-3">
-                <i class="fa-solid fa-wand-magic-sparkles text-roseNeon text-xl"></i>
+                <i class="fa-solid fa-wand-magic-sparkles text-roseNeon text-xl shrink-0"></i>
                 <div>
                   <div class="font-bold text-sm text-white">Web Design</div>
                   <div class="text-[11px] text-slate-400">UI/UX & Marketing</div>
@@ -640,43 +660,43 @@
         <!-- Languages & AI Creative Passions (5 cols) -->
         <div class="reveal lg:col-span-5 flex flex-col gap-6">
           <!-- Passions & AI Architecture Video -->
-          <div class="glass-card rounded-3xl p-6 sm:p-7 bg-gradient-to-br from-violetNeon/10 via-surface to-roseNeon/10 border-violetNeon/30">
+          <div class="glass-card rounded-3xl p-5 sm:p-7 bg-gradient-to-br from-violetNeon/10 via-surface to-roseNeon/10 border-violetNeon/30">
             <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-xl bg-roseNeon/20 border border-roseNeon/40 flex items-center justify-center text-roseNeon">
+              <div class="w-10 h-10 shrink-0 rounded-xl bg-roseNeon/20 border border-roseNeon/40 flex items-center justify-center text-roseNeon">
                 <i class="fa-solid fa-film"></i>
               </div>
               <div>
-                <h3 class="font-display font-bold text-lg text-white">Créativité & Vidéo IA Architecture</h3>
+                <h3 class="font-display font-bold text-base sm:text-lg text-white">Créativité & Vidéo IA Architecture</h3>
                 <span class="text-[11px] font-mono text-roseNeon">Passion & Innovation Digitale</span>
               </div>
             </div>
             <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300">
               <li class="flex items-start gap-2.5">
-                <i class="fa-solid fa-building text-cyanNeon mt-1"></i>
+                <i class="fa-solid fa-building text-cyanNeon mt-1 shrink-0"></i>
                 <span><strong class="text-white">Vidéos IA & Architecture :</strong> Création de rendus vidéo générés par Intelligence Artificielle mettant en scène des concepts architecturaux et espaces modernes.</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <i class="fa-solid fa-globe text-violetNeon mt-1"></i>
+                <i class="fa-solid fa-globe text-violetNeon mt-1 shrink-0"></i>
                 <span><strong class="text-white">Création Web & Identité Visuelle :</strong> Conception de sites vitrines et e-commerce à forte valeur esthétique.</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <i class="fa-solid fa-bullhorn text-amberNeon mt-1"></i>
+                <i class="fa-solid fa-bullhorn text-amberNeon mt-1 shrink-0"></i>
                 <span><strong class="text-white">Marketing Digital & Stratégie :</strong> Visibilité en ligne, gestion de contenu et transformation numérique.</span>
               </li>
             </ul>
           </div>
 
           <!-- Languages Card -->
-          <div class="glass-card rounded-3xl p-6 sm:p-7">
+          <div class="glass-card rounded-3xl p-5 sm:p-7">
             <h3 class="font-display font-bold text-lg text-white mb-4 flex items-center gap-2">
               <i class="fa-solid fa-language text-cyanNeon"></i>
               <span>Langues</span>
             </h3>
-            <div class="space-y-3.5 text-sm">
+            <div class="space-y-3.5 text-xs sm:text-sm">
               <div>
-                <div class="flex justify-between mb-1">
+                <div class="flex justify-between gap-2 mb-1">
                   <span class="font-semibold text-white">Arabe</span>
-                  <span class="font-mono text-xs text-cyanNeon">Langue maternelle</span>
+                  <span class="font-mono text-[11px] sm:text-xs text-cyanNeon text-right">Langue maternelle</span>
                 </div>
                 <div class="w-full h-1.5 rounded-full bg-white/10">
                   <div class="h-full rounded-full bg-cyanNeon" style="width: 100%"></div>
@@ -684,9 +704,9 @@
               </div>
 
               <div>
-                <div class="flex justify-between mb-1">
+                <div class="flex justify-between gap-2 mb-1">
                   <span class="font-semibold text-white">Français</span>
-                  <span class="font-mono text-xs text-violetNeon">Intermédiaire (Compréhension solide)</span>
+                  <span class="font-mono text-[11px] sm:text-xs text-violetNeon text-right">Intermédiaire (Compréhension solide)</span>
                 </div>
                 <div class="w-full h-1.5 rounded-full bg-white/10">
                   <div class="h-full rounded-full bg-violetNeon" style="width: 68%"></div>
@@ -694,9 +714,9 @@
               </div>
 
               <div>
-                <div class="flex justify-between mb-1">
+                <div class="flex justify-between gap-2 mb-1">
                   <span class="font-semibold text-white">Anglais</span>
-                  <span class="font-mono text-xs text-roseNeon">Intermédiaire (Technique & lecture)</span>
+                  <span class="font-mono text-[11px] sm:text-xs text-roseNeon text-right">Intermédiaire (Technique & lecture)</span>
                 </div>
                 <div class="w-full h-1.5 rounded-full bg-white/10">
                   <div class="h-full rounded-full bg-roseNeon" style="width: 65%"></div>
@@ -709,92 +729,92 @@
     </section>
 
     <!-- ==================== INTERACTIVE TERMINAL ==================== -->
-    <section id="terminal" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/5">
-      <div class="reveal text-center mb-10">
+    <section id="terminal" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 border-t border-white/5">
+      <div class="reveal text-center mb-8 sm:mb-10">
         <span class="font-mono text-xs uppercase tracking-widest text-cyanNeon">// 05. CONSOLE GEEK</span>
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Terminal Interactif de Douae</h2>
-        <p class="text-slate-400 text-sm sm:text-base mt-2">
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-2">Terminal Interactif de Douae</h2>
+        <p class="text-slate-400 text-xs sm:text-base mt-2">
           Cliquez sur une commande ou tapez <code class="text-cyanNeon">help</code> pour explorer mon CV en ligne de commande.
         </p>
       </div>
 
-      <div class="reveal rounded-3xl overflow-hidden border border-cyanNeon/30 bg-[#080a12] shadow-2xl shadow-cyanNeon/10">
+      <div class="reveal rounded-3xl overflow-hidden border border-cyanNeon/30 bg-[#080a12] shadow-2xl shadow-cyanNeon/10 w-full">
         <!-- Top Bar -->
-        <div class="px-4 py-3 bg-[#101322] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+        <div class="px-3.5 sm:px-4 py-3 bg-[#101322] border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div class="flex items-center gap-2">
             <span class="w-3 h-3 rounded-full bg-rose-500"></span>
             <span class="w-3 h-3 rounded-full bg-amber-400"></span>
             <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-            <span class="ml-2 font-mono text-xs text-slate-400">douae@oujda:~ — bash</span>
+            <span class="ml-1.5 font-mono text-[11px] sm:text-xs text-slate-400 truncate">douae@oujda:~ — bash</span>
           </div>
-          <div class="flex flex-wrap items-center gap-1.5 font-mono text-xs">
-            <button data-cmd="help" class="cmd-chip px-2.5 py-1 rounded-lg bg-white/5 hover:bg-cyanNeon/20 text-cyanNeon border border-white/10 transition-colors">help</button>
-            <button data-cmd="stage" class="cmd-chip px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 transition-colors">stage</button>
-            <button data-cmd="projects" class="cmd-chip px-2.5 py-1 rounded-lg bg-white/5 hover:bg-cyanNeon/20 text-slate-300 border border-white/10 transition-colors">projects</button>
-            <button data-cmd="education" class="cmd-chip px-2.5 py-1 rounded-lg bg-white/5 hover:bg-cyanNeon/20 text-slate-300 border border-white/10 transition-colors">education</button>
-            <button data-cmd="contact" class="cmd-chip px-2.5 py-1 rounded-lg bg-white/5 hover:bg-cyanNeon/20 text-slate-300 border border-white/10 transition-colors">contact</button>
-            <button data-cmd="clear" class="cmd-chip px-2.5 py-1 rounded-lg bg-white/5 hover:bg-rose-500/20 text-rose-300 border border-white/10 transition-colors">clear</button>
+          <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px] sm:text-xs">
+            <button data-cmd="help" class="cmd-chip px-2 sm:px-2.5 py-1 rounded-lg bg-white/5 hover:bg-cyanNeon/20 text-cyanNeon border border-white/10 transition-colors">help</button>
+            <button data-cmd="stage" class="cmd-chip px-2 sm:px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 transition-colors">stage</button>
+            <button data-cmd="projects" class="cmd-chip px-2 sm:px-2.5 py-1 rounded-lg bg-white/5 hover:bg-cyanNeon/20 text-slate-300 border border-white/10 transition-colors">projects</button>
+            <button data-cmd="education" class="cmd-chip px-2 sm:px-2.5 py-1 rounded-lg bg-white/5 hover:bg-cyanNeon/20 text-slate-300 border border-white/10 transition-colors">education</button>
+            <button data-cmd="contact" class="cmd-chip px-2 sm:px-2.5 py-1 rounded-lg bg-white/5 hover:bg-cyanNeon/20 text-slate-300 border border-white/10 transition-colors">contact</button>
+            <button data-cmd="clear" class="cmd-chip px-2 sm:px-2.5 py-1 rounded-lg bg-white/5 hover:bg-rose-500/20 text-rose-300 border border-white/10 transition-colors">clear</button>
           </div>
         </div>
 
         <!-- Output Area -->
-        <div id="terminal-output" class="p-5 sm:p-6 h-64 overflow-y-auto font-mono text-xs sm:text-sm space-y-2.5 text-slate-300">
+        <div id="terminal-output" class="p-4 sm:p-6 h-60 sm:h-64 overflow-y-auto font-mono text-xs sm:text-sm space-y-2.5 text-slate-300 break-words">
           <div class="text-cyanNeon">Bienvenue sur le terminal de Douae BAMMOU (Oujda, Maroc) !</div>
           <div class="text-slate-400">Tapez <span class="text-amberNeon font-semibold">help</span> ou cliquez sur un bouton ci-dessus.</div>
         </div>
 
         <!-- Input Bar -->
-        <form id="terminal-form" class="px-5 py-3.5 bg-[#0c0f1b] border-t border-white/10 flex items-center gap-2 font-mono text-xs sm:text-sm">
-          <span class="text-emerald-400 font-bold">douae@oujda:~$</span>
+        <form id="terminal-form" class="px-3.5 sm:px-5 py-3 bg-[#0c0f1b] border-t border-white/10 flex items-center gap-2 font-mono text-xs sm:text-sm">
+          <span class="text-emerald-400 font-bold shrink-0">douae:~$</span>
           <input
             id="terminal-input"
             type="text"
             autocomplete="off"
-            placeholder="Entrez une commande (ex: stage, projects, contact)..."
-            class="flex-1 bg-transparent text-white focus:outline-none placeholder-slate-600"
+            placeholder="Commande (help, stage...)..."
+            class="flex-1 min-w-0 bg-transparent text-white focus:outline-none placeholder-slate-600"
           />
-          <button type="submit" class="px-3 py-1 rounded-lg bg-cyanNeon/15 text-cyanNeon hover:bg-cyanNeon hover:text-obsidian font-semibold transition-colors">
-            Exécuter
+          <button type="submit" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-cyanNeon/15 text-cyanNeon hover:bg-cyanNeon hover:text-obsidian font-semibold transition-colors shrink-0">
+            OK
           </button>
         </form>
       </div>
     </section>
 
     <!-- ==================== CONTACT SECTION ==================== -->
-    <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/5">
-      <div class="reveal glass-card rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+    <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 border-t border-white/5">
+      <div class="reveal glass-card rounded-3xl p-5 sm:p-10 lg:p-12 relative overflow-hidden">
         <div class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-cyanNeon/10 blur-3xl pointer-events-none"></div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start relative z-10">
           <!-- Left Contact Details -->
-          <div class="lg:col-span-5 space-y-5">
+          <div class="lg:col-span-5 space-y-4 sm:space-y-5 min-w-0">
             <span class="font-mono text-xs uppercase tracking-widest text-cyanNeon">// 06. CONTACT & STAGE</span>
-            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white">
               Travaillons Ensemble !
             </h2>
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            <p class="text-slate-300 text-xs sm:text-base leading-relaxed">
               Je suis actuellement à la recherche d'un <strong class="text-cyanNeon">stage à mi-temps (1/2 journée)</strong> à Oujda en parallèle de mes études en Parcours d'Excellence CTN, ainsi que disponible pour vos projets de création web.
             </p>
 
             <!-- Email Copy Box -->
-            <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-between gap-3">
-              <div class="overflow-hidden">
-                <div class="text-[11px] font-mono text-slate-400">EMAIL</div>
-                <div id="email-text" class="font-mono text-sm text-white truncate">bammoudouae@gmail.com</div>
+            <div class="p-3.5 sm:p-4 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-between gap-2.5 min-w-0">
+              <div class="min-w-0 flex-1">
+                <div class="text-[10px] sm:text-[11px] font-mono text-slate-400">EMAIL</div>
+                <div id="email-text" class="font-mono text-xs sm:text-sm text-white truncate">bammoudouae@gmail.com</div>
               </div>
-              <button type="button" data-copy-target="bammoudouae@gmail.com" class="copy-btn px-3.5 py-2 rounded-xl bg-cyanNeon/15 hover:bg-cyanNeon text-cyanNeon hover:text-obsidian font-mono text-xs font-bold transition-all shrink-0 flex items-center gap-1.5">
+              <button type="button" data-copy-target="bammoudouae@gmail.com" class="copy-btn px-3 sm:px-3.5 py-2 rounded-xl bg-cyanNeon/15 hover:bg-cyanNeon text-cyanNeon hover:text-obsidian font-mono text-xs font-bold transition-all shrink-0 flex items-center gap-1.5">
                 <i class="fa-regular fa-copy"></i>
                 <span>Copier</span>
               </button>
             </div>
 
             <!-- Phone Copy Box -->
-            <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-between gap-3">
-              <div>
-                <div class="text-[11px] font-mono text-slate-400">TÉLÉPHONE / WHATSAPP</div>
-                <div class="font-mono text-sm text-white">+212 611 184 691</div>
+            <div class="p-3.5 sm:p-4 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-between gap-2.5 min-w-0">
+              <div class="min-w-0 flex-1">
+                <div class="text-[10px] sm:text-[11px] font-mono text-slate-400">TÉLÉPHONE / WHATSAPP</div>
+                <div class="font-mono text-xs sm:text-sm text-white truncate">+212 611 184 691</div>
               </div>
-              <button type="button" data-copy-target="+212 611 184 691" class="copy-btn px-3.5 py-2 rounded-xl bg-violetNeon/15 hover:bg-violetNeon text-violetNeon hover:text-white font-mono text-xs font-bold transition-all shrink-0 flex items-center gap-1.5">
+              <button type="button" data-copy-target="+212 611 184 691" class="copy-btn px-3 sm:px-3.5 py-2 rounded-xl bg-violetNeon/15 hover:bg-violetNeon text-violetNeon hover:text-white font-mono text-xs font-bold transition-all shrink-0 flex items-center gap-1.5">
                 <i class="fa-regular fa-copy"></i>
                 <span>Copier</span>
               </button>
@@ -810,25 +830,25 @@
           </div>
 
           <!-- Right Form (Web3Forms via fetch) -->
-          <form id="contact-form" class="lg:col-span-7 space-y-4 bg-obsidian/65 p-6 rounded-2xl border border-white/10">
+          <form id="contact-form" class="lg:col-span-7 space-y-4 bg-obsidian/65 p-4 sm:p-6 rounded-2xl border border-white/10 w-full min-w-0">
             <input type="hidden" name="access_key" value="68067a50-37a6-4db3-b045-f9fa69d8526f" />
             <input type="hidden" name="from_name" value="Portfolio Douae BAMMOU" />
             <input type="checkbox" name="botcheck" class="hidden" style="display:none" />
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="sender-name" class="block text-xs font-mono text-slate-400 mb-1.5">VOTRE NOM / ENTREPRISE</label>
-                <input id="sender-name" name="name" type="text" required placeholder="Ex: Cabinet / Agence Web" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-cyanNeon transition-colors" />
+                <label for="sender-name" class="block text-[11px] sm:text-xs font-mono text-slate-400 mb-1.5">VOTRE NOM / ENTREPRISE</label>
+                <input id="sender-name" name="name" type="text" required placeholder="Ex: Cabinet / Agence Web" class="w-full px-3.5 sm:px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-cyanNeon transition-colors" />
               </div>
               <div>
-                <label for="sender-email" class="block text-xs font-mono text-slate-400 mb-1.5">VOTRE EMAIL</label>
-                <input id="sender-email" name="email" type="email" required placeholder="contact@entreprise.ma" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-cyanNeon transition-colors" />
+                <label for="sender-email" class="block text-[11px] sm:text-xs font-mono text-slate-400 mb-1.5">VOTRE EMAIL</label>
+                <input id="sender-email" name="email" type="email" required placeholder="contact@entreprise.ma" class="w-full px-3.5 sm:px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-cyanNeon transition-colors" />
               </div>
             </div>
 
             <div>
-              <label for="sender-subject" class="block text-xs font-mono text-slate-400 mb-1.5">OBJET DU MESSAGE</label>
-              <select id="sender-subject" name="subject" class="w-full px-4 py-3 rounded-xl bg-[#0e101b] border border-white/10 text-white text-sm focus:outline-none focus:border-cyanNeon transition-colors">
+              <label for="sender-subject" class="block text-[11px] sm:text-xs font-mono text-slate-400 mb-1.5">OBJET DU MESSAGE</label>
+              <select id="sender-subject" name="subject" class="w-full px-3.5 sm:px-4 py-3 rounded-xl bg-[#0e101b] border border-white/10 text-white text-sm focus:outline-none focus:border-cyanNeon transition-colors">
                 <option value="Proposition de Stage (1/2 journée)">Proposition de Stage Mi-Temps (1/2 journée)</option>
                 <option value="Création de Site Web">Projet de Création de Site Web</option>
                 <option value="Collaboration Vidéo IA / Digital">Collaboration Digitale & Vidéo IA</option>
@@ -836,8 +856,8 @@
             </div>
 
             <div>
-              <label for="sender-message" class="block text-xs font-mono text-slate-400 mb-1.5">MESSAGE</label>
-              <textarea id="sender-message" name="message" rows="4" required placeholder="Bonjour Douae, nous aimerions échanger avec vous concernant..." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-cyanNeon transition-colors"></textarea>
+              <label for="sender-message" class="block text-[11px] sm:text-xs font-mono text-slate-400 mb-1.5">MESSAGE</label>
+              <textarea id="sender-message" name="message" rows="4" required placeholder="Bonjour Douae, nous aimerions échanger avec vous concernant..." class="w-full px-3.5 sm:px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-cyanNeon transition-colors"></textarea>
             </div>
 
             <button id="contact-submit-btn" type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyanNeon via-violetNeon to-roseNeon text-obsidian font-bold text-sm sm:text-base hover:brightness-110 transition-all shadow-lg shadow-cyanNeon/20 flex items-center justify-center gap-2 disabled:opacity-60">
@@ -853,7 +873,7 @@
   </main>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="border-t border-white/5 py-8 text-center text-xs font-mono text-slate-500 relative z-10">
+  <footer class="border-t border-white/5 py-8 text-center text-xs font-mono text-slate-500 relative z-10 w-full">
     <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
       <p>© <span id="year-now"></span> Douae BAMMOU — Tous droits réservés.</p>
       <p class="text-slate-400">Oujda, Maroc • Développeuse Web Full-Stack & Créatrice Digitale</p>
@@ -861,12 +881,12 @@
   </footer>
 
   <!-- ==================== PROJECT DETAILS MODAL ==================== -->
-  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-    <div class="glass-card w-full max-w-2xl rounded-3xl p-6 sm:p-8 border border-cyanNeon/35 relative max-h-[90vh] overflow-y-auto">
-      <button id="close-project-modal" aria-label="Fermer" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-white/10 hover:bg-rose-500/20 text-slate-300 hover:text-rose-400 flex items-center justify-center transition-colors">
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-card w-full max-w-2xl rounded-3xl p-5 sm:p-8 border border-cyanNeon/35 relative max-h-[88vh] overflow-y-auto">
+      <button id="close-project-modal" aria-label="Fermer" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-9 h-9 rounded-xl bg-white/10 hover:bg-rose-500/20 text-slate-300 hover:text-rose-400 flex items-center justify-center transition-colors">
         <i class="fa-solid fa-xmark"></i>
       </button>
-      <div id="modal-body" class="space-y-5"></div>
+      <div id="modal-body" class="space-y-4 sm:space-y-5"></div>
     </div>
   </div>
 
@@ -880,7 +900,7 @@
         const container = document.getElementById('toast-container');
         const toast = document.createElement('div');
         toast.className = `pointer-events-auto px-4 py-3 rounded-2xl bg-[#0e101b]/95 backdrop-blur-xl border ${isError ? 'border-rose-500/50 text-rose-300' : 'border-cyanNeon/50 text-cyanNeon'} shadow-2xl font-mono text-xs flex items-center gap-2.5 transform translate-y-2 opacity-0 transition-all duration-300`;
-        toast.innerHTML = `<i class="fa-solid ${isError ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i><span>${message}</span>`;
+        toast.innerHTML = `<i class="fa-solid ${isError ? 'fa-circle-exclamation' : 'fa-circle-check'} shrink-0"></i><span>${message}</span>`;
         container.appendChild(toast);
         requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
         setTimeout(() => {
@@ -901,7 +921,7 @@
       window.addEventListener('resize', resizeCanvas);
       resizeCanvas();
 
-      const particleCount = Math.min(55, Math.floor(window.innerWidth / 25));
+      const particleCount = Math.min(50, Math.floor(window.innerWidth / 25));
       for (let i = 0; i < particleCount; i++) {
         particles.push({
           x: Math.random() * canvas.width,
@@ -946,9 +966,15 @@
       // 3. Mobile Navigation
       const mobileMenuBtn = document.getElementById('mobile-menu-btn');
       const mobileMenu = document.getElementById('mobile-menu');
-      mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
       document.querySelectorAll('.mobile-link').forEach(link => {
-        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
       });
 
       // 4. Typing Animation
@@ -985,10 +1011,12 @@
       }
       typeEffect();
 
-      // 5. 3D Holo Profile Card Tilt
+      // 5. 3D Holo Profile Card Tilt (Desktop Hover Devices Only)
       const holoCard = document.getElementById('holo-card');
       const holoGlare = document.getElementById('holo-glare');
-      if (holoCard) {
+      const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      if (holoCard && supportsHover) {
         holoCard.addEventListener('mousemove', (e) => {
           const rect = holoCard.getBoundingClientRect();
           const x = e.clientX - rect.left;
@@ -1099,25 +1127,25 @@
       function renderProjects(filter = 'all') {
         const list = filter === 'all' ? projects : projects.filter(p => p.category === filter);
         projectsGrid.innerHTML = list.map(project => `
-          <article class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between group">
+          <article class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between group min-w-0">
             <div>
-              <div class="h-40 bg-gradient-to-br ${project.gradient} p-5 relative border-b border-white/10 flex flex-col justify-between">
-                <div class="flex items-center justify-between">
-                  <span class="px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-white/10 font-mono text-[11px] ${project.badge.includes('En cours') ? 'text-amberNeon border-amberNeon/40' : 'text-cyanNeon'}">
+              <div class="h-36 sm:h-40 bg-gradient-to-br ${project.gradient} p-4 sm:p-5 relative border-b border-white/10 flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 sm:px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-white/10 font-mono text-[10px] sm:text-[11px] truncate ${project.badge.includes('En cours') ? 'text-amberNeon border-amberNeon/40' : 'text-cyanNeon'}">
                     ${project.badge}
                   </span>
-                  <div class="w-10 h-10 rounded-xl bg-obsidian/70 border border-white/10 flex items-center justify-center text-white group-hover:scale-110 transition-transform">
+                  <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-obsidian/70 border border-white/10 flex items-center justify-center text-white group-hover:scale-110 transition-transform">
                     <i class="fa-solid ${project.icon}"></i>
                   </div>
                 </div>
-                ${project.url ? `<div class="font-mono text-xs text-white/80 truncate">${project.url.replace('https://', '')}</div>` : `<div class="font-mono text-xs text-white/70">${project.badge.includes('En cours') ? 'Projet en cours de réalisation' : 'Application Académique / Stage'}</div>`}
+                ${project.url ? `<div class="font-mono text-xs text-white/80 truncate">${project.url.replace('https://', '')}</div>` : `<div class="font-mono text-xs text-white/70 truncate">${project.badge.includes('En cours') ? 'Projet en cours de réalisation' : 'Application Académique / Stage'}</div>`}
               </div>
 
-              <div class="p-6">
-                <h3 class="font-display font-bold text-lg sm:text-xl text-white group-hover:text-cyanNeon transition-colors">
+              <div class="p-5 sm:p-6">
+                <h3 class="font-display font-bold text-base sm:text-xl text-white group-hover:text-cyanNeon transition-colors leading-snug">
                   ${project.title}
                 </h3>
-                <p class="text-slate-400 text-sm mt-2.5 leading-relaxed">
+                <p class="text-slate-400 text-xs sm:text-sm mt-2.5 leading-relaxed">
                   ${project.summary}
                 </p>
                 <div class="flex flex-wrap gap-1.5 mt-4">
@@ -1126,7 +1154,7 @@
               </div>
             </div>
 
-            <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-2 border-t border-white/5">
+            <div class="px-5 sm:px-6 pb-5 sm:pb-6 pt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/5">
               <button data-project-id="${project.id}" class="open-project-btn inline-flex items-center gap-1.5 text-xs font-bold text-cyanNeon hover:underline">
                 <span>Détails du projet</span>
                 <i class="fa-solid fa-circle-info"></i>
@@ -1169,22 +1197,22 @@
         const p = projects.find(item => item.id === id);
         if (!p) return;
         modalBody.innerHTML = `
-          <span class="px-3 py-1 rounded-full bg-cyanNeon/15 text-cyanNeon font-mono text-xs border border-cyanNeon/30">${p.badge}</span>
-          <h3 class="font-display font-extrabold text-2xl text-white pr-8">${p.title}</h3>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">${p.summary}</p>
-          <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+          <span class="inline-block px-3 py-1 rounded-full bg-cyanNeon/15 text-cyanNeon font-mono text-xs border border-cyanNeon/30">${p.badge}</span>
+          <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white pr-8 leading-snug">${p.title}</h3>
+          <p class="text-slate-300 text-xs sm:text-base leading-relaxed">${p.summary}</p>
+          <div class="p-3.5 sm:p-4 rounded-2xl bg-white/[0.04] border border-white/10">
             <h4 class="font-mono text-xs uppercase text-violetNeon mb-1.5">// Réalisation & Approche</h4>
-            <p class="text-sm text-slate-300 leading-relaxed">${p.details}</p>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${p.details}</p>
           </div>
           <div>
             <h4 class="font-mono text-xs uppercase text-roseNeon mb-2">// Points Clés</h4>
-            <ul class="space-y-2 text-sm text-slate-300">
-              ${p.highlights.map(h => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-cyanNeon mt-1 text-xs"></i><span>${h}</span></li>`).join('')}
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
+              ${p.highlights.map(h => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-cyanNeon mt-1 text-xs shrink-0"></i><span>${h}</span></li>`).join('')}
             </ul>
           </div>
           ${p.url ? `
             <div class="pt-2">
-              <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-cyanNeon text-obsidian font-bold text-sm hover:brightness-110 transition-all">
+              <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-cyanNeon text-obsidian font-bold text-xs sm:text-sm hover:brightness-110 transition-all">
                 <span>Ouvrir ${p.url.replace('https://', '')}</span>
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
               </a>
