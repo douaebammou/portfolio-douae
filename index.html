@@ -488,7 +488,7 @@
         <!-- Category Filters -->
         <div class="flex flex-wrap gap-2">
           <button data-filter="all" class="filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-mono bg-cyanNeon text-obsidian font-bold transition-all">
-            Tous (5)
+            Tous (6)
           </button>
           <button data-filter="live" class="filter-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-mono bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition-all">
             Sites En Ligne
@@ -751,6 +751,7 @@
             <button data-cmd="help" class="cmd-chip px-2 sm:px-2.5 py-1 rounded-lg bg-white/5 hover:bg-cyanNeon/20 text-cyanNeon border border-white/10 transition-colors">help</button>
             <button data-cmd="stage" class="cmd-chip px-2 sm:px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 transition-colors">stage</button>
             <button data-cmd="projects" class="cmd-chip px-2 sm:px-2.5 py-1 rounded-lg bg-white/5 hover:bg-cyanNeon/20 text-slate-300 border border-white/10 transition-colors">projects</button>
+            <button data-cmd="memoflow" class="cmd-chip px-2 sm:px-2.5 py-1 rounded-lg bg-cyanNeon/15 hover:bg-cyanNeon/30 text-cyanNeon border border-cyanNeon/30 transition-colors">memoflow</button>
             <button data-cmd="education" class="cmd-chip px-2 sm:px-2.5 py-1 rounded-lg bg-white/5 hover:bg-cyanNeon/20 text-slate-300 border border-white/10 transition-colors">education</button>
             <button data-cmd="contact" class="cmd-chip px-2 sm:px-2.5 py-1 rounded-lg bg-white/5 hover:bg-cyanNeon/20 text-slate-300 border border-white/10 transition-colors">contact</button>
             <button data-cmd="clear" class="cmd-chip px-2 sm:px-2.5 py-1 rounded-lg bg-white/5 hover:bg-rose-500/20 text-rose-300 border border-white/10 transition-colors">clear</button>
@@ -770,7 +771,7 @@
             id="terminal-input"
             type="text"
             autocomplete="off"
-            placeholder="Commande (help, stage...)..."
+            placeholder="Commande (help, stage, memoflow...)..."
             class="flex-1 min-w-0 bg-transparent text-white focus:outline-none placeholder-slate-600"
           />
           <button type="submit" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-cyanNeon/15 text-cyanNeon hover:bg-cyanNeon hover:text-obsidian font-semibold transition-colors shrink-0">
@@ -1119,6 +1120,23 @@
             'Espace d’administration sécurisé pour le suivi des candidatures',
             'Validation des formulaires côté client et serveur'
           ]
+        },
+        {
+          id: 6,
+          title: 'MemoFlow — Studio de Révision & Focus',
+          category: 'app',
+          url: 'https://douaebammou.github.io/portfolio-douae/MemoFlow',
+          badge: 'Outil Interactif • Révision',
+          gradient: 'from-cyanNeon/30 via-violetNeon/25 to-roseNeon/20',
+          icon: 'fa-brain',
+          summary: 'Outil web de mémorisation et d’entraînement oral avec mode Focus, chronomètre sans objectif, réordonnancement des paragraphes et sauvegarde locale.',
+          stack: ['HTML5', 'CSS3', 'JavaScript', 'localStorage'],
+          details: 'Conçu pour préparer les exposés et oraux : ajout/modification/suppression libre de paragraphes, glisser-déposer ou flèches ↑/↓, révélation au survol/clic en mode Focus et suivi de progression.',
+          highlights: [
+            'Mode Focus avec révélation ligne par ligne pendant la récitation',
+            'Chronomètre simple (Démarrer / Pause / Reset) sans contrainte d’objectif',
+            'Organisation libre des paragraphes et sauvegarde automatique'
+          ]
         }
       ];
 
@@ -1161,7 +1179,7 @@
               </button>
               ${project.url ? `
                 <a href="${project.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-cyanNeon hover:text-obsidian font-mono text-xs text-white transition-all">
-                  <span>Voir le site</span>
+                  <span>${project.id === 6 ? 'Ouvrir MemoFlow' : 'Voir le site'}</span>
                   <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                 </a>
               ` : ''}
@@ -1262,11 +1280,16 @@
               • <span class="text-cyanNeon">about</span>     — Profil complet de Douae BAMMOU<br/>
               • <span class="text-emerald-400">stage</span>     — Disponibilité de stage (1/2 journée)<br/>
               • <span class="text-cyanNeon">projects</span>  — Sites réalisés & projets en cours<br/>
+              • <span class="text-cyanNeon">memoflow</span>  — Ouvrir MemoFlow (Studio de Révision)<br/>
               • <span class="text-cyanNeon">education</span> — Diplômes & Parcours d'Excellence CTN<br/>
               • <span class="text-cyanNeon">skills</span>    — Technologies, langues & vidéo IA architecture<br/>
               • <span class="text-cyanNeon">contact</span>   — Téléphone, Email & LinkedIn<br/>
               • <span class="text-rose-400">clear</span>     — Effacer l'écran
             `;
+            break;
+          case 'memoflow':
+            response.innerHTML = `Ouverture de <a href="https://douaebammou.github.io/portfolio-douae/MemoFlow" target="_blank" rel="noopener noreferrer" class="text-cyanNeon underline">MemoFlow</a>...`;
+            window.open('https://douaebammou.github.io/portfolio-douae/MemoFlow', '_blank', 'noopener,noreferrer');
             break;
           case 'about':
             response.innerHTML = `<strong>Douae BAMMOU</strong> — Développeuse Web Full-Stack & Créatrice Digitale basée à Oujda. Passionnée par la création de sites web modernes et la génération de vidéos par IA dans le domaine de l'architecture.`;
@@ -1279,7 +1302,8 @@
               • <span class="text-cyanNeon">ecomaison.ma</span> — Cabinet d'Architecture RKAIN Samir (Oujda)<br/>
               • <span class="text-violetNeon">kabprom.com</span> & <span class="text-roseNeon">fitnessprom.net</span> — KABPROM Manufacture<br/>
               • <span class="text-emerald-400">Smart Campus (En cours)</span> — Gestion de présence/absence & disponibilité des salles<br/>
-              • <span class="text-amberNeon">Gestion des Concours</span> — Application Web (Stage SupMTI Oujda)
+              • <span class="text-amberNeon">Gestion des Concours</span> — Application Web (Stage SupMTI Oujda)<br/>
+              • <a href="https://douaebammou.github.io/portfolio-douae/MemoFlow" target="_blank" rel="noopener noreferrer" class="text-cyanNeon underline">MemoFlow</a> — Studio de Révision & Focus
             `;
             break;
           case 'education':
