@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Présence — CTN S5</title>
+<style>
+  :root {
+    --bg: #0b0d14;
+    --card: #121624;
+    --card-2: #171c2e;
+    --text: #eef2ff;
+    --muted: #9aa5c4;
+    --accent: #7c5cff;
+    --accent-2: #22d3ee;
+    --ok: #34d399;
+    --absent: #f87171;
+    --gold: #fbbf24;
+    --border: rgba(255, 255, 255, 0.09);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(circle at 15% 10%, rgba(124, 92, 255, 0.18), transparent 45%),
+      radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.12), transparent 40%),
+      var(--bg);
+    color: var(--text);
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    padding: 28px 16px 80px;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+
+  .hero {
+    background: linear-gradient(135deg, rgba(124, 92, 255, 0.22), rgba(34, 211, 238, 0.12));
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 22px 24px;
+    margin-bottom: 16px;
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .class-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .class-title {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .class-input {
+    background: var(--card-2);
+    color: var(--text);
+    border: 1px solid var(--accent-2);
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-size: 16px;
+    font-weight: 700;
+    min-width: 280px;
+    max-width: 100%;
+    outline: none;
+  }
+  .stats {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .stat-pill {
+    background: rgba(11, 13, 20, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 14px;
+    text-align: center;
+    min-width: 84px;
+  }
+  .stat-pill .num { font-size: 18px; font-weight: 800; color: var(--accent-2); }
+  .stat-pill.p .num { color: var(--ok); }
+  .stat-pill.a .num { color: var(--absent); }
+  .stat-pill .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .meta-box {
+    background: rgba(11, 13, 20, 0.55);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    position: relative;
+  }
+  .meta-box label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-2);
+    margin-bottom: 6px;
+  }
+  .meta-box input {
+    width: 100%;
+    background: var(--card-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 14px;
+    outline: none;
+  }
+  .meta-box input:focus { border-color: var(--accent-2); }
+
+  .autocomplete-list {
+    position: absolute;
+    left: 14px; right: 14px; top: 76px;
+    background: var(--card);
+    border: 1px solid var(--accent-2);
+    border-radius: 12px;
+    max-height: 210px;
+    overflow-y: auto;
+    z-index: 40;
+    display: none;
+    box-shadow: 0 14px 32px rgba(0,0,0,0.45);
+  }
+  .autocomplete-list.open { display: block; }
+  .autocomplete-item {
+    padding: 9px 12px;
+    font-size: 13.5px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border);
+  }
+  .autocomplete-item:last-child { border-bottom: none; }
+  .autocomplete-item:hover { background: var(--card-2); color: var(--accent-2); }
+
+  /* Gestionnaire Modules + Profs */
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    display: none;
+  }
+  .panel.open { display: block; }
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .panel-title { font-size: 14px; font-weight: 800; color: var(--accent-2); text-transform: uppercase; letter-spacing: 0.05em; }
+  .mp-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 640px) { .mp-form { grid-template-columns: 1fr; } }
+  .mp-form input, .inline-edit input {
+    background: var(--card-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 14px;
+    outline: none;
+  }
+  .mp-list { display: flex; flex-direction: column; gap: 8px; }
+  .mp-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 12px;
+    flex-wrap: wrap;
+  }
+
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  button {
+    background: var(--card-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 9px 14px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.16s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  button:hover { border-color: var(--accent-2); transform: translateY(-1px); }
+  button.primary { background: var(--accent); border-color: transparent; }
+  button.whatsapp { background: rgba(37, 211, 102, 0.18); border-color: rgba(37, 211, 102, 0.45); color: #86efac; }
+  button.icon-btn { padding: 6px 9px; font-size: 13px; border-radius: 9px; }
+  button.danger:hover { border-color: var(--absent); color: var(--absent); }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: var(--card);
+    border: 1px solid var(--accent-2);
+    color: var(--text);
+    padding: 11px 16px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: 0.2s;
+    z-index: 99;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  .add-student-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .add-student-bar input {
+    flex: 1;
+    min-width: 220px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 14.5px;
+    outline: none;
+  }
+  .add-student-bar input:focus { border-color: var(--accent-2); }
+
+  .table-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  th, td {
+    padding: 13px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 14.5px;
+  }
+  th {
+    background: var(--card-2);
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .status-btn {
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .status-btn.P {
+    background: rgba(52, 211, 153, 0.16);
+    color: var(--ok);
+    border-color: rgba(52, 211, 153, 0.4);
+  }
+  .status-btn.A {
+    background: rgba(248, 113, 113, 0.16);
+    color: var(--absent);
+    border-color: rgba(248, 113, 113, 0.45);
+  }
+  .actions-cell { display: flex; gap: 6px; justify-content: flex-end; }
+  .inline-edit { display: flex; gap: 6px; align-items: center; }
+
+  @media print {
+    body { background: #fff; color: #111; padding: 0; }
+    .hero, .meta-box, .stat-pill, .table-wrap { background: #fff; border-color: #cbd5e1; color: #111; }
+    .toolbar, .panel, .add-student-bar, .icon-btn, .toast, th:last-child, td:last-child { display: none !important; }
+    .status-btn.P { color: #047857; background: #ecfdf5; border-color: #6ee7b7; }
+    .status-btn.A { color: #b91c1c; background: #fef2f2; border-color: #fca5a5; }
+    .class-title, .stat-pill .num, .meta-box label { color: #111; }
+  }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-top">
+      <div class="class-row" id="class-display-row">
+        <div class="class-title" id="class-title"></div>
+        <button class="icon-btn" onclick="startClassEdit()" title="Modifier la classe">✏️</button>
+      </div>
+      <div class="class-row" id="class-edit-row" style="display:none;">
+        <input type="text" id="class-input" class="class-input" />
+        <button class="primary icon-btn" onclick="saveClassEdit()">Enregistrer</button>
+        <button class="icon-btn" onclick="cancelClassEdit()">✕</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat-pill"><div class="num" id="stat-total">0</div><div class="lbl">Étudiants</div></div>
+        <div class="stat-pill p"><div class="num" id="stat-p">0</div><div class="lbl">Présents</div></div>
+        <div class="stat-pill a"><div class="num" id="stat-a">0</div><div class="lbl">Absents</div></div>
+      </div>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-box">
+        <label for="module-input">Module + Prof (recherche rapide)</label>
+        <input type="text" id="module-input" placeholder="Tape les premières lettres..." autocomplete="off" />
+        <div class="autocomplete-list" id="autocomplete-list"></div>
+      </div>
+      <div class="meta-box">
+        <label for="datetime-input">Date et horaire</label>
+        <input type="datetime-local" id="datetime-input" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Gestionnaire Module + Prof -->
+  <div class="panel" id="mp-panel">
+    <div class="panel-head">
+      <div class="panel-title">Gérer Modules & Professeurs</div>
+      <button class="icon-btn" onclick="toggleMpPanel()">Fermer ✕</button>
+    </div>
+    <div class="mp-form">
+      <input type="text" id="mp-module" placeholder="Nom du module (ex: Culture numérique)" />
+      <input type="text" id="mp-prof" placeholder="Nom du prof (ex: M. El Rhali)" />
+      <button class="primary" id="mp-save-btn" onclick="saveMp()">+ Ajouter</button>
+    </div>
+    <div class="mp-list" id="mp-list"></div>
+  </div>
+
+  <div class="toolbar">
+    <div class="btn-group">
+      <button onclick="toggleMpPanel()">📚 Modules & Profs</button>
+      <button onclick="setAllStatus('P')">✓ Tous Présents</button>
+    </div>
+    <div class="btn-group">
+      <button class="whatsapp" onclick="sendWhatsAppPdf()">📲 WhatsApp + PDF</button>
+      <button onclick="exportPdf()">📄 PDF</button>
+      <button onclick="exportExcel()">📊 Excel</button>
+    </div>
+  </div>
+
+  <div class="add-student-bar">
+    <input type="text" id="new-student-input" placeholder="Nom et prénom de l'étudiant..." onkeydown="if(event.key==='Enter') addStudent()" />
+    <button class="primary" onclick="addStudent()">+ Ajouter étudiant</button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:52px;">#</th>
+          <th>Nom et prénom</th>
+          <th style="width:170px;">État (P / A)</th>
+          <th style="width:110px; text-align:right;">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="students-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const KEY = 'presence_ctn_s5_v1';
+  const DEFAULT_STATE = {
+    className: "Parcours d'excellence Communication et transformation numérique S5",
+    selectedModuleProf: "",
+    dateTime: "2026-12-24T09:00",
+    modulesProfs: [
+      { id: 1, label: "Culture numérique et innovation — M. Hicham El Rhali" },
+      { id: 2, label: "Développement web — Mme. Amina Benali" },
+      { id: 3, label: "Stratégie digitale — M. Karim Idrissi" }
+    ],
+    students: [
+      { id: 1, name: "Douae Bammou", status: "P" },
+      { id: 2, name: "Youssef El Amrani", status: "P" },
+      { id: 3, name: "Salma Tazi", status: "P" }
+    ]
+  };
+
+  let state = loadState();
+  let editingMpId = null;
+  let editingStudentId = null;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => t.classList.remove('show'), 3200);
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) return { ...DEFAULT_STATE, ...JSON.parse(raw) };
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(DEFAULT_STATE));
+  }
+  function saveState() {
+    localStorage.setItem(KEY, JSON.stringify(state));
+  }
+
+  // Classe
+  function renderClass() {
+    document.getElementById('class-title').textContent = state.className;
+  }
+  function startClassEdit() {
+    document.getElementById('class-input').value = state.className;
+    document.getElementById('class-display-row').style.display = 'none';
+    document.getElementById('class-edit-row').style.display = 'flex';
+    document.getElementById('class-input').focus();
+  }
+  function cancelClassEdit() {
+    document.getElementById('class-edit-row').style.display = 'none';
+    document.getElementById('class-display-row').style.display = 'flex';
+  }
+  function saveClassEdit() {
+    const val = document.getElementById('class-input').value.trim();
+    if (val) { state.className = val; saveState(); renderClass(); }
+    cancelClassEdit();
+  }
+
+  // Date/Heure
+  const dtEl = document.getElementById('datetime-input');
+  dtEl.value = state.dateTime || '';
+  dtEl.addEventListener('change', () => { state.dateTime = dtEl.value; saveState(); });
+
+  // Module + Prof Autocomplete
+  const modInput = document.getElementById('module-input');
+  const acList = document.getElementById('autocomplete-list');
+  modInput.value = state.selectedModuleProf || '';
+
+  function showAutocomplete(query) {
+    const q = query.trim().toLowerCase();
+    const matches = state.modulesProfs.filter(m => m.label.toLowerCase().includes(q));
+    if (!matches.length) { acList.classList.remove('open'); return; }
+    acList.innerHTML = matches.map(m =>
+      `<div class="autocomplete-item" onclick="selectMp('${escapeAttr(m.label)}')">${escapeHtml(m.label)}</div>`
+    ).join('');
+    acList.classList.add('open');
+  }
+  function selectMp(label) {
+    state.selectedModuleProf = label;
+    modInput.value = label;
+    acList.classList.remove('open');
+    saveState();
+  }
+  modInput.addEventListener('focus', () => showAutocomplete(modInput.value));
+  modInput.addEventListener('input', () => {
+    state.selectedModuleProf = modInput.value;
+    saveState();
+    showAutocomplete(modInput.value);
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.meta-box')) acList.classList.remove('open');
+  });
+
+  // Panel Modules & Profs
+  function toggleMpPanel() {
+    document.getElementById('mp-panel').classList.toggle('open');
+    renderMpList();
+  }
+  function saveMp() {
+    const mod = document.getElementById('mp-module').value.trim();
+    const prof = document.getElementById('mp-prof').value.trim();
+    if (!mod && !prof) return;
+    const label = prof ? `${mod} — ${prof}` : mod;
+
+    if (editingMpId !== null) {
+      const item = state.modulesProfs.find(x => x.id === editingMpId);
+      if (item) {
+        if (state.selectedModuleProf === item.label) state.selectedModuleProf = label;
+        item.label = label;
+      }
+      editingMpId = null;
+      document.getElementById('mp-save-btn').textContent = '+ Ajouter';
+    } else {
+      state.modulesProfs.push({ id: Date.now(), label });
+      state.selectedModuleProf = label;
+    }
+    modInput.value = state.selectedModuleProf;
+    document.getElementById('mp-module').value = '';
+    document.getElementById('mp-prof').value = '';
+    saveState();
+    renderMpList();
+  }
+  function editMp(id) {
+    const item = state.modulesProfs.find(x => x.id === id);
+    if (!item) return;
+    const parts = item.label.split('—');
+    document.getElementById('mp-module').value = (parts[0] || '').trim();
+    document.getElementById('mp-prof').value = (parts[1] || '').trim();
+    editingMpId = id;
+    document.getElementById('mp-save-btn').textContent = 'Modifier';
+  }
+  function deleteMp(id) {
+    state.modulesProfs = state.modulesProfs.filter(x => x.id !== id);
+    saveState();
+    renderMpList();
+  }
+  function renderMpList() {
+    const el = document.getElementById('mp-list');
+    el.innerHTML = state.modulesProfs.map(item => `
+      <div class="mp-item">
+        <span>${escapeHtml(item.label)}</span>
+        <div class="actions-cell">
+          <button class="icon-btn" onclick="editMp(${item.id})" title="Modifier">✏️</button>
+          <button class="icon-btn danger" onclick="deleteMp(${item.id})" title="Supprimer">🗑</button>
+        </div>
+      </div>
+    `).join('') || '<div style="color:var(--muted);font-size:13px;">Aucun module enregistré.</div>';
+  }
+
+  // Étudiants
+  function addStudent() {
+    const inp = document.getElementById('new-student-input');
+    const name = inp.value.trim();
+    if (!name) return;
+    state.students.push({ id: Date.now(), name, status: 'P' });
+    inp.value = '';
+    saveState();
+    renderStudents();
+  }
+  function toggleStatus(id) {
+    const st = state.students.find(s => s.id === id);
+    if (!st) return;
+    st.status = st.status === 'P' ? 'A' : 'P';
+    saveState();
+    renderStudents();
+  }
+  function setAllStatus(status) {
+    state.students.forEach(s => s.status = status);
+    saveState();
+    renderStudents();
+  }
+  function startStudentEdit(id) {
+    editingStudentId = id;
+    renderStudents();
+  }
+  function saveStudentEdit(id) {
+    const inp = document.getElementById(`edit-st-${id}`);
+    if (!inp) return;
+    const val = inp.value.trim();
+    const st = state.students.find(s => s.id === id);
+    if (st && val) st.name = val;
+    editingStudentId = null;
+    saveState();
+    renderStudents();
+  }
+  function deleteStudent(id) {
+    state.students = state.students.filter(s => s.id !== id);
+    saveState();
+    renderStudents();
+  }
+
+  function updateStats() {
+    const total = state.students.length;
+    const pCount = state.students.filter(s => s.status === 'P').length;
+    const aCount = total - pCount;
+    document.getElementById('stat-total').textContent = total;
+    document.getElementById('stat-p').textContent = pCount;
+    document.getElementById('stat-a').textContent = aCount;
+  }
+
+  function renderStudents() {
+    updateStats();
+    const tbody = document.getElementById('students-tbody');
+    tbody.innerHTML = state.students.map((st, idx) => {
+      const isEditing = editingStudentId === st.id;
+      const nameCell = isEditing
+        ? `<div class="inline-edit">
+             <input id="edit-st-${st.id}" value="${escapeAttr(st.name)}" onkeydown="if(event.key==='Enter') saveStudentEdit(${st.id})" />
+             <button class="primary icon-btn" onclick="saveStudentEdit(${st.id})">✓</button>
+           </div>`
+        : escapeHtml(st.name);
+      const statusLabel = st.status === 'P' ? 'Présent(e) • P' : 'Absent(e) • A';
+      return `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${nameCell}</td>
+          <td>
+            <button class="status-btn ${st.status}" onclick="toggleStatus(${st.id})" title="Cliquer pour basculer P / A">
+              ${statusLabel}
+            </button>
+          </td>
+          <td>
+            <div class="actions-cell">
+              <button class="icon-btn" onclick="startStudentEdit(${st.id})" title="Modifier">✏️</button>
+              <button class="icon-btn danger" onclick="deleteStudent(${st.id})" title="Supprimer">🗑</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  // Génération PDF réel via jsPDF (sans ouvrir la boîte d'impression)
+  function buildPdfDoc() {
+    const jsPDFCtor = window.jspdf && window.jspdf.jsPDF;
+    if (!jsPDFCtor) return null;
+
+    const doc = new jsPDFCtor({ unit: 'pt', format: 'a4' });
+    const pCount = state.students.filter(s => s.status === 'P').length;
+    const aCount = state.students.length - pCount;
+    const dtText = state.dateTime ? state.dateTime.replace('T', ' ') : '—';
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(14);
+    doc.text('Liste de présence', 40, 46);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(10.5);
+    doc.text(`Classe : ${state.className}`, 40, 68);
+    doc.text(`Module / Prof : ${state.selectedModuleProf || '—'}`, 40, 85);
+    doc.text(`Date et horaire : ${dtText}`, 40, 102);
+    doc.text(`Total : ${state.students.length}  |  Présents : ${pCount}  |  Absents : ${aCount}`, 40, 119);
+
+    const body = state.students.map((s, i) => [
+      String(i + 1),
+      s.name,
+      s.status === 'P' ? 'Présent(e) (P)' : 'Absent(e) (A)'
+    ]);
+
+    if (typeof doc.autoTable === 'function') {
+      doc.autoTable({
+        startY: 136,
+        head: [['#', 'Nom et prénom', 'État']],
+        body,
+        styles: { font: 'helvetica', fontSize: 10, cellPadding: 6 },
+        headStyles: { fillColor: [18, 22, 36] },
+        columnStyles: { 0: { cellWidth: 36 }, 2: { cellWidth: 120 } }
+      });
+    } else {
+      let y = 148;
+      body.forEach(r => {
+        doc.text(`${r[0]}. ${r[1]} — ${r[2]}`, 40, y);
+        y += 18;
+      });
+    }
+    return doc;
+  }
+
+  function getPdfFilename() {
+    const day = (state.dateTime || 'liste').slice(0, 10);
+    return `presence_ctn_s5_${day}.pdf`;
+  }
+
+  function exportPdf() {
+    const doc = buildPdfDoc();
+    if (!doc) {
+      showToast('Bibliothèque PDF indisponible, ouverture impression...');
+      window.print();
+      return;
+    }
+    const filename = getPdfFilename();
+    doc.save(filename);
+    showToast(`PDF téléchargé : ${filename}`);
+  }
+
+  function exportExcel() {
+    const rows = [
+      ['Classe', state.className],
+      ['Module + Prof', state.selectedModuleProf || ''],
+      ['Date et horaire', state.dateTime || ''],
+      [],
+      ['#', 'Nom et prénom', 'État (P/A)']
+    ];
+    state.students.forEach((s, i) => rows.push([i + 1, s.name, s.status === 'P' ? 'Présent(e) (P)' : 'Absent(e) (A)']));
+    const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\n');
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `presence_ctn_s5_${(state.dateTime || 'liste').slice(0,10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showToast('Fichier Excel (.csv) téléchargé');
+  }
+
+  async function sendWhatsAppPdf() {
+    const doc = buildPdfDoc();
+    const filename = getPdfFilename();
+    const pCount = state.students.filter(s => s.status === 'P').length;
+    const aCount = state.students.length - pCount;
+    const msg = [
+      `*Liste de présence — ${state.className}*`,
+      `Module/Prof : ${state.selectedModuleProf || '—'}`,
+      `Date/Heure : ${state.dateTime ? state.dateTime.replace('T', ' ') : '—'}`,
+      `Total : ${state.students.length} | Présents : ${pCount} | Absents : ${aCount}`
+    ].join('\n');
+
+    if (doc) {
+      const blob = doc.output('blob');
+      const file = new File([blob], filename, { type: 'application/pdf' });
+
+      // Télécharge toujours une copie locale
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      // Partage direct du fichier PDF si le navigateur/téléphone le permet
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            title: filename,
+            text: msg,
+            files: [file]
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      showToast(`PDF téléchargé (${filename}). Joignez-le dans WhatsApp.`);
+    } else {
+      showToast('Ouverture de WhatsApp...');
+    }
+
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function escapeAttr(s) {
+    return escapeHtml(s).replace(/'/g,'&#39;');
+  }
+
+  renderClass();
+  renderMpList();
+  renderStudents();
+</script>
+</body>
+</html>
