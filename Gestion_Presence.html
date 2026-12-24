@@ -218,6 +218,7 @@
   button:hover { border-color: var(--accent-2); transform: translateY(-1px); }
   button.primary { background: var(--accent); border-color: transparent; }
   button.whatsapp { background: rgba(37, 211, 102, 0.18); border-color: rgba(37, 211, 102, 0.45); color: #86efac; }
+  button.json-btn { background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.4); color: var(--gold); }
   button.icon-btn { padding: 6px 9px; font-size: 13px; border-radius: 9px; }
   button.danger:hover { border-color: var(--absent); color: var(--absent); }
 
@@ -367,6 +368,9 @@
     <div class="btn-group">
       <button onclick="toggleMpPanel()">📚 Modules & Profs</button>
       <button onclick="setAllStatus('P')">✓ Tous Présents</button>
+      <button class="json-btn" onclick="exportJson()">💾 Exporter (.json)</button>
+      <button class="json-btn" onclick="document.getElementById('import-json-input').click()">📂 Importer (.json)</button>
+      <input type="file" id="import-json-input" accept=".json,application/json" style="display:none;" onchange="importJson(event)" />
     </div>
     <div class="btn-group">
       <button class="whatsapp" onclick="sendWhatsAppPdf()">📲 WhatsApp + PDF</button>
@@ -398,20 +402,62 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  const KEY = 'presence_ctn_s5_v1';
+  const KEY = 'presence_ctn_s5_v2';
   const DEFAULT_STATE = {
     className: "Parcours d'excellence Communication et transformation numérique S5",
     selectedModuleProf: "",
     dateTime: "2026-12-24T09:00",
     modulesProfs: [
-      { id: 1, label: "Culture numérique et innovation — M. Hicham El Rhali" },
-      { id: 2, label: "Développement web — Mme. Amina Benali" },
-      { id: 3, label: "Stratégie digitale — M. Karim Idrissi" }
+      { id: 1, label: "Anglais — M. Abdelkader Aouribi" },
+      { id: 2, label: "Approches transversales des humanités numériques — M. Baddou Mohammed" },
+      { id: 3, label: "Fondamentaux des SIC — M. Rachid El Ganbour" },
+      { id: 4, label: "Analyse du discours — M. Rachid El Ganbour" },
+      { id: 5, label: "Système de gestion de contenu — M. Mohammed Latif" },
+      { id: 6, label: "Création web et infographie — Mme. Afaf Melhaoui" },
+      { id: 7, label: "Culture numérique et innovation — M. Hicham El Rhali" }
     ],
     students: [
-      { id: 1, name: "Douae Bammou", status: "P" },
-      { id: 2, name: "Youssef El Amrani", status: "P" },
-      { id: 3, name: "Salma Tazi", status: "P" }
+      { id: 1, name: "AGRAR YASSINE", status: "P" },
+      { id: 2, name: "ALLAY TAHA", status: "P" },
+      { id: 3, name: "AZZI MERYEM", status: "P" },
+      { id: 4, name: "BAMMOU DOUAE", status: "P" },
+      { id: 5, name: "BAQUTATOUCHE HALIMA", status: "P" },
+      { id: 6, name: "BELKHOUKH FADOUA", status: "P" },
+      { id: 7, name: "BENHADDOU WISSAL", status: "P" },
+      { id: 8, name: "BENZAL CHAYMAE", status: "P" },
+      { id: 9, name: "BERKI WAFAE", status: "P" },
+      { id: 10, name: "BOUAYADI FATNA", status: "P" },
+      { id: 11, name: "BOUJANAOUI EL HASSAN", status: "P" },
+      { id: 12, name: "BOUKALLAL HOUSSAM", status: "P" },
+      { id: 13, name: "CHERKI OTMANE", status: "P" },
+      { id: 14, name: "DAHMANE HASNAE", status: "P" },
+      { id: 15, name: "DARRAZE KHAOULA", status: "P" },
+      { id: 16, name: "DERRAZ SOUKAINA", status: "P" },
+      { id: 17, name: "EL BERKANI LAMYAE", status: "P" },
+      { id: 18, name: "ELBAZ MOHAMED", status: "P" },
+      { id: 19, name: "ERRIK SOUKAYNA", status: "P" },
+      { id: 20, name: "GUENDOUZ RAYANE", status: "P" },
+      { id: 21, name: "HADDOUCHE BASMA", status: "P" },
+      { id: 22, name: "HAMDAOUI MOHAMMED AMINE", status: "P" },
+      { id: 23, name: "JDIA FADOUA", status: "P" },
+      { id: 24, name: "JOUHAR FARAH", status: "P" },
+      { id: 25, name: "KAYKAY IMANE", status: "P" },
+      { id: 26, name: "LAHMAR AHMED", status: "P" },
+      { id: 27, name: "LAROUSSI HAJAR", status: "P" },
+      { id: 28, name: "MAHERQA HOUSSAM", status: "P" },
+      { id: 29, name: "MRABET DOUAE", status: "P" },
+      { id: 30, name: "NAHASSE MOHAMMED AMINE", status: "P" },
+      { id: 31, name: "NASRI MOHAMMED", status: "P" },
+      { id: 32, name: "NASSRI AMINE", status: "P" },
+      { id: 33, name: "RAHOU RAYANE", status: "P" },
+      { id: 34, name: "RHANEM THOUAYBA", status: "P" },
+      { id: 35, name: "SAAD ZAKIA", status: "P" },
+      { id: 36, name: "SELLAMI IKRAM", status: "P" },
+      { id: 37, name: "SMAILI ET-TAYEB", status: "P" },
+      { id: 38, name: "TAFRENT YOUNES", status: "P" },
+      { id: 39, name: "TALBI OUSSAMA", status: "P" },
+      { id: 40, name: "TALHA BASMA", status: "P" },
+      { id: 41, name: "BOUDARRAT LOUBNA", status: "P" }
     ]
   };
 
@@ -436,6 +482,53 @@
   }
   function saveState() {
     localStorage.setItem(KEY, JSON.stringify(state));
+  }
+
+  // Export / Import JSON
+  function exportJson() {
+    const day = (state.dateTime || 'sauvegarde').slice(0, 10);
+    const filename = `presence_ctn_s5_${day}.json`;
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    showToast(`Sauvegarde exportée : ${filename}`);
+  }
+
+  function importJson(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        if (!parsed || !Array.isArray(parsed.students) || !Array.isArray(parsed.modulesProfs)) {
+          showToast('Fichier JSON invalide.');
+          return;
+        }
+        state = {
+          className: parsed.className || DEFAULT_STATE.className,
+          selectedModuleProf: parsed.selectedModuleProf || '',
+          dateTime: parsed.dateTime || '',
+          modulesProfs: parsed.modulesProfs,
+          students: parsed.students
+        };
+        saveState();
+        dtEl.value = state.dateTime;
+        modInput.value = state.selectedModuleProf;
+        renderClass();
+        renderMpList();
+        renderStudents();
+        showToast('Données importées avec succès !');
+      } catch (e) {
+        showToast('Erreur de lecture du fichier JSON.');
+      } finally {
+        event.target.value = '';
+      }
+    };
+    reader.readAsText(file, 'utf-8');
   }
 
   // Classe
@@ -632,7 +725,7 @@
     }).join('');
   }
 
-  // Génération PDF réel via jsPDF (sans ouvrir la boîte d'impression)
+  // Génération PDF réel via jsPDF
   function buildPdfDoc() {
     const jsPDFCtor = window.jspdf && window.jspdf.jsPDF;
     if (!jsPDFCtor) return null;
@@ -664,15 +757,15 @@
         startY: 136,
         head: [['#', 'Nom et prénom', 'État']],
         body,
-        styles: { font: 'helvetica', fontSize: 10, cellPadding: 6 },
+        styles: { font: 'helvetica', fontSize: 9.5, cellPadding: 5 },
         headStyles: { fillColor: [18, 22, 36] },
-        columnStyles: { 0: { cellWidth: 36 }, 2: { cellWidth: 120 } }
+        columnStyles: { 0: { cellWidth: 34 }, 2: { cellWidth: 115 } }
       });
     } else {
       let y = 148;
       body.forEach(r => {
         doc.text(`${r[0]}. ${r[1]} — ${r[2]}`, 40, y);
-        y += 18;
+        y += 16;
       });
     }
     return doc;
@@ -730,7 +823,6 @@
       const blob = doc.output('blob');
       const file = new File([blob], filename, { type: 'application/pdf' });
 
-      // Télécharge toujours une copie locale
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -738,7 +830,6 @@
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
 
-      // Partage direct du fichier PDF si le navigateur/téléphone le permet
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
           await navigator.share({
