@@ -839,7 +839,7 @@
           });
           return;
         } catch (err) {
-          if (err && err.name === 'AbortError') return;
+          if (err && err.name === 'AbortError') return; 
         }
       }
       showToast(`PDF téléchargé (${filename}). Joignez-le dans WhatsApp.`);
