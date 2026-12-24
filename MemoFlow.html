@@ -3,8 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="manifest" href="/portfolio-douae/MemoFlow/manifest.webmanifest" />
-<meta name="theme-color" content="#00f5d4" />
 <title>Script interactif — Révision</title>
 <style>
   :root {
@@ -718,13 +716,5 @@
   updateChrono();
   render();
 </script>
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/portfolio-douae/MemoFlow/sw.js');
-    });
-  }
-</script>
-
 </body>
 </html>
