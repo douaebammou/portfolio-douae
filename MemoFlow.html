@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Script interactif — Révision</title>
+<style>
+  :root {
+    --bg: #0b0d14;
+    --card: #121624;
+    --card-2: #171c2e;
+    --text: #eef2ff;
+    --muted: #9aa5c4;
+    --accent: #7c5cff;
+    --accent-2: #22d3ee;
+    --gold: #fbbf24;
+    --danger: #f87171;
+    --border: rgba(255, 255, 255, 0.09);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(circle at 15% 10%, rgba(124, 92, 255, 0.18), transparent 45%),
+      radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.12), transparent 40%),
+      var(--bg);
+    color: var(--text);
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    line-height: 1.75;
+    padding: 36px 18px 90px;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; }
+
+  /* Hero + Progression */
+  .hero {
+    background: linear-gradient(135deg, rgba(124, 92, 255, 0.22), rgba(34, 211, 238, 0.12));
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 26px 28px;
+    margin-bottom: 18px;
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .hero-left { flex: 1; min-width: 240px; }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    margin-bottom: 8px;
+  }
+  .hero-title-input {
+    width: 100%;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-family: inherit;
+    padding: 2px 6px;
+    margin-left: -6px;
+    outline: none;
+  }
+  .hero-title-input:hover, .hero-title-input:focus {
+    border-color: var(--border);
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .hero-sub-input {
+    width: 100%;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 14px;
+    font-family: inherit;
+    padding: 2px 6px;
+    margin-left: -6px;
+    margin-top: 4px;
+    outline: none;
+  }
+  .hero-sub-input:hover, .hero-sub-input:focus {
+    border-color: var(--border);
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .score-box {
+    background: rgba(11, 13, 20, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 20px;
+    text-align: center;
+    min-width: 118px;
+  }
+  .score-pct {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent-2);
+    line-height: 1.1;
+  }
+  .score-lbl {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    margin-top: 20px;
+    margin-bottom: 8px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .progress-count { font-weight: 700; color: var(--text); }
+  .progress-msg { font-weight: 700; color: var(--gold); }
+  .progress-track {
+    height: 7px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  /* Toolbar : Focus + Réinitialiser + Chrono */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  button {
+    background: var(--card-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  button:hover:not(:disabled) { border-color: var(--accent-2); transform: translateY(-1px); }
+  button:disabled { opacity: 0.35; cursor: not-allowed; }
+  button.primary { background: var(--accent); border-color: transparent; }
+  button.focus-on {
+    background: var(--gold);
+    color: #0b0d14;
+    border-color: transparent;
+  }
+  button.danger-btn:hover { border-color: var(--danger); color: var(--danger); }
+
+  .chrono-box {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 7px 12px 7px 16px;
+  }
+  .chrono-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--muted);
+  }
+  .chrono-box.running .chrono-dot {
+    background: var(--accent-2);
+    box-shadow: 0 0 8px var(--accent-2);
+  }
+  .chrono-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+  .chrono-time {
+    font-variant-numeric: tabular-nums;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .chrono-btn {
+    background: rgba(34, 211, 238, 0.14);
+    border: 1px solid rgba(34, 211, 238, 0.35);
+    color: var(--accent-2);
+    padding: 6px 13px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+  .chrono-reset {
+    padding: 6px 10px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+
+  .sub-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .focus-banner {
+    display: none;
+    background: rgba(124, 92, 255, 0.16);
+    border: 1px solid rgba(124, 92, 255, 0.42);
+    color: var(--text);
+    border-radius: 13px;
+    padding: 11px 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .focus-mode .focus-banner { display: block; }
+
+  /* Formulaire */
+  .editor-card {
+    background: var(--card);
+    border: 1px solid var(--accent-2);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+    display: none;
+  }
+  .editor-card.open { display: block; }
+  .editor-card label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--accent-2);
+    margin-bottom: 6px;
+  }
+  .editor-card input,
+  .editor-card textarea {
+    width: 100%;
+    background: var(--card-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    margin-bottom: 14px;
+  }
+  .editor-card textarea { min-height: 120px; resize: vertical; }
+  .editor-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+  /* Blocs */
+  .empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    background: var(--card);
+    border: 1px dashed var(--border);
+    border-radius: 16px;
+    color: var(--muted);
+  }
+  .empty-state p { margin-bottom: 14px; font-size: 15px; }
+
+  .block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    transition: border-color 0.15s, opacity 0.15s;
+  }
+  .block:nth-child(3n+2) { border-left-color: var(--accent-2); }
+  .block:nth-child(3n) { border-left-color: var(--gold); }
+  .block.drag-over {
+    border-color: var(--accent-2);
+    box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.25);
+  }
+  .block.dragging { opacity: 0.55; }
+
+  .block-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .block-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .drag-handle {
+    cursor: grab;
+    color: var(--muted);
+    font-size: 15px;
+    padding: 4px 6px;
+    border-radius: 7px;
+    user-select: none;
+  }
+  .drag-handle:hover { color: var(--accent-2); background: var(--card-2); }
+  .drag-handle:active { cursor: grabbing; }
+  .block-badge {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+  }
+  .block:nth-child(3n) .block-badge { color: var(--gold); }
+
+  .block-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .check-pill {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .block.done .check-pill {
+    color: var(--accent-2);
+    border-color: rgba(34, 211, 238, 0.45);
+    background: rgba(34, 211, 238, 0.1);
+  }
+  .mini-btn {
+    padding: 5px 10px;
+    border-radius: 9px;
+    font-size: 12px;
+    background: var(--card-2);
+  }
+  .mini-btn.del:hover { border-color: var(--danger); color: var(--danger); }
+
+  .line-card {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    font-size: 16px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    cursor: pointer;
+    transition: opacity 0.2s, background 0.2s, border-color 0.2s;
+  }
+  .line-card:last-child { margin-bottom: 0; }
+  .block.done .line-card { opacity: 0.45; text-decoration: line-through; }
+
+  /* Focus mode : lignes masquées sauf hover ou clic */
+  .focus-mode .line-card {
+    color: rgba(154, 165, 196, 0.28);
+    background: rgba(23, 28, 46, 0.45);
+  }
+  .focus-mode .line-card:hover,
+  .focus-mode .line-card.revealed {
+    color: var(--text);
+    background: var(--card-2);
+    border-color: rgba(34, 211, 238, 0.35);
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="hero">
+    <div class="hero-top">
+      <div class="hero-left">
+        <div class="pill">Espace de révision</div>
+        <input type="text" id="subject-title" class="hero-title-input" placeholder="Prête à captiver la salle 🔥" />
+        <input type="text" id="subject-sub" class="hero-sub-input" placeholder="Sujet / Module — Script interactif de mémorisation" />
+      </div>
+      <div class="score-box">
+        <div class="score-pct" id="score-pct">0%</div>
+        <div class="score-lbl">MÉMORISÉ</div>
+      </div>
+    </div>
+
+    <div class="progress-meta">
+      <span class="progress-count" id="progress-count">0 sur 0 sections mémorisées</span>
+      <span class="progress-msg" id="progress-msg">Allez, on commence !</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button id="focus-btn" onclick="toggleFocus()">🎯 Focus : OFF</button>
+    <button onclick="resetChecks()">↺ Réinitialiser</button>
+
+    <div class="chrono-box" id="chrono-box">
+      <span class="chrono-dot"></span>
+      <div>
+        <div class="chrono-label">Chronomètre</div>
+        <div class="chrono-time" id="chrono-display">00:00</div>
+      </div>
+      <button class="chrono-btn" id="chrono-toggle" onclick="toggleChrono()">Démarrer</button>
+      <button class="chrono-reset" onclick="resetChrono()" title="Réinitialiser le chronomètre">↺</button>
+    </div>
+  </div>
+
+  <div class="sub-controls">
+    <button class="primary" onclick="openEditor()">+ Ajouter un paragraphe</button>
+    <button class="danger-btn" onclick="clearAll()">🗑 Tout effacer</button>
+  </div>
+
+  <div class="focus-banner">
+    Mode Focus actif : survole ou clique sur une ligne pour la révéler pendant ta récitation.
+  </div>
+
+  <div class="editor-card" id="editor-card">
+    <label for="para-title">Nom du paragraphe</label>
+    <input type="text" id="para-title" placeholder="Ex: 01 • Ouverture" />
+
+    <label for="para-content">Contenu (une ligne par phrase ou idée)</label>
+    <textarea id="para-content" placeholder="Écris ici ton texte..."></textarea>
+
+    <div class="editor-actions">
+      <button onclick="closeEditor()">Annuler</button>
+      <button class="primary" id="save-btn" onclick="saveParagraph()">Enregistrer</button>
+    </div>
+  </div>
+
+  <div id="blocks-container"></div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'fiches_revision_photo_v1';
+  const META_KEY = 'fiches_revision_meta_v1';
+
+  let data = loadData();
+  let editingIndex = null;
+  let focusMode = false;
+  let revealedLines = new Set();
+  let dragSrcIndex = null;
+
+  let elapsedSec = 0;
+  let chronoTimer = null;
+
+  function loadData() {
+    try {
+      const s = localStorage.getItem(STORAGE_KEY);
+      if (s) return JSON.parse(s);
+    } catch (e) {}
+    return [];
+  }
+  function saveData() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  }
+
+  const titleEl = document.getElementById('subject-title');
+  const subEl = document.getElementById('subject-sub');
+  try {
+    const meta = JSON.parse(localStorage.getItem(META_KEY) || '{}');
+    if (meta.title) titleEl.value = meta.title;
+    if (meta.sub) subEl.value = meta.sub;
+  } catch (e) {}
+  function saveMeta() {
+    localStorage.setItem(META_KEY, JSON.stringify({ title: titleEl.value, sub: subEl.value }));
+  }
+  titleEl.addEventListener('input', saveMeta);
+  subEl.addEventListener('input', saveMeta);
+
+  function updateChrono() {
+    const m = Math.floor(elapsedSec / 60);
+    const s = elapsedSec % 60;
+    document.getElementById('chrono-display').textContent =
+      `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+  function toggleChrono() {
+    const box = document.getElementById('chrono-box');
+    const btn = document.getElementById('chrono-toggle');
+    if (chronoTimer) {
+      clearInterval(chronoTimer);
+      chronoTimer = null;
+      box.classList.remove('running');
+      btn.textContent = 'Reprendre';
+    } else {
+      chronoTimer = setInterval(() => { elapsedSec++; updateChrono(); }, 1000);
+      box.classList.add('running');
+      btn.textContent = 'Pause';
+    }
+  }
+  function resetChrono() {
+    if (chronoTimer) { clearInterval(chronoTimer); chronoTimer = null; }
+    elapsedSec = 0;
+    document.getElementById('chrono-box').classList.remove('running');
+    document.getElementById('chrono-toggle').textContent = 'Démarrer';
+    updateChrono();
+  }
+
+  function toggleFocus() {
+    focusMode = !focusMode;
+    revealedLines.clear();
+    document.getElementById('app').classList.toggle('focus-mode', focusMode);
+    const btn = document.getElementById('focus-btn');
+    btn.textContent = focusMode ? '🎯 Focus : ON' : '🎯 Focus : OFF';
+    btn.classList.toggle('focus-on', focusMode);
+    render();
+  }
+
+  function toggleReveal(key, el) {
+    if (!focusMode) return;
+    if (revealedLines.has(key)) {
+      revealedLines.delete(key);
+      el.classList.remove('revealed');
+    } else {
+      revealedLines.add(key);
+      el.classList.add('revealed');
+    }
+  }
+
+  function moveBlock(index, dir) {
+    const target = index + dir;
+    if (target < 0 || target >= data.length) return;
+    const temp = data[index];
+    data[index] = data[target];
+    data[target] = temp;
+    revealedLines.clear();
+    saveData();
+    render();
+  }
+
+  function openEditor(index = null) {
+    editingIndex = index;
+    const tInput = document.getElementById('para-title');
+    const cInput = document.getElementById('para-content');
+    const saveBtn = document.getElementById('save-btn');
+    if (index !== null) {
+      tInput.value = data[index].title;
+      cInput.value = data[index].lines.join('\n');
+      saveBtn.textContent = 'Mettre à jour';
+    } else {
+      tInput.value = '';
+      cInput.value = '';
+      saveBtn.textContent = 'Ajouter';
+    }
+    document.getElementById('editor-card').classList.add('open');
+    tInput.focus();
+  }
+  function closeEditor() {
+    document.getElementById('editor-card').classList.remove('open');
+    editingIndex = null;
+  }
+  function saveParagraph() {
+    const title = document.getElementById('para-title').value.trim();
+    const raw = document.getElementById('para-content').value;
+    const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+    if (!title && lines.length === 0) return;
+
+    const entry = {
+      title: title || 'Paragraphe',
+      lines,
+      done: editingIndex !== null ? data[editingIndex].done : false
+    };
+    if (editingIndex !== null) data[editingIndex] = entry;
+    else data.push(entry);
+
+    saveData();
+    closeEditor();
+    render();
+  }
+  function deleteParagraph(index) {
+    if (confirm('Supprimer ce paragraphe ?')) {
+      data.splice(index, 1);
+      saveData();
+      render();
+    }
+  }
+  function toggleDone(index) {
+    data[index].done = !data[index].done;
+    saveData();
+    render();
+  }
+  function resetChecks() {
+    data.forEach(b => b.done = false);
+    saveData();
+    render();
+  }
+  function clearAll() {
+    if (data.length === 0) return;
+    if (confirm('Tout effacer pour commencer un nouveau sujet ?')) {
+      data = [];
+      saveData();
+      render();
+    }
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function updateProgress() {
+    const total = data.length;
+    const doneCount = data.filter(b => b.done).length;
+    const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+    document.getElementById('score-pct').textContent = `${pct}%`;
+    document.getElementById('progress-count').textContent =
+      `${doneCount} sur ${total} sections mémorisées`;
+    document.getElementById('progress-fill').style.width = `${pct}%`;
+
+    const msgEl = document.getElementById('progress-msg');
+    if (total === 0) msgEl.textContent = 'Ajoute ta première section';
+    else if (pct === 100) msgEl.textContent = 'Bravo, tout est prêt !';
+    else if (pct >= 50) msgEl.textContent = 'Bon rythme, continue !';
+    else msgEl.textContent = 'Allez, on commence !';
+  }
+
+  function render() {
+    updateProgress();
+    const container = document.getElementById('blocks-container');
+    container.innerHTML = '';
+
+    if (data.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <p>Aucun paragraphe pour l'instant.</p>
+          <button class="primary" onclick="openEditor()">+ Ajouter un paragraphe</button>
+        </div>
+      `;
+      return;
+    }
+
+    data.forEach((block, bIdx) => {
+      const card = document.createElement('div');
+      card.className = `block ${block.done ? 'done' : ''}`;
+      card.draggable = true;
+
+      card.addEventListener('dragstart', (e) => {
+        dragSrcIndex = bIdx;
+        card.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+      });
+      card.addEventListener('dragend', () => {
+        card.classList.remove('dragging');
+        document.querySelectorAll('.block').forEach(el => el.classList.remove('drag-over'));
+      });
+      card.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        if (dragSrcIndex !== null && dragSrcIndex !== bIdx) {
+          card.classList.add('drag-over');
+        }
+      });
+      card.addEventListener('dragleave', () => {
+        card.classList.remove('drag-over');
+      });
+      card.addEventListener('drop', (e) => {
+        e.preventDefault();
+        card.classList.remove('drag-over');
+        if (dragSrcIndex === null || dragSrcIndex === bIdx) return;
+        const [moved] = data.splice(dragSrcIndex, 1);
+        data.splice(bIdx, 0, moved);
+        dragSrcIndex = null;
+        revealedLines.clear();
+        saveData();
+        render();
+      });
+
+      const head = document.createElement('div');
+      head.className = 'block-head';
+      head.innerHTML = `
+        <div class="block-left">
+          <span class="drag-handle" title="Glisser pour déplacer">⠿</span>
+          <span class="block-badge">${escapeHtml(block.title)}</span>
+        </div>
+        <div class="block-right">
+          <button class="mini-btn" onclick="moveBlock(${bIdx}, -1)" ${bIdx === 0 ? 'disabled' : ''} title="Monter">↑</button>
+          <button class="mini-btn" onclick="moveBlock(${bIdx}, 1)" ${bIdx === data.length - 1 ? 'disabled' : ''} title="Descendre">↓</button>
+          <button class="check-pill" onclick="toggleDone(${bIdx})">
+            ${block.done ? '● Mémorisé' : '○ Cliquer pour valider'}
+          </button>
+          <button class="mini-btn" onclick="openEditor(${bIdx})">✏️ Modifier</button>
+          <button class="mini-btn del" onclick="deleteParagraph(${bIdx})">🗑</button>
+        </div>
+      `;
+      card.appendChild(head);
+
+      block.lines.forEach((line, lIdx) => {
+        const key = `${bIdx}-${lIdx}`;
+        const lineDiv = document.createElement('div');
+        lineDiv.className = `line-card ${revealedLines.has(key) ? 'revealed' : ''}`;
+        lineDiv.textContent = line;
+        lineDiv.onclick = () => toggleReveal(key, lineDiv);
+        card.appendChild(lineDiv);
+      });
+
+      container.appendChild(card);
+    });
+  }
+
+  updateChrono();
+  render();
+</script>
+</body>
+</html>
