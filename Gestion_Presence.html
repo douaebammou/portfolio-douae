@@ -75,7 +75,7 @@
 
   .meta-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 12px;
     margin-top: 16px;
   }
@@ -106,6 +106,16 @@
     outline: none;
   }
   .meta-box input:focus { border-color: var(--accent-2); }
+  .date-time-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 8px;
+  }
+  @media (max-width: 640px) {
+    .date-time-grid { grid-template-columns: 1fr; }
+  }
+  .sub-field { display: flex; flex-direction: column; gap: 4px; }
+  .sub-field span { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
 
   .autocomplete-list {
     position: absolute;
@@ -227,13 +237,14 @@
   }
   .toast.show { opacity: 1; transform: translateY(0); }
 
-  .add-student-bar {
+  .add-student-bar, .search-bar {
     display: flex;
     gap: 8px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     flex-wrap: wrap;
+    align-items: center;
   }
-  .add-student-bar input {
+  .add-student-bar input, .search-bar input {
     flex: 1;
     min-width: 220px;
     background: var(--card);
@@ -244,7 +255,8 @@
     font-size: 14.5px;
     outline: none;
   }
-  .add-student-bar input:focus { border-color: var(--accent-2); }
+  .add-student-bar input:focus, .search-bar input:focus { border-color: var(--accent-2); }
+  .search-count { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
 
   .table-wrap {
     background: var(--card);
@@ -316,7 +328,7 @@
   @media print {
     body { background: #fff; color: #111; padding: 0; }
     .hero, .meta-box, .stat-pill, .table-wrap { background: #fff; border-color: #cbd5e1; color: #111; }
-    .toolbar, .panel, .add-student-bar, .icon-btn, .toast, th:last-child, td:last-child { display: none !important; }
+    .toolbar, .panel, .add-student-bar, .search-bar, .icon-btn, .toast, th:last-child, td:last-child { display: none !important; }
     .status-btn.P { color: #047857; background: #ecfdf5; border-color: #6ee7b7; }
     .status-btn.A { color: #b91c1c; background: #fef2f2; border-color: #fca5a5; }
     .class-title, .stat-pill .num, .meta-box label { color: #111; }
@@ -354,8 +366,21 @@
         <div class="autocomplete-list" id="autocomplete-list"></div>
       </div>
       <div class="meta-box">
-        <label for="datetime-input">Date et horaire</label>
-        <input type="datetime-local" id="datetime-input" />
+        <label>Date et horaire</label>
+        <div class="date-time-grid">
+          <div class="sub-field">
+            <span>Date</span>
+            <input type="date" id="date-input" />
+          </div>
+          <div class="sub-field">
+            <span>Heure début</span>
+            <input type="time" id="start-time-input" />
+          </div>
+          <div class="sub-field">
+            <span>Heure fin</span>
+            <input type="time" id="end-time-input" />
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -394,6 +419,12 @@
     <button class="primary" onclick="addStudent()">+ Ajouter étudiant</button>
   </div>
 
+  <div class="search-bar">
+    <input type="text" id="search-student-input" placeholder="🔍 Rechercher un étudiant par nom ou prénom..." oninput="onSearchStudent()" />
+    <button class="icon-btn" id="clear-search-btn" onclick="clearSearch()" style="display:none;" title="Effacer la recherche">✕</button>
+    <span class="search-count" id="search-count"></span>
+  </div>
+
   <input type="file" id="student-photo-input" accept="image/*" style="display:none;" onchange="onStudentPhotoSelected(event)" />
 
   <div class="table-wrap">
@@ -419,7 +450,9 @@
   const DEFAULT_STATE = {
     className: "Parcours d'excellence Communication et transformation numérique S5",
     selectedModuleProf: "",
-    dateTime: "2026-12-24T09:00",
+    date: "2026-12-24",
+    startTime: "09:00",
+    endTime: "11:00",
     modulesProfs: [
       { id: 1, label: "Anglais — M. Abdelkader Aouribi" },
       { id: 2, label: "Approches transversales des humanités numériques — M. Baddou Mohammed" },
@@ -478,6 +511,7 @@
   let editingMpId = null;
   let editingStudentId = null;
   let photoTargetStudentId = null;
+  let searchQuery = '';
 
   function showToast(msg) {
     const t = document.getElementById('toast');
@@ -487,11 +521,33 @@
     showToast._timer = setTimeout(() => t.classList.remove('show'), 3200);
   }
 
+  function migrateDateTime(parsed) {
+    if (!parsed.date && parsed.dateTime && typeof parsed.dateTime === 'string') {
+      const parts = parsed.dateTime.split('T');
+      parsed.date = parts[0] || DEFAULT_STATE.date;
+      parsed.startTime = parts[1] ? parts[1].slice(0, 5) : DEFAULT_STATE.startTime;
+    }
+    if (parsed.date === undefined) parsed.date = DEFAULT_STATE.date;
+    if (parsed.startTime === undefined) parsed.startTime = DEFAULT_STATE.startTime;
+    if (parsed.endTime === undefined) parsed.endTime = DEFAULT_STATE.endTime;
+    return parsed;
+  }
+
+  function formatDateHoraire() {
+    const d = state.date || '—';
+    const s = state.startTime || '';
+    const e = state.endTime || '';
+    if (s && e) return `${d}  (${s} - ${e})`;
+    if (s) return `${d}  (${s})`;
+    if (e) return `${d}  (fin: ${e})`;
+    return d;
+  }
+
   function loadState() {
     try {
       const raw = localStorage.getItem(KEY);
       if (raw) {
-        const parsed = JSON.parse(raw);
+        const parsed = migrateDateTime(JSON.parse(raw));
         parsed.students = (parsed.students || []).map(s => ({ photo: null, ...s }));
         return { ...DEFAULT_STATE, ...parsed };
       }
@@ -570,7 +626,7 @@
   }
 
   function exportJson() {
-    const day = (state.dateTime || 'sauvegarde').slice(0, 10);
+    const day = state.date || 'sauvegarde';
     const filename = `presence_ctn_s5_${day}.json`;
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
     const a = document.createElement('a');
@@ -587,7 +643,7 @@
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const parsed = JSON.parse(reader.result);
+        const parsed = migrateDateTime(JSON.parse(reader.result));
         if (!parsed || !Array.isArray(parsed.students) || !Array.isArray(parsed.modulesProfs)) {
           showToast('Fichier JSON invalide.');
           return;
@@ -595,12 +651,16 @@
         state = {
           className: parsed.className || DEFAULT_STATE.className,
           selectedModuleProf: parsed.selectedModuleProf || '',
-          dateTime: parsed.dateTime || '',
+          date: parsed.date || '',
+          startTime: parsed.startTime || '',
+          endTime: parsed.endTime || '',
           modulesProfs: parsed.modulesProfs,
           students: parsed.students.map(s => ({ photo: null, ...s }))
         };
         saveState();
-        dtEl.value = state.dateTime;
+        dateEl.value = state.date;
+        startTimeEl.value = state.startTime;
+        endTimeEl.value = state.endTime;
         modInput.value = state.selectedModuleProf;
         renderClass();
         renderMpList();
@@ -632,9 +692,15 @@
     cancelClassEdit();
   }
 
-  const dtEl = document.getElementById('datetime-input');
-  dtEl.value = state.dateTime || '';
-  dtEl.addEventListener('change', () => { state.dateTime = dtEl.value; saveState(); });
+  const dateEl = document.getElementById('date-input');
+  const startTimeEl = document.getElementById('start-time-input');
+  const endTimeEl = document.getElementById('end-time-input');
+  dateEl.value = state.date || '';
+  startTimeEl.value = state.startTime || '';
+  endTimeEl.value = state.endTime || '';
+  dateEl.addEventListener('change', () => { state.date = dateEl.value; saveState(); });
+  startTimeEl.addEventListener('change', () => { state.startTime = startTimeEl.value; saveState(); });
+  endTimeEl.addEventListener('change', () => { state.endTime = endTimeEl.value; saveState(); });
 
   const modInput = document.getElementById('module-input');
   const acList = document.getElementById('autocomplete-list');
@@ -720,6 +786,20 @@
     `).join('') || '<div style="color:var(--muted);font-size:13px;">Aucun module enregistré.</div>';
   }
 
+  function onSearchStudent() {
+    const inp = document.getElementById('search-student-input');
+    searchQuery = inp.value;
+    document.getElementById('clear-search-btn').style.display = searchQuery ? 'inline-flex' : 'none';
+    renderStudents();
+  }
+
+  function clearSearch() {
+    searchQuery = '';
+    document.getElementById('search-student-input').value = '';
+    document.getElementById('clear-search-btn').style.display = 'none';
+    renderStudents();
+  }
+
   function addStudent() {
     const inp = document.getElementById('new-student-input');
     const name = inp.value.trim();
@@ -769,8 +849,21 @@
 
   function renderStudents() {
     updateStats();
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = state.students
+      .map((st, idx) => ({ st, idx }))
+      .filter(({ st }) => !q || st.name.toLowerCase().includes(q));
+
+    const countEl = document.getElementById('search-count');
+    countEl.textContent = q ? `${filtered.length} / ${state.students.length} trouvé(s)` : '';
+
     const tbody = document.getElementById('students-tbody');
-    tbody.innerHTML = state.students.map((st, idx) => {
+    if (!filtered.length) {
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px;">Aucun étudiant trouvé.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(({ st, idx }) => {
       const isEditing = editingStudentId === st.id;
       const nameCell = isEditing
         ? `<div class="inline-edit">
@@ -812,6 +905,7 @@
     }).join('');
   }
 
+  // PDF classique (utilisé par WhatsApp + PDF)
   function buildPdfDoc() {
     const jsPDFCtor = window.jspdf && window.jspdf.jsPDF;
     if (!jsPDFCtor) return null;
@@ -819,7 +913,7 @@
     const doc = new jsPDFCtor({ unit: 'pt', format: 'a4' });
     const pCount = state.students.filter(s => s.status === 'P').length;
     const aCount = state.students.length - pCount;
-    const dtText = state.dateTime ? state.dateTime.replace('T', ' ') : '—';
+    const dtText = formatDateHoraire();
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(14);
@@ -869,13 +963,113 @@
     return doc;
   }
 
+  // PDF en grille (cartes comme l'image) pour le bouton "📄 PDF"
+  function buildPdfCardsDoc() {
+    const jsPDFCtor = window.jspdf && window.jspdf.jsPDF;
+    if (!jsPDFCtor) return null;
+
+    const doc = new jsPDFCtor({ unit: 'pt', format: 'a4' });
+    const pageW = doc.internal.pageSize.getWidth();
+    const pageH = doc.internal.pageSize.getHeight();
+    const marginX = 36;
+    const marginTop = 36;
+    const marginBottom = 36;
+    const cols = 3;
+    const gap = 14;
+    const cardW = (pageW - marginX * 2 - gap * (cols - 1)) / cols;
+    const cardH = 166;
+    const headerHeight = 96;
+
+    const pCount = state.students.filter(s => s.status === 'P').length;
+    const aCount = state.students.length - pCount;
+    const dtText = formatDateHoraire();
+
+    function drawHeader() {
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(14);
+      doc.setTextColor(17, 24, 39);
+      doc.text('Liste de présence', marginX, marginTop + 14);
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(10);
+      doc.setTextColor(55, 65, 81);
+      doc.text(`Classe : ${state.className}`, marginX, marginTop + 34);
+      doc.text(`Module / Prof : ${state.selectedModuleProf || '—'}`, marginX, marginTop + 50);
+      doc.text(`Date et horaire : ${dtText}`, marginX, marginTop + 66);
+      doc.text(`Total : ${state.students.length}   |   Présents : ${pCount}   |   Absents : ${aCount}`, marginX, marginTop + 82);
+    }
+
+    drawHeader();
+
+    let x = marginX;
+    let y = marginTop + headerHeight + 10;
+
+    state.students.forEach((st, i) => {
+      if (y + cardH > pageH - marginBottom) {
+        doc.addPage();
+        x = marginX;
+        y = marginTop;
+      }
+
+      // Carte fond gris très clair + bordure arrondie
+      doc.setFillColor(244, 247, 250);
+      doc.setDrawColor(218, 226, 236);
+      doc.setLineWidth(0.9);
+      doc.roundedRect(x, y, cardW, cardH, 8, 8, 'FD');
+
+      // Zone photo
+      const imgPad = 10;
+      const imgW = cardW - imgPad * 2;
+      const imgH = 110;
+      const imgX = x + imgPad;
+      const imgY = y + imgPad;
+
+      if (st.photo) {
+        try {
+          doc.addImage(st.photo, 'JPEG', imgX, imgY, imgW, imgH);
+        } catch (e) {}
+      } else {
+        doc.setFillColor(235, 240, 246);
+        doc.setDrawColor(215, 222, 232);
+        doc.roundedRect(imgX, imgY, imgW, imgH, 4, 4, 'FD');
+      }
+
+      // Nom centré en gras
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8.8);
+      doc.setTextColor(17, 24, 39);
+      const displayName = st.name.length > 22 ? st.name.slice(0, 21) + '…' : st.name;
+      doc.text(displayName, x + cardW / 2, y + imgPad + imgH + 18, { align: 'center' });
+
+      // Statut coloré (Présent(e) • P / Absent(e) • A)
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8.2);
+      if (st.status === 'P') {
+        doc.setTextColor(4, 120, 87);
+        doc.text('Présent(e) • P', x + cardW / 2, y + imgPad + imgH + 33, { align: 'center' });
+      } else {
+        doc.setTextColor(185, 28, 28);
+        doc.text('Absent(e) • A', x + cardW / 2, y + imgPad + imgH + 33, { align: 'center' });
+      }
+
+      if ((i + 1) % cols === 0) {
+        x = marginX;
+        y += cardH + gap;
+      } else {
+        x += cardW + gap;
+      }
+    });
+
+    return doc;
+  }
+
   function getPdfFilename() {
-    const day = (state.dateTime || 'liste').slice(0, 10);
+    const day = state.date || 'liste';
     return `presence_ctn_s5_${day}.pdf`;
   }
 
   function exportPdf() {
-    const doc = buildPdfDoc();
+    const doc = buildPdfCardsDoc();
     if (!doc) {
       showToast('Bibliothèque PDF indisponible, ouverture impression...');
       window.print();
@@ -911,7 +1105,7 @@
     const rows = [
       ['Classe', state.className],
       ['Module + Prof', state.selectedModuleProf || ''],
-      ['Date et horaire', state.dateTime || ''],
+      ['Date et horaire', formatDateHoraire()],
       [],
       ['#', 'Nom et prénom', 'État (P/A)']
     ];
@@ -922,7 +1116,7 @@
     const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `presence_ctn_s5_${(state.dateTime || 'liste').slice(0, 10)}.csv`;
+    a.download = `presence_ctn_s5_${state.date || 'liste'}.csv`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
@@ -941,7 +1135,7 @@
 
       sheet.addRow(['Classe', state.className]);
       sheet.addRow(['Module + Prof', state.selectedModuleProf || '']);
-      sheet.addRow(['Date et horaire', state.dateTime || '']);
+      sheet.addRow(['Date et horaire', formatDateHoraire()]);
       sheet.addRow([]);
 
       const headerRow = sheet.addRow(['#', 'Photo', 'Nom et prénom', 'État (P/A)']);
@@ -982,7 +1176,7 @@
       }
 
       const buffer = await workbook.xlsx.writeBuffer();
-      const day = (state.dateTime || 'liste').slice(0, 10);
+      const day = state.date || 'liste';
       const filename = `presence_ctn_s5_${day}.xlsx`;
       const blob = new Blob([buffer], {
         type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
@@ -1010,7 +1204,7 @@
     const msg = [
       `*Liste de présence — ${state.className}*`,
       `Module/Prof : ${state.selectedModuleProf || '—'}`,
-      `Date/Heure : ${state.dateTime ? state.dateTime.replace('T', ' ') : '—'}`,
+      `Date/Heure : ${formatDateHoraire()}`,
       `Total : ${state.students.length} | Présents : ${pCount} | Absents : ${aCount}`
     ].join('\n');
 
