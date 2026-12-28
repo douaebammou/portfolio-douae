@@ -28,9 +28,8 @@
     font-family: "Inter", system-ui, -apple-system, sans-serif;
     padding: 28px 16px 80px;
     min-height: 100vh;
-    overflow-x: hidden;
   }
-  .wrap { max-width: 1040px; margin: 0 auto; width: 100%; }
+  .wrap { max-width: 1040px; margin: 0 auto; }
 
   .hero {
     background: linear-gradient(135deg, rgba(124, 92, 255, 0.22), rgba(34, 211, 238, 0.12));
@@ -46,8 +45,8 @@
     gap: 16px;
     flex-wrap: wrap;
   }
-  .class-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1 1 260px; }
-  .class-title { font-size: clamp(16px, 2.6vw, 20px); font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+  .class-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .class-title { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
   .class-input {
     background: var(--card-2);
     color: var(--text);
@@ -56,8 +55,8 @@
     padding: 6px 12px;
     font-size: 16px;
     font-weight: 700;
-    width: 100%;
-    max-width: 420px;
+    min-width: 280px;
+    max-width: 100%;
     outline: none;
   }
   .stats { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -76,7 +75,7 @@
 
   .meta-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 12px;
     margin-top: 16px;
   }
@@ -105,7 +104,6 @@
     padding: 9px 12px;
     font-size: 14px;
     outline: none;
-    min-width: 0;
   }
   .meta-box input:focus { border-color: var(--accent-2); }
   .date-time-grid {
@@ -113,7 +111,10 @@
     grid-template-columns: 1.3fr 1fr 1fr;
     gap: 8px;
   }
-  .sub-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  @media (max-width: 640px) {
+    .date-time-grid { grid-template-columns: 1fr; }
+  }
+  .sub-field { display: flex; flex-direction: column; gap: 4px; }
   .sub-field span { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
 
   .autocomplete-list {
@@ -163,6 +164,7 @@
     gap: 8px;
     margin-bottom: 12px;
   }
+  @media (max-width: 640px) { .mp-form { grid-template-columns: 1fr; } }
   .mp-form input, .inline-edit input {
     background: var(--card-2);
     color: var(--text);
@@ -171,8 +173,6 @@
     padding: 9px 12px;
     font-size: 14px;
     outline: none;
-    width: 100%;
-    min-width: 0;
   }
   .mp-list { display: flex; flex-direction: column; gap: 8px; }
   .mp-item {
@@ -209,9 +209,7 @@
     transition: 0.16s;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
     gap: 6px;
-    white-space: nowrap;
   }
   button:hover { border-color: var(--accent-2); transform: translateY(-1px); }
   button.primary { background: var(--accent); border-color: transparent; }
@@ -236,7 +234,6 @@
     pointer-events: none;
     transition: 0.2s;
     z-index: 99;
-    max-width: calc(100vw - 32px);
   }
   .toast.show { opacity: 1; transform: translateY(0); }
 
@@ -249,7 +246,7 @@
   }
   .add-student-bar input, .search-bar input {
     flex: 1;
-    min-width: 200px;
+    min-width: 220px;
     background: var(--card);
     color: var(--text);
     border: 1px solid var(--border);
@@ -265,9 +262,10 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 18px;
-    overflow: hidden;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
-  table { width: 100%; border-collapse: collapse; }
+  table { width: 100%; min-width: 680px; border-collapse: collapse; }
   th, td {
     padding: 10px 14px;
     text-align: left;
@@ -293,7 +291,6 @@
     object-fit: cover;
     border: 1px solid var(--border);
     background: var(--card-2);
-    flex-shrink: 0;
   }
   .avatar-placeholder {
     width: 44px;
@@ -306,7 +303,6 @@
     justify-content: center;
     color: var(--muted);
     font-size: 12px;
-    flex-shrink: 0;
   }
 
   .status-btn {
@@ -328,86 +324,7 @@
     border-color: rgba(248, 113, 113, 0.45);
   }
   .actions-cell { display: flex; gap: 6px; justify-content: flex-end; }
-  .inline-edit { display: flex; gap: 6px; align-items: center; width: 100%; }
-
-  /* ===== RESPONSIVE : TABLETTE (<= 820px) ===== */
-  @media (max-width: 820px) {
-    body { padding: 18px 12px 64px; }
-    .hero { padding: 18px 16px; border-radius: 16px; }
-    .meta-grid { grid-template-columns: 1fr; }
-    .toolbar { flex-direction: column; align-items: stretch; }
-    .btn-group { width: 100%; }
-    .btn-group button { flex: 1 1 auto; }
-  }
-
-  /* ===== RESPONSIVE : TÉLÉPHONE (<= 640px) ===== */
-  @media (max-width: 640px) {
-    body { padding: 12px 10px 60px; }
-    .hero { padding: 14px; }
-    .hero-top { flex-direction: column; gap: 12px; }
-    .class-row { width: 100%; justify-content: space-between; }
-    .stats { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .stat-pill { min-width: 0; padding: 8px 6px; }
-    .stat-pill .num { font-size: 16px; }
-    .stat-pill .lbl { font-size: 10px; }
-
-    .date-time-grid { grid-template-columns: 1fr 1fr; }
-    .date-time-grid .sub-field:first-child { grid-column: 1 / -1; }
-
-    .mp-form { grid-template-columns: 1fr; }
-    .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .btn-group button { width: 100%; font-size: 12.5px; padding: 9px 10px; }
-
-    .add-student-bar { flex-direction: column; align-items: stretch; }
-    .add-student-bar input, .add-student-bar button { width: 100%; }
-
-    /* Transformation du tableau en cartes lisibles sur mobile */
-    .table-wrap { background: transparent; border: none; border-radius: 0; overflow: visible; }
-    table, thead, tbody, th, td, tr { display: block; width: 100%; }
-    thead { display: none; }
-    tbody { display: flex; flex-direction: column; gap: 10px; }
-    tr {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      grid-template-areas:
-        "photo name actions"
-        "photo status status";
-      gap: 8px 12px;
-      align-items: center;
-    }
-    tr:hover td { background: transparent; }
-    td { padding: 0; border-bottom: none; font-size: 14px; }
-    td.col-idx { display: none; }
-    td.col-photo { grid-area: photo; width: auto; }
-    td.col-photo .photo-cell { flex-direction: column; gap: 4px; }
-    td.col-photo .photo-btns { display: flex; gap: 4px; }
-    td.col-photo .icon-btn { padding: 4px 6px; font-size: 11px; }
-    td.col-name { grid-area: name; font-weight: 700; word-break: break-word; padding-top: 2px; }
-    td.col-status { grid-area: status; width: 100%; }
-    td.col-status .status-btn { width: 100%; justify-content: center; padding: 8px 12px; }
-    td.col-actions { grid-area: actions; width: auto; }
-    .actions-cell { gap: 4px; }
-
-    .toast { left: 12px; right: 12px; bottom: 14px; text-align: center; }
-  }
-
-  /* ===== TRÈS PETITS ÉCRANS (<= 380px) ===== */
-  @media (max-width: 380px) {
-    .btn-group { grid-template-columns: 1fr; }
-    .date-time-grid { grid-template-columns: 1fr; }
-    tr {
-      grid-template-columns: 1fr auto;
-      grid-template-areas:
-        "photo actions"
-        "name name"
-        "status status";
-    }
-    td.col-photo .photo-cell { flex-direction: row; }
-  }
+  .inline-edit { display: flex; gap: 6px; align-items: center; }
 
   @media print {
     body { background: #fff; color: #111; padding: 0; }
@@ -943,7 +860,7 @@
 
     const tbody = document.getElementById('students-tbody');
     if (!filtered.length) {
-      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px;display:block;">Aucun étudiant trouvé.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px;">Aucun étudiant trouvé.</td></tr>`;
       return;
     }
 
@@ -959,30 +876,26 @@
       const photoCell = st.photo
         ? `<div class="photo-cell">
              <img src="${st.photo}" alt="${escapeAttr(st.name)}" class="avatar" />
-             <div class="photo-btns">
-               <button class="icon-btn" onclick="triggerStudentPhoto(${st.id})" title="Changer photo">📷</button>
-               <button class="icon-btn danger" onclick="removeStudentPhoto(${st.id})" title="Supprimer photo">✕</button>
-             </div>
+             <button class="icon-btn" onclick="triggerStudentPhoto(${st.id})" title="Changer photo">📷</button>
+             <button class="icon-btn danger" onclick="removeStudentPhoto(${st.id})" title="Supprimer photo">✕</button>
            </div>`
         : `<div class="photo-cell">
              <span class="avatar-placeholder">—</span>
-             <div class="photo-btns">
-               <button class="icon-btn" onclick="triggerStudentPhoto(${st.id})" title="Ajouter photo">📷</button>
-             </div>
+             <button class="icon-btn" onclick="triggerStudentPhoto(${st.id})" title="Ajouter photo">📷</button>
            </div>`;
 
       const statusLabel = st.status === 'P' ? 'Présent(e) • P' : 'Absent(e) • A';
       return `
         <tr>
-          <td class="col-idx">${idx + 1}</td>
-          <td class="col-photo">${photoCell}</td>
-          <td class="col-name">${nameCell}</td>
-          <td class="col-status">
+          <td>${idx + 1}</td>
+          <td>${photoCell}</td>
+          <td>${nameCell}</td>
+          <td>
             <button class="status-btn ${st.status}" onclick="toggleStatus(${st.id})" title="Cliquer pour basculer P / A">
               ${statusLabel}
             </button>
           </td>
-          <td class="col-actions">
+          <td>
             <div class="actions-cell">
               <button class="icon-btn" onclick="startStudentEdit(${st.id})" title="Modifier">✏️</button>
               <button class="icon-btn danger" onclick="deleteStudent(${st.id})" title="Supprimer">🗑</button>
@@ -1099,11 +1012,13 @@
         y = marginTop;
       }
 
+      // Carte fond gris très clair + bordure arrondie
       doc.setFillColor(244, 247, 250);
       doc.setDrawColor(218, 226, 236);
       doc.setLineWidth(0.9);
       doc.roundedRect(x, y, cardW, cardH, 8, 8, 'FD');
 
+      // Zone photo
       const imgPad = 10;
       const imgW = cardW - imgPad * 2;
       const imgH = 110;
@@ -1120,12 +1035,14 @@
         doc.roundedRect(imgX, imgY, imgW, imgH, 4, 4, 'FD');
       }
 
+      // Nom centré en gras
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(8.8);
       doc.setTextColor(17, 24, 39);
       const displayName = st.name.length > 22 ? st.name.slice(0, 21) + '…' : st.name;
       doc.text(displayName, x + cardW / 2, y + imgPad + imgH + 18, { align: 'center' });
 
+      // Statut coloré (Présent(e) • P / Absent(e) • A)
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(8.2);
       if (st.status === 'P') {
