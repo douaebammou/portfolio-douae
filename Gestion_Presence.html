@@ -29,7 +29,7 @@
     padding: 28px 16px 80px;
     min-height: 100vh;
   }
-  .wrap { max-width: 980px; margin: 0 auto; }
+  .wrap { max-width: 1040px; margin: 0 auto; }
 
   .hero {
     background: linear-gradient(135deg, rgba(124, 92, 255, 0.22), rgba(34, 211, 238, 0.12));
@@ -45,17 +45,8 @@
     gap: 16px;
     flex-wrap: wrap;
   }
-  .class-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .class-title {
-    font-size: 20px;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-  }
+  .class-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .class-title { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
   .class-input {
     background: var(--card-2);
     color: var(--text);
@@ -68,11 +59,7 @@
     max-width: 100%;
     outline: none;
   }
-  .stats {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
+  .stats { display: flex; gap: 10px; flex-wrap: wrap; }
   .stat-pill {
     background: rgba(11, 13, 20, 0.65);
     border: 1px solid var(--border);
@@ -142,7 +129,6 @@
   .autocomplete-item:last-child { border-bottom: none; }
   .autocomplete-item:hover { background: var(--card-2); color: var(--accent-2); }
 
-  /* Gestionnaire Modules + Profs */
   .panel {
     background: var(--card);
     border: 1px solid var(--border);
@@ -268,10 +254,11 @@
   }
   table { width: 100%; border-collapse: collapse; }
   th, td {
-    padding: 13px 16px;
+    padding: 10px 14px;
     text-align: left;
     border-bottom: 1px solid var(--border);
     font-size: 14.5px;
+    vertical-align: middle;
   }
   th {
     background: var(--card-2);
@@ -282,6 +269,28 @@
   }
   tr:last-child td { border-bottom: none; }
   tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .photo-cell { display: flex; align-items: center; gap: 8px; }
+  .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    background: var(--card-2);
+  }
+  .avatar-placeholder {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    border: 1px dashed var(--border);
+    background: rgba(255,255,255,0.02);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 12px;
+  }
 
   .status-btn {
     border-radius: 999px;
@@ -315,6 +324,7 @@
 </style>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -375,7 +385,7 @@
     <div class="btn-group">
       <button class="whatsapp" onclick="sendWhatsAppPdf()">📲 WhatsApp + PDF</button>
       <button onclick="exportPdf()">📄 PDF</button>
-      <button onclick="exportExcel()">📊 Excel</button>
+      <button onclick="exportExcel()">📊 Excel (.xlsx)</button>
     </div>
   </div>
 
@@ -384,11 +394,14 @@
     <button class="primary" onclick="addStudent()">+ Ajouter étudiant</button>
   </div>
 
+  <input type="file" id="student-photo-input" accept="image/*" style="display:none;" onchange="onStudentPhotoSelected(event)" />
+
   <div class="table-wrap">
     <table>
       <thead>
         <tr>
           <th style="width:52px;">#</th>
+          <th style="width:120px;">Photo</th>
           <th>Nom et prénom</th>
           <th style="width:170px;">État (P / A)</th>
           <th style="width:110px; text-align:right;">Actions</th>
@@ -402,7 +415,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  const KEY = 'presence_ctn_s5_v2';
+  const KEY = 'presence_ctn_s5_v3';
   const DEFAULT_STATE = {
     className: "Parcours d'excellence Communication et transformation numérique S5",
     selectedModuleProf: "",
@@ -417,53 +430,54 @@
       { id: 7, label: "Culture numérique et innovation — M. Hicham El Rhali" }
     ],
     students: [
-      { id: 1, name: "AGRAR YASSINE", status: "P" },
-      { id: 2, name: "ALLAY TAHA", status: "P" },
-      { id: 3, name: "AZZI MERYEM", status: "P" },
-      { id: 4, name: "BAMMOU DOUAE", status: "P" },
-      { id: 5, name: "BAQUTATOUCHE HALIMA", status: "P" },
-      { id: 6, name: "BELKHOUKH FADOUA", status: "P" },
-      { id: 7, name: "BENHADDOU WISSAL", status: "P" },
-      { id: 8, name: "BENZAL CHAYMAE", status: "P" },
-      { id: 9, name: "BERKI WAFAE", status: "P" },
-      { id: 10, name: "BOUAYADI FATNA", status: "P" },
-      { id: 11, name: "BOUJANAOUI EL HASSAN", status: "P" },
-      { id: 12, name: "BOUKALLAL HOUSSAM", status: "P" },
-      { id: 13, name: "CHERKI OTMANE", status: "P" },
-      { id: 14, name: "DAHMANE HASNAE", status: "P" },
-      { id: 15, name: "DARRAZE KHAOULA", status: "P" },
-      { id: 16, name: "DERRAZ SOUKAINA", status: "P" },
-      { id: 17, name: "EL BERKANI LAMYAE", status: "P" },
-      { id: 18, name: "ELBAZ MOHAMED", status: "P" },
-      { id: 19, name: "ERRIK SOUKAYNA", status: "P" },
-      { id: 20, name: "GUENDOUZ RAYANE", status: "P" },
-      { id: 21, name: "HADDOUCHE BASMA", status: "P" },
-      { id: 22, name: "HAMDAOUI MOHAMMED AMINE", status: "P" },
-      { id: 23, name: "JDIA FADOUA", status: "P" },
-      { id: 24, name: "JOUHAR FARAH", status: "P" },
-      { id: 25, name: "KAYKAY IMANE", status: "P" },
-      { id: 26, name: "LAHMAR AHMED", status: "P" },
-      { id: 27, name: "LAROUSSI HAJAR", status: "P" },
-      { id: 28, name: "MAHERQA HOUSSAM", status: "P" },
-      { id: 29, name: "MRABET DOUAE", status: "P" },
-      { id: 30, name: "NAHASSE MOHAMMED AMINE", status: "P" },
-      { id: 31, name: "NASRI MOHAMMED", status: "P" },
-      { id: 32, name: "NASSRI AMINE", status: "P" },
-      { id: 33, name: "RAHOU RAYANE", status: "P" },
-      { id: 34, name: "RHANEM THOUAYBA", status: "P" },
-      { id: 35, name: "SAAD ZAKIA", status: "P" },
-      { id: 36, name: "SELLAMI IKRAM", status: "P" },
-      { id: 37, name: "SMAILI ET-TAYEB", status: "P" },
-      { id: 38, name: "TAFRENT YOUNES", status: "P" },
-      { id: 39, name: "TALBI OUSSAMA", status: "P" },
-      { id: 40, name: "TALHA BASMA", status: "P" },
-      { id: 41, name: "BOUDARRAT LOUBNA", status: "P" }
+      { id: 1, name: "AGRAR YASSINE", status: "P", photo: null },
+      { id: 2, name: "ALLAY TAHA", status: "P", photo: null },
+      { id: 3, name: "AZZI MERYEM", status: "P", photo: null },
+      { id: 4, name: "BAMMOU DOUAE", status: "P", photo: null },
+      { id: 5, name: "BAQUTATOUCHE HALIMA", status: "P", photo: null },
+      { id: 6, name: "BELKHOUKH FADOUA", status: "P", photo: null },
+      { id: 7, name: "BENHADDOU WISSAL", status: "P", photo: null },
+      { id: 8, name: "BENZAL CHAYMAE", status: "P", photo: null },
+      { id: 9, name: "BERKI WAFAE", status: "P", photo: null },
+      { id: 10, name: "BOUAYADI FATNA", status: "P", photo: null },
+      { id: 11, name: "BOUJANAOUI EL HASSAN", status: "P", photo: null },
+      { id: 12, name: "BOUKALLAL HOUSSAM", status: "P", photo: null },
+      { id: 13, name: "CHERKI OTMANE", status: "P", photo: null },
+      { id: 14, name: "DAHMANE HASNAE", status: "P", photo: null },
+      { id: 15, name: "DARRAZE KHAOULA", status: "P", photo: null },
+      { id: 16, name: "DERRAZ SOUKAINA", status: "P", photo: null },
+      { id: 17, name: "EL BERKANI LAMYAE", status: "P", photo: null },
+      { id: 18, name: "ELBAZ MOHAMED", status: "P", photo: null },
+      { id: 19, name: "ERRIK SOUKAYNA", status: "P", photo: null },
+      { id: 20, name: "GUENDOUZ RAYANE", status: "P", photo: null },
+      { id: 21, name: "HADDOUCHE BASMA", status: "P", photo: null },
+      { id: 22, name: "HAMDAOUI MOHAMMED AMINE", status: "P", photo: null },
+      { id: 23, name: "JDIA FADOUA", status: "P", photo: null },
+      { id: 24, name: "JOUHAR FARAH", status: "P", photo: null },
+      { id: 25, name: "KAYKAY IMANE", status: "P", photo: null },
+      { id: 26, name: "LAHMAR AHMED", status: "P", photo: null },
+      { id: 27, name: "LAROUSSI HAJAR", status: "P", photo: null },
+      { id: 28, name: "MAHERQA HOUSSAM", status: "P", photo: null },
+      { id: 29, name: "MRABET DOUAE", status: "P", photo: null },
+      { id: 30, name: "NAHASSE MOHAMMED AMINE", status: "P", photo: null },
+      { id: 31, name: "NASRI MOHAMMED", status: "P", photo: null },
+      { id: 32, name: "NASSRI AMINE", status: "P", photo: null },
+      { id: 33, name: "RAHOU RAYANE", status: "P", photo: null },
+      { id: 34, name: "RHANEM THOUAYBA", status: "P", photo: null },
+      { id: 35, name: "SAAD ZAKIA", status: "P", photo: null },
+      { id: 36, name: "SELLAMI IKRAM", status: "P", photo: null },
+      { id: 37, name: "SMAILI ET-TAYEB", status: "P", photo: null },
+      { id: 38, name: "TAFRENT YOUNES", status: "P", photo: null },
+      { id: 39, name: "TALBI OUSSAMA", status: "P", photo: null },
+      { id: 40, name: "TALHA BASMA", status: "P", photo: null },
+      { id: 41, name: "BOUDARRAT LOUBNA", status: "P", photo: null }
     ]
   };
 
   let state = loadState();
   let editingMpId = null;
   let editingStudentId = null;
+  let photoTargetStudentId = null;
 
   function showToast(msg) {
     const t = document.getElementById('toast');
@@ -476,15 +490,85 @@
   function loadState() {
     try {
       const raw = localStorage.getItem(KEY);
-      if (raw) return { ...DEFAULT_STATE, ...JSON.parse(raw) };
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        parsed.students = (parsed.students || []).map(s => ({ photo: null, ...s }));
+        return { ...DEFAULT_STATE, ...parsed };
+      }
     } catch (e) {}
     return JSON.parse(JSON.stringify(DEFAULT_STATE));
   }
+
   function saveState() {
-    localStorage.setItem(KEY, JSON.stringify(state));
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+    } catch (e) {
+      showToast('Espace localStorage plein (tssawer kbar bzzaf).');
+    }
   }
 
-  // Export / Import JSON
+  function compressImageToDataUrl(file, maxSize = 180, quality = 0.72) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let w = img.width;
+          let h = img.height;
+          if (w > h) {
+            if (w > maxSize) { h = Math.round((h * maxSize) / w); w = maxSize; }
+          } else {
+            if (h > maxSize) { w = Math.round((w * maxSize) / h); h = maxSize; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = reject;
+        img.src = reader.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function triggerStudentPhoto(id) {
+    photoTargetStudentId = id;
+    document.getElementById('student-photo-input').click();
+  }
+
+  async function onStudentPhotoSelected(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file || photoTargetStudentId === null) return;
+    try {
+      const dataUrl = await compressImageToDataUrl(file);
+      const st = state.students.find(s => s.id === photoTargetStudentId);
+      if (st) {
+        st.photo = dataUrl;
+        saveState();
+        renderStudents();
+        showToast(`Photo ajoutée pour ${st.name}`);
+      }
+    } catch (e) {
+      showToast('Erreur lors du traitement de la photo.');
+    } finally {
+      photoTargetStudentId = null;
+      event.target.value = '';
+    }
+  }
+
+  function removeStudentPhoto(id) {
+    const st = state.students.find(s => s.id === id);
+    if (!st) return;
+    st.photo = null;
+    saveState();
+    renderStudents();
+    showToast('Photo supprimée.');
+  }
+
   function exportJson() {
     const day = (state.dateTime || 'sauvegarde').slice(0, 10);
     const filename = `presence_ctn_s5_${day}.json`;
@@ -513,7 +597,7 @@
           selectedModuleProf: parsed.selectedModuleProf || '',
           dateTime: parsed.dateTime || '',
           modulesProfs: parsed.modulesProfs,
-          students: parsed.students
+          students: parsed.students.map(s => ({ photo: null, ...s }))
         };
         saveState();
         dtEl.value = state.dateTime;
@@ -531,10 +615,7 @@
     reader.readAsText(file, 'utf-8');
   }
 
-  // Classe
-  function renderClass() {
-    document.getElementById('class-title').textContent = state.className;
-  }
+  function renderClass() { document.getElementById('class-title').textContent = state.className; }
   function startClassEdit() {
     document.getElementById('class-input').value = state.className;
     document.getElementById('class-display-row').style.display = 'none';
@@ -551,12 +632,10 @@
     cancelClassEdit();
   }
 
-  // Date/Heure
   const dtEl = document.getElementById('datetime-input');
   dtEl.value = state.dateTime || '';
   dtEl.addEventListener('change', () => { state.dateTime = dtEl.value; saveState(); });
 
-  // Module + Prof Autocomplete
   const modInput = document.getElementById('module-input');
   const acList = document.getElementById('autocomplete-list');
   modInput.value = state.selectedModuleProf || '';
@@ -586,7 +665,6 @@
     if (!e.target.closest('.meta-box')) acList.classList.remove('open');
   });
 
-  // Panel Modules & Profs
   function toggleMpPanel() {
     document.getElementById('mp-panel').classList.toggle('open');
     renderMpList();
@@ -642,12 +720,11 @@
     `).join('') || '<div style="color:var(--muted);font-size:13px;">Aucun module enregistré.</div>';
   }
 
-  // Étudiants
   function addStudent() {
     const inp = document.getElementById('new-student-input');
     const name = inp.value.trim();
     if (!name) return;
-    state.students.push({ id: Date.now(), name, status: 'P' });
+    state.students.push({ id: Date.now(), name, status: 'P', photo: null });
     inp.value = '';
     saveState();
     renderStudents();
@@ -664,10 +741,7 @@
     saveState();
     renderStudents();
   }
-  function startStudentEdit(id) {
-    editingStudentId = id;
-    renderStudents();
-  }
+  function startStudentEdit(id) { editingStudentId = id; renderStudents(); }
   function saveStudentEdit(id) {
     const inp = document.getElementById(`edit-st-${id}`);
     if (!inp) return;
@@ -704,10 +778,23 @@
              <button class="primary icon-btn" onclick="saveStudentEdit(${st.id})">✓</button>
            </div>`
         : escapeHtml(st.name);
+
+      const photoCell = st.photo
+        ? `<div class="photo-cell">
+             <img src="${st.photo}" alt="${escapeAttr(st.name)}" class="avatar" />
+             <button class="icon-btn" onclick="triggerStudentPhoto(${st.id})" title="Changer photo">📷</button>
+             <button class="icon-btn danger" onclick="removeStudentPhoto(${st.id})" title="Supprimer photo">✕</button>
+           </div>`
+        : `<div class="photo-cell">
+             <span class="avatar-placeholder">—</span>
+             <button class="icon-btn" onclick="triggerStudentPhoto(${st.id})" title="Ajouter photo">📷</button>
+           </div>`;
+
       const statusLabel = st.status === 'P' ? 'Présent(e) • P' : 'Absent(e) • A';
       return `
         <tr>
           <td>${idx + 1}</td>
+          <td>${photoCell}</td>
           <td>${nameCell}</td>
           <td>
             <button class="status-btn ${st.status}" onclick="toggleStatus(${st.id})" title="Cliquer pour basculer P / A">
@@ -725,7 +812,6 @@
     }).join('');
   }
 
-  // Génération PDF réel via jsPDF
   function buildPdfDoc() {
     const jsPDFCtor = window.jspdf && window.jspdf.jsPDF;
     if (!jsPDFCtor) return null;
@@ -748,6 +834,7 @@
 
     const body = state.students.map((s, i) => [
       String(i + 1),
+      '',
       s.name,
       s.status === 'P' ? 'Présent(e) (P)' : 'Absent(e) (A)'
     ]);
@@ -755,17 +842,28 @@
     if (typeof doc.autoTable === 'function') {
       doc.autoTable({
         startY: 136,
-        head: [['#', 'Nom et prénom', 'État']],
+        head: [['#', 'Photo', 'Nom et prénom', 'État']],
         body,
-        styles: { font: 'helvetica', fontSize: 9.5, cellPadding: 5 },
+        styles: { font: 'helvetica', fontSize: 9.5, cellPadding: 6, minCellHeight: 36, valign: 'middle' },
         headStyles: { fillColor: [18, 22, 36] },
-        columnStyles: { 0: { cellWidth: 34 }, 2: { cellWidth: 115 } }
-      });
-    } else {
-      let y = 148;
-      body.forEach(r => {
-        doc.text(`${r[0]}. ${r[1]} — ${r[2]}`, 40, y);
-        y += 16;
+        columnStyles: {
+          0: { cellWidth: 32 },
+          1: { cellWidth: 46 },
+          3: { cellWidth: 115 }
+        },
+        didDrawCell: (data) => {
+          if (data.section === 'body' && data.column.index === 1) {
+            const st = state.students[data.row.index];
+            if (st && st.photo) {
+              const size = 28;
+              const x = data.cell.x + (data.cell.width - size) / 2;
+              const y = data.cell.y + (data.cell.height - size) / 2;
+              try {
+                doc.addImage(st.photo, 'JPEG', x, y, size, size);
+              } catch (e) {}
+            }
+          }
+        }
       });
     }
     return doc;
@@ -788,7 +886,28 @@
     showToast(`PDF téléchargé : ${filename}`);
   }
 
-  function exportExcel() {
+  function ensureExcelJsLoaded() {
+    return new Promise((resolve) => {
+      if (window.ExcelJS) return resolve(true);
+      const s = document.createElement('script');
+      s.src = 'https://unpkg.com/exceljs@4.4.0/dist/exceljs.min.js';
+      s.onload = () => resolve(Boolean(window.ExcelJS));
+      s.onerror = () => resolve(false);
+      document.head.appendChild(s);
+    });
+  }
+
+  function parseDataUrl(dataUrl) {
+    if (!dataUrl || typeof dataUrl !== 'string') return null;
+    const match = dataUrl.match(/^data:image\/([a-zA-Z0-9+.-]+);base64,(.+)$/);
+    if (!match) return null;
+    let ext = match[1].toLowerCase();
+    if (ext === 'jpg') ext = 'jpeg';
+    if (ext !== 'jpeg' && ext !== 'png') ext = 'jpeg';
+    return { ext, base64: match[2] };
+  }
+
+  function exportCsvFallback() {
     const rows = [
       ['Classe', state.className],
       ['Module + Prof', state.selectedModuleProf || ''],
@@ -796,15 +915,91 @@
       [],
       ['#', 'Nom et prénom', 'État (P/A)']
     ];
-    state.students.forEach((s, i) => rows.push([i + 1, s.name, s.status === 'P' ? 'Présent(e) (P)' : 'Absent(e) (A)']));
+    state.students.forEach((s, i) =>
+      rows.push([i + 1, s.name, s.status === 'P' ? 'Présent(e) (P)' : 'Absent(e) (A)'])
+    );
     const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\n');
     const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `presence_ctn_s5_${(state.dateTime || 'liste').slice(0,10)}.csv`;
+    a.download = `presence_ctn_s5_${(state.dateTime || 'liste').slice(0, 10)}.csv`;
     a.click();
-    URL.revokeObjectURL(a.href);
-    showToast('Fichier Excel (.csv) téléchargé');
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  async function exportExcel() {
+    try {
+      const ok = await ensureExcelJsLoaded();
+      if (!ok || !window.ExcelJS) {
+        showToast('ExcelJS indisponible (internet/ad-blocker). Export CSV...');
+        exportCsvFallback();
+        return;
+      }
+
+      const workbook = new window.ExcelJS.Workbook();
+      const sheet = workbook.addWorksheet('Présence');
+
+      sheet.addRow(['Classe', state.className]);
+      sheet.addRow(['Module + Prof', state.selectedModuleProf || '']);
+      sheet.addRow(['Date et horaire', state.dateTime || '']);
+      sheet.addRow([]);
+
+      const headerRow = sheet.addRow(['#', 'Photo', 'Nom et prénom', 'État (P/A)']);
+      headerRow.font = { bold: true };
+
+      sheet.columns = [
+        { width: 6 },
+        { width: 12 },
+        { width: 34 },
+        { width: 18 }
+      ];
+
+      let rowIndex = 6;
+      for (let i = 0; i < state.students.length; i++) {
+        const s = state.students[i];
+        const row = sheet.addRow([
+          i + 1,
+          '',
+          s.name,
+          s.status === 'P' ? 'Présent(e) (P)' : 'Absent(e) (A)'
+        ]);
+        row.height = 46;
+        row.alignment = { vertical: 'middle' };
+
+        const parsed = parseDataUrl(s.photo);
+        if (parsed) {
+          try {
+            const imageId = workbook.addImage({ base64: parsed.base64, extension: parsed.ext });
+            sheet.addImage(imageId, {
+              tl: { col: 1.15, row: rowIndex - 0.85 },
+              ext: { width: 42, height: 42 }
+            });
+          } catch (imgErr) {
+            console.warn('Photo ignorée pour', s.name, imgErr);
+          }
+        }
+        rowIndex++;
+      }
+
+      const buffer = await workbook.xlsx.writeBuffer();
+      const day = (state.dateTime || 'liste').slice(0, 10);
+      const filename = `presence_ctn_s5_${day}.xlsx`;
+      const blob = new Blob([buffer], {
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`Fichier Excel téléchargé : ${filename}`);
+    } catch (err) {
+      console.error('Erreur exportExcel:', err);
+      showToast(`Erreur Excel: ${err && err.message ? err.message : 'inconnue'}`);
+    }
   }
 
   async function sendWhatsAppPdf() {
@@ -832,14 +1027,10 @@
 
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
-          await navigator.share({
-            title: filename,
-            text: msg,
-            files: [file]
-          });
+          await navigator.share({ title: filename, text: msg, files: [file] });
           return;
         } catch (err) {
-          if (err && err.name === 'AbortError') return; 
+          if (err && err.name === 'AbortError') return;
         }
       }
       showToast(`PDF téléchargé (${filename}). Joignez-le dans WhatsApp.`);
@@ -861,6 +1052,5 @@
   renderMpList();
   renderStudents();
 </script>
- 
 </body>
 </html>
